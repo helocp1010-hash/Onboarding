@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="snowflake-source" content="cortex-agent-authored" />
-  <title>Welcome to Ericsson DAP</title>
+  <title>Welcome to Ericsson</title>
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/json" id="snowflake-report-metadata">
   {
     "generated": "2026-12-03",
-    "intent": "Intern onboarding presentation — Ericsson DAP Supply & Manufacturing",
+    "intent": "Intern onboarding presentation — Ericsson São José dos Campos",
     "sections": [
       { "id": "overview",  "title": "Overview" },
       { "id": "tools",     "title": "Tools & Technologies" },
@@ -1152,6 +1152,459 @@
       .progress-fill { transition: none; }
     }
 
+    /* ── Timeline photos shown whole: contained over a blurred copy of themselves ── */
+    .tl-media { height: 156px; }
+    .tl-media.has-img { background: #050B16; }
+    .tl-media-bg {
+      position: absolute; inset: -16px; z-index: 1;
+      background-size: cover; background-position: center;
+      filter: blur(14px) brightness(.5) saturate(1.15);
+    }
+    .tl-media.has-img img { object-fit: contain; padding: 6px 0; }
+    .tl-media.has-img::before {
+      background-image: linear-gradient(to top, rgba(6,14,28,.55), rgba(6,14,28,0) 40%);
+    }
+    .tl-media.has-img::after { color: rgba(255,255,255,.14); }
+    .tl-modal-media { height: 300px; }
+    .tl-modal-media .tl-media.has-img img { padding: 12px 0; }
+    @media (max-width: 760px) { .tl-modal-media { height: 220px; } }
+
+    /* ════════════════════════════════════════════════════════
+       Card variety (Taste Skill cards.md: the card is barely there,
+       the picture or diagram inside carries it; never one layout everywhere)
+       ════════════════════════════════════════════════════════ */
+
+    /* Bento: data flow + stack + reach */
+    .bento {
+      display: grid; gap: 16px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+    }
+    .bento-card {
+      position: relative; overflow: hidden;
+      padding: 32px;
+      background: #0B1830; border: 1px solid rgba(255,255,255,.08);
+    }
+    .bento-card--flow { grid-row: span 2; display: flex; flex-direction: column; }
+    .bento-card--flow .flow { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .bento-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+    .bento-body { color: var(--ink-2); font-size: .95rem; line-height: 1.65; max-width: 52ch; }
+    .flow { list-style: none; margin: 28px 0 0; padding: 0; position: relative; }
+    .flow::before {
+      content: ''; position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px;
+      background: rgba(26,140,255,.25);
+    }
+    .flow::after {
+      content: ''; position: absolute; left: 23px; top: 24px; width: 2px; height: 56px;
+      background: linear-gradient(to bottom, transparent, var(--cyan), transparent);
+      animation: flowPulse 3.2s linear infinite;
+    }
+    @keyframes flowPulse { from { transform: translateY(0); } to { transform: translateY(calc(var(--flow-h, 320px) - 56px)); } }
+    .flow-node { position: relative; display: flex; align-items: center; gap: 16px; padding: 10px 0; }
+    .flow-ic {
+      position: relative; z-index: 1; flex-shrink: 0;
+      width: 48px; height: 48px; display: grid; place-items: center;
+      background: #0F2347; border: 1px solid rgba(26,140,255,.45);
+      color: var(--cyan); font-size: 1.35rem;
+    }
+    .flow-node b { display: block; font-size: .98rem; }
+    .flow-node small { display: block; color: var(--ink-3); font-size: .85rem; margin-top: 2px; }
+    .flow-node--end .flow-ic { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .stack-art { display: grid; gap: 6px; margin-bottom: 24px; }
+    .stack-art span {
+      display: block; padding: 9px 14px; font-size: .85rem; font-weight: 600;
+      margin-left: calc(var(--i) * 0px); width: calc(55% + var(--i) * 15%);
+      background: rgba(26,140,255, calc(.14 + var(--i) * .1));
+      border-left: 3px solid var(--cyan);
+    }
+    .bento-card--reach { background: radial-gradient(circle at 85% 20%, rgba(0,200,232,.18), transparent 55%), #0B1830; }
+    .reach-art {
+      position: relative; height: 96px; margin-bottom: 20px;
+      background-image: radial-gradient(rgba(255,255,255,.16) 1.2px, transparent 1.2px);
+      background-size: 12px 12px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
+              mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
+    }
+    .reach-art i, .reach-art b {
+      position: absolute; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 0 0 rgba(0,200,232,.6);
+      animation: reachPing 2.8s ease-out infinite;
+    }
+    .reach-art i:nth-child(1) { left: 22%; top: 32%; }
+    .reach-art i:nth-child(2) { left: 48%; top: 22%; animation-delay: .7s; }
+    .reach-art i:nth-child(3) { left: 74%; top: 38%; animation-delay: 1.4s; }
+    .reach-art i:nth-child(4) { left: 78%; top: 64%; animation-delay: 2.1s; }
+    .reach-art b { left: 34%; top: 66%; width: 10px; height: 10px; background: #FFD700; animation-delay: .35s; }
+    @keyframes reachPing { 0% { box-shadow: 0 0 0 0 rgba(0,200,232,.55); } 100% { box-shadow: 0 0 0 16px rgba(0,200,232,0); } }
+    @media (max-width: 900px) {
+      .bento { grid-template-columns: minmax(0, 1fr); }
+      .bento-card--flow { grid-row: auto; }
+    }
+
+    /* Switchboard hub: Key contacts */
+    .hub-intro { color: var(--ink-2); margin: -8px 0 24px; }
+    .hub { display: grid; grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr); align-items: stretch; }
+    .hub-col { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
+    .hub-node {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 24px; background: #0B1830; border: 1px solid rgba(255,255,255,.08);
+      transition: border-color var(--dur-med) var(--ease-out);
+    }
+    .hub-node:hover { border-color: rgba(0,200,232,.45); }
+    .hub-node--r { flex-direction: row; }
+    .hub-ic {
+      flex-shrink: 0; width: 44px; height: 44px; display: grid; place-items: center;
+      color: var(--cyan); font-size: 1.3rem; border: 1px solid rgba(0,200,232,.35);
+    }
+    .hub-tag { font-size: .78rem; color: var(--ink-3); margin-bottom: 2px; }
+    .hub-name { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; }
+    .hub-body { font-size: .88rem; color: var(--ink-2); line-height: 1.6; }
+    .hub-center { position: relative; }
+    .hub-center svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .hub-line { fill: none; stroke: rgba(26,140,255,.35); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .hub-pulse {
+      fill: none; stroke: var(--cyan); stroke-width: 2.5; vector-effect: non-scaling-stroke;
+      stroke-dasharray: 14 400; stroke-dashoffset: 0; stroke-linecap: round;
+      animation: hubPulse 2.4s linear infinite;
+    }
+    @keyframes hubPulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -260; } }
+    .hub-you {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 84px; height: 84px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: radial-gradient(circle, var(--blue) 0%, #0A4FA8 100%);
+      box-shadow: 0 0 0 8px rgba(26,140,255,.12), 0 0 0 18px rgba(26,140,255,.06);
+      font-weight: 800; font-size: 1.05rem;
+    }
+    @media (max-width: 900px) {
+      .hub { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .hub-center { display: none; }
+    }
+
+    /* Poster cards: You are part of this story */
+    .poster-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .poster {
+      position: relative; overflow: hidden;
+      min-height: 440px; padding: 36px 32px;
+      display: flex; flex-direction: column;
+    }
+    .poster-tag { font-size: .85rem; font-weight: 500; opacity: .75; margin-bottom: 18px; }
+    .poster-title { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; position: relative; z-index: 1; }
+    .poster-body { font-size: .95rem; line-height: 1.65; max-width: 34ch; position: relative; z-index: 1; }
+    .poster-art { position: absolute; right: -10px; bottom: -10px; width: 62%; max-width: 260px; pointer-events: none; }
+    .poster-art circle, .poster-art rect { fill: none; stroke-width: 2; }
+    .poster--navy  { background: #0A1E44; color: #fff; }
+    .poster--navy .poster-art circle { stroke: rgba(0,200,232,.45); }
+    .poster--blue  { background: var(--blue); color: #fff; }
+    .poster--blue .poster-art rect { fill: rgba(6,14,28,.18); stroke: none; }
+    .poster--blue .poster-art rect:last-child { fill: rgba(255,255,255,.9); }
+    .poster--light { background: #E4F6FA; color: #06122A; }
+    .poster--light .poster-art circle { fill: rgba(26,140,255,.16); stroke: none; }
+    .poster--light .poster-art circle + circle { fill: rgba(0,200,232,.28); }
+    @media (max-width: 1000px) { .poster-row { grid-template-columns: minmax(0, 1fr); } .poster { min-height: 340px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow::after, .hub-pulse, .reach-art i, .reach-art b { animation: none; }
+      .flow::after { display: none; }
+    }
+
+    /* ════════════════════════════════════════════════════════
+       Our Story redesign: one composition per section (Apple's
+       "colour change is the divider"), one signature motion each.
+       ════════════════════════════════════════════════════════ */
+
+    /* Hero: broadcasting tower */
+    .story-hero { padding-right: min(40%, 420px); }
+    .hero-waves {
+      position: absolute; right: 4%; bottom: -6%; width: min(36%, 380px); height: auto;
+      z-index: 0; pointer-events: none;
+    }
+    .hero-tower path, .hero-tower circle { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 3; stroke-linejoin: round; }
+    .hero-tower circle { fill: #fff; stroke: none; }
+    .hero-waves .wave {
+      fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round;
+      transform-origin: 200px 190px; opacity: 0;
+      animation: heroWave 3.2s var(--ease-out) infinite;
+    }
+    @keyframes heroWave {
+      0% { opacity: 0; transform: scale(.75); }
+      30% { opacity: .9; }
+      100% { opacity: 0; transform: scale(1.08); }
+    }
+    .story-hero-title, .story-hero-sub { position: relative; z-index: 1; }
+    @media (max-width: 760px) { .story-hero { padding-right: 24px; } .hero-waves { opacity: .35; width: 60%; } }
+
+    /* Journey: factory to a person, a packet travelling the line */
+    .journey {
+      background: #0B1830; border: 1px solid rgba(255,255,255,.08);
+      padding: 36px 36px 32px; margin-bottom: 20px;
+    }
+    .journey-scene { display: block; width: 100%; height: auto; overflow: visible; }
+    .journey-line { fill: none; stroke: rgba(26,140,255,.28); stroke-width: 2; stroke-dasharray: 6 8; }
+    .journey-line--lit {
+      stroke: var(--cyan); stroke-dasharray: 900; stroke-dashoffset: 900; stroke-width: 2.5;
+    }
+    .journey.in .journey-line--lit { animation: journeyDraw 1.6s var(--ease-out) .3s forwards; }
+    @keyframes journeyDraw { to { stroke-dashoffset: 0; } }
+    .journey-st circle { fill: #0F2347; stroke: rgba(26,140,255,.5); stroke-width: 1.5; }
+    .journey-st use { color: var(--cyan); stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .journey-st { animation: stationPulse 4s linear infinite; animation-delay: calc(var(--k) * 1s); transform-box: fill-box; transform-origin: center; }
+    @keyframes stationPulse {
+      0%, 100% { filter: none; }
+      6% { filter: drop-shadow(0 0 14px rgba(0,200,232,.9)); }
+      20% { filter: none; }
+    }
+    .journey-st:last-of-type circle { fill: var(--blue); stroke: var(--blue); }
+    .journey-st:last-of-type use { color: #fff; }
+    .journey-waves path { fill: none; stroke: rgba(0,200,232,.5); stroke-width: 2; stroke-linecap: round; animation: heroWave 2.4s ease-out infinite; transform-origin: 600px 110px; }
+    .journey-waves path + path { animation-delay: .6s; }
+    .journey-packet { fill: #fff; filter: drop-shadow(0 0 8px var(--cyan)); }
+    .journey-steps {
+      list-style: none; margin: 8px 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+    }
+    .journey-steps li { text-align: center; padding: 0 6px; }
+    .journey-steps span { font-size: .8rem; font-weight: 700; color: var(--cyan); font-variant-numeric: tabular-nums; }
+    .journey-steps h3 { font-size: 1.08rem; font-weight: 700; margin: 6px 0 8px; }
+    .journey-steps p { font-size: .9rem; color: var(--ink-2); line-height: 1.6; }
+    .journey-steps .is-final h3 { color: var(--cyan); }
+    @media (max-width: 860px) { .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .journey { padding: 24px; } }
+
+    /* Moments as phone notifications */
+    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .note {
+      padding: 20px 22px 24px;
+      background: rgba(18,32,60,.85);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px -24px rgba(0,0,0,.8);
+    }
+    .note-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: .82rem; color: var(--ink-3); }
+    .note-ic {
+      width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+      background: var(--blue); color: #fff; font-size: 1rem;
+    }
+    .note-app { font-weight: 600; color: var(--ink-2); }
+    .note-time { margin-left: auto; }
+    .note-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: auto; }
+    .note-bars + .note-time { margin-left: 8px; }
+    .note-bars i { width: 3px; background: rgba(255,255,255,.2); }
+    .note-bars i:nth-child(1) { height: 4px; } .note-bars i:nth-child(2) { height: 6px; }
+    .note-bars i:nth-child(3) { height: 9px; } .note-bars i:nth-child(4) { height: 12px; }
+    .note.in .note-bars i { animation: barOn .3s var(--ease-out) forwards; }
+    .note.in .note-bars i:nth-child(2) { animation-delay: .15s; }
+    .note.in .note-bars i:nth-child(3) { animation-delay: .3s; }
+    .note.in .note-bars i:nth-child(4) { animation-delay: .45s; }
+    @keyframes barOn { to { background: var(--cyan); } }
+    .note-text { font-size: 1.08rem; line-height: 1.6; color: #fff; }
+    @media (max-width: 760px) { .notes { grid-template-columns: minmax(0, 1fr); } }
+
+    /* Chain reaction */
+    .chain {
+      margin-top: 56px; padding: 44px 40px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center;
+      background: #E4F6FA; color: #06122A;
+    }
+    .chain-title { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 14px; }
+    .chain-body { font-size: 1rem; line-height: 1.7; color: #23324d; }
+    .chain-steps { list-style: none; margin: 0; padding: 0; position: relative; }
+    .chain-steps::before { content: ''; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 2px; background: rgba(26,140,255,.25); }
+    .chain-steps li {
+      position: relative; padding: 12px 0 12px 42px;
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 700; color: rgba(6,18,42,.35);
+      animation: chainLit 6s linear infinite; animation-delay: calc(var(--k) * 1.2s);
+    }
+    .chain-steps li::before {
+      content: ''; position: absolute; left: 4px; top: 50%; width: 16px; height: 16px; margin-top: -8px;
+      border-radius: 50%; background: #E4F6FA; border: 2px solid rgba(26,140,255,.4);
+      animation: chainDot 6s linear infinite; animation-delay: inherit;
+    }
+    @keyframes chainLit { 0%, 55%, 100% { color: rgba(6,18,42,.35); } 6%, 45% { color: #06122A; } }
+    @keyframes chainDot { 0%, 55%, 100% { background: #E4F6FA; border-color: rgba(26,140,255,.4); } 6%, 45% { background: var(--blue); border-color: var(--blue); } }
+    @media (max-width: 860px) { .chain { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; } }
+
+    /* Call to action band */
+    .meet-cta {
+      margin-top: 20px; padding: 36px 40px;
+      background: var(--blue); border: none; color: #fff;
+    }
+    .meet-cta-title { font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 800; letter-spacing: -0.01em; }
+    .meet-cta-body { color: rgba(255,255,255,.85); font-size: 1rem; }
+    .meet-cta-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #fff; color: #06122A; padding: 14px 22px; font-weight: 700;
+      transition: gap var(--dur-med) var(--ease-out), background-color var(--dur-med) var(--ease-out);
+    }
+    .meet-cta-btn .ic { font-size: 1.2rem; transition: transform var(--dur-med) var(--ease-out); }
+    .meet-cta-btn:hover { background: #E4F6FA; }
+    .meet-cta-btn:hover .ic { transform: translateX(4px); }
+
+    /* Pull quote */
+    .pull { margin: 0 0 24px; position: relative; padding: 12px 0 0 0; }
+    .pull blockquote {
+      margin: 0; max-width: 30ch;
+      font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 300; line-height: 1.3; letter-spacing: -0.015em;
+      color: #fff; text-wrap: balance;
+    }
+    .pull::before {
+      content: '\201C'; display: block; font-size: 6rem; line-height: .6; font-weight: 800; color: var(--cyan); margin-bottom: 8px;
+    }
+    .pull::after {
+      content: ''; display: block; width: 120px; height: 3px; margin-top: 24px; background: var(--cyan);
+      transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease-out) .3s;
+    }
+    .pull.in::after { transform: scaleX(1); }
+
+    /* Keep growing tiles */
+    .grow { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .grow-card { position: relative; overflow: hidden; padding: 32px; min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .grow-art { margin: 0 0 auto; padding-bottom: 28px; }
+    .grow-meta { font-size: .82rem; opacity: .75; margin-bottom: 4px; }
+    .grow-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 8px; }
+    .grow-body { font-size: .93rem; line-height: 1.65; max-width: 40ch; }
+    .grow-card--degreed { background: #0A1E44; }
+    .grow-card--snow { background: #0B1830; border: 1px solid rgba(255,255,255,.08); }
+    .grow-card--mind { background: var(--blue); }
+    .grow-card--mind .grow-body, .grow-card--mind .grow-meta { color: rgba(255,255,255,.9); }
+
+    .fan { position: relative; height: 170px; }
+    .fan span {
+      position: absolute; left: 0; top: 0; width: 70%; padding: 10px 16px 52px;
+      background: #fff; color: #06122A; font-weight: 700; font-size: .95rem;
+      box-shadow: 0 14px 30px -18px rgba(0,0,0,.7);
+      transition: transform .5s var(--ease-out);
+    }
+    .fan span:nth-child(1) { transform: translate(4%, 0) rotate(-3deg); background: #CFE6FF; }
+    .fan span:nth-child(2) { transform: translate(14%, 38px) rotate(-1deg); background: #E4F6FA; }
+    .fan span:nth-child(3) { transform: translate(24%, 76px) rotate(2deg); }
+    .grow-card--degreed:hover .fan span:nth-child(1) { transform: translate(0, -6px) rotate(-7deg); }
+    .grow-card--degreed:hover .fan span:nth-child(2) { transform: translate(16%, 36px) rotate(0deg); }
+    .grow-card--degreed:hover .fan span:nth-child(3) { transform: translate(32%, 82px) rotate(5deg); }
+
+    .crystal { width: 130px; height: 130px; display: block; }
+    .crystal g { fill: none; stroke: var(--cyan); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transform-origin: 60px 60px; animation: spin 24s linear infinite; }
+    .grow-card--snow:hover .crystal g { animation-duration: 6s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .ticks { list-style: none; padding: 0 0 28px; display: grid; gap: 10px; }
+    .ticks li { position: relative; padding-left: 32px; font-size: .95rem; font-weight: 600; color: #fff; }
+    .ticks li::before {
+      content: ''; position: absolute; left: 0; top: 1px; width: 20px; height: 20px;
+      border: 2px solid rgba(255,255,255,.55); border-radius: 50%;
+    }
+    .ticks li::after {
+      content: ''; position: absolute; left: 6px; top: 6px; width: 9px; height: 5px;
+      border-left: 2px solid #06122A; border-bottom: 2px solid #06122A; transform: rotate(-45deg) scale(0);
+    }
+    .grow-card--mind.in .ticks li::before { animation: tickBg .3s var(--ease-out) forwards; animation-delay: calc(.4s + var(--k) * .35s); }
+    .grow-card--mind.in .ticks li::after { animation: tickMark .3s var(--ease-out) forwards; animation-delay: calc(.5s + var(--k) * .35s); }
+    @keyframes tickBg { to { background: #fff; border-color: #fff; } }
+    @keyframes tickMark { to { transform: rotate(-45deg) scale(1); } }
+    @media (max-width: 1000px) { .grow { grid-template-columns: minmax(0, 1fr); } .grow-card { min-height: 320px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-waves .wave { animation: none; opacity: .5; transform: none; }
+      .journey-st, .journey-waves path, .chain-steps li, .chain-steps li::before, .crystal g { animation: none; }
+      .journey-line--lit { stroke-dashoffset: 0; }
+      .journey.in .journey-line--lit { animation: none; }
+      .journey-packet { display: none; }
+      .chain-steps li { color: #06122A; }
+      .note.in .note-bars i { animation: none; background: var(--cyan); }
+      .grow-card--mind.in .ticks li::before, .grow-card--mind.in .ticks li::after { animation: none; }
+      .ticks li::before { background: #fff; border-color: #fff; }
+      .ticks li::after { transform: rotate(-45deg) scale(1); }
+      .fan span { transition: none; }
+    }
+
+    /* Timeline: every card the same size */
+    .timeline-track { align-items: stretch; }
+    .tl-item .tl-card { flex: 1; display: flex; flex-direction: column; }
+    .tl-card .tl-more-cta { margin-top: auto; padding-top: 12px; }
+
+    /* Tools: mini-UI cards */
+    .desk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 8px; }
+    .desk-card { background: #0B1830; border: 1px solid rgba(255,255,255,.08); padding: 28px; display: flex; flex-direction: column; min-height: 380px; }
+    .desk-card--cal { background: #0A1E44; }
+    .desk-card--files { background: var(--blue); border-color: var(--blue); }
+    .desk-card--files .desk-body, .desk-card--files .desk-meta { color: rgba(255,255,255,.9); }
+    .desk-meta { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 24px; font-size: .85rem; color: var(--ink-3); }
+    .desk-meta .ic { color: var(--cyan); }
+    .desk-card--files .desk-meta .ic { color: #fff; }
+    .desk-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em; margin: 6px 0 8px; }
+    .desk-body { font-size: .93rem; line-height: 1.65; color: var(--ink-2); }
+
+    .mini-chat { display: flex; flex-direction: column; gap: 8px; }
+    .bubble { max-width: 80%; padding: 9px 13px; border-radius: 14px; font-size: .88rem; opacity: 0; transform: translateY(8px); }
+    .bubble--in { background: rgba(255,255,255,.08); border-bottom-left-radius: 4px; align-self: flex-start; }
+    .bubble--out { background: var(--blue); border-bottom-right-radius: 4px; align-self: flex-end; }
+    .desk-card.in .bubble, .desk-card.in .typing { animation: popIn .4s var(--ease-out) forwards; animation-delay: calc(.3s + var(--k) * .7s); }
+    @keyframes popIn { to { opacity: 1; transform: none; } }
+    .typing { display: inline-flex; gap: 4px; padding: 11px 13px; border-radius: 14px; background: rgba(255,255,255,.08); align-self: flex-start; opacity: 0; transform: translateY(8px); }
+    .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); animation: dot 1.2s ease-in-out infinite; }
+    .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes dot { 0%, 60%, 100% { transform: none; opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+    .cal-days { display: grid; grid-template-columns: repeat(5, 1fr); font-size: .72rem; color: var(--ink-3); margin-bottom: 6px; }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 30px); gap: 4px;
+      background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 100% 34px;
+    }
+    .cal-grid b {
+      grid-column: var(--c); grid-row: var(--r) / span var(--s);
+      background: rgba(26,140,255,.25); border-left: 3px solid var(--blue);
+      font-size: .7rem; font-weight: 600; padding: 4px 6px; line-height: 1.25; overflow: hidden;
+      transform: scaleY(0); transform-origin: top;
+    }
+    .cal-grid b.is-you { background: rgba(0,200,232,.25); border-left-color: var(--cyan); }
+    .desk-card.in .cal-grid b { animation: calIn .5s var(--ease-out) forwards; }
+    .desk-card.in .cal-grid b:nth-child(2) { animation-delay: .25s; }
+    .desk-card.in .cal-grid b:nth-child(3) { animation-delay: .5s; }
+    .desk-card.in .cal-grid b:nth-child(4) { animation-delay: .75s; }
+    @keyframes calIn { to { transform: none; } }
+
+    .mini-files { position: relative; height: 150px; }
+    .mini-files span {
+      position: absolute; left: 0; width: 78%; padding: 12px 14px 12px 40px; background: #fff; color: #06122A;
+      font-size: .88rem; font-weight: 700; box-shadow: 0 12px 26px -16px rgba(0,0,0,.6);
+      transition: transform .45s var(--ease-out);
+    }
+    .mini-files span::before { content: ''; position: absolute; left: 14px; top: 50%; width: 14px; height: 17px; margin-top: -8.5px; background: var(--blue); clip-path: polygon(0 0, 70% 0, 100% 28%, 100% 100%, 0 100%); }
+    .mini-files span:nth-child(1) { top: 0; transform: translateX(0); }
+    .mini-files span:nth-child(2) { top: 52px; transform: translateX(8%); }
+    .mini-files span:nth-child(3) { top: 104px; transform: translateX(16%); }
+    .desk-card--files:hover .mini-files span:nth-child(1) { transform: translateX(16%); }
+    .desk-card--files:hover .mini-files span:nth-child(3) { transform: translateX(0); }
+
+    .setup { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; }
+    .setup::before { content: ''; position: absolute; left: 28px; right: 28px; top: 28px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); opacity: .5; }
+    .setup-step { position: relative; padding: 0 24px 0 0; }
+    .setup-n { position: relative; display: grid; place-items: center; width: 56px; height: 56px; background: #0F2347; border: 2px solid var(--blue); font-weight: 800; font-size: 1.2rem; margin-bottom: 18px; }
+    .setup-ic { display: none; }
+    .setup-step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    .setup-step p { font-size: .9rem; line-height: 1.6; color: var(--ink-2); }
+    .setup-step:hover .setup-n { background: var(--blue); }
+    @media (max-width: 960px) {
+      .desk { grid-template-columns: minmax(0, 1fr); }
+      .setup { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+      .setup::before { display: none; }
+    }
+
+    /* Keep growing: network art */
+    .net { width: 100%; max-width: 240px; height: auto; display: block; overflow: visible; }
+    .net path { fill: none; stroke: rgba(0,200,232,.35); stroke-width: 1.5; stroke-dasharray: 4 5; animation: netFlow 3s linear infinite; }
+    .net circle { fill: #0F2347; stroke: var(--cyan); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: netPing 4s ease-in-out infinite; animation-delay: calc(var(--k) * .6s); }
+    .net .net-you { fill: var(--cyan); stroke: none; animation: none; }
+    @keyframes netFlow { to { stroke-dashoffset: -36; } }
+    @keyframes netPing { 0%, 70%, 100% { transform: none; fill: #0F2347; } 80% { transform: scale(1.35); fill: var(--cyan); } }
+    .grow-card--snow:hover .net circle { animation-duration: 1.6s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bubble, .typing, .cal-grid b { opacity: 1; transform: none; animation: none !important; }
+      .typing i, .net path, .net circle { animation: none; }
+      .mini-files span { transition: none; }
+    }
+
     /* ── Footer ──────────────────────────────────────────── */
     footer {
       text-align: center;
@@ -1215,10 +1668,10 @@
 <div class="topbar">
   <div class="topbar-brand">
     <span class="topbar-logo">≡</span>
-    Ericsson DAP
-    <span class="topbar-sub">Supply &amp; Manufacturing</span>
+    Ericsson
+    <span class="topbar-sub">São José dos Campos</span>
   </div>
-  <div class="topbar-right">Data Analytics Platform</div>
+  <div class="topbar-right">Intern onboarding</div>
 </div>
 
 <!-- Banner -->
@@ -1232,7 +1685,7 @@
 <div class="tab-nav">
   <button class="tab-btn active" data-tab="overview">Overview</button>
   <button class="tab-btn" data-tab="story">Our Story</button>
-  <button class="tab-btn" data-tab="tools">Tools &amp; Technologies</button>
+  <button class="tab-btn" data-tab="tools">Everyday Tools</button>
   <button class="tab-btn" data-tab="contributions">Our Contributions</button>
   <button class="tab-btn" data-tab="checklist">First Days Checklist</button>
 </div>
@@ -1701,67 +2154,52 @@
     </div>
   </div>
 
-  <div class="sec-title">Our squad: DAP Supply &amp; Manufacturing</div>
-  <div class="card-grid">
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Role</div>
-        <div class="card-title">What We Do</div>
-        <div class="card-body">We build and maintain trusted data pipelines and analytics products that support fact-based decisions across Ericsson's Supply Chain and Manufacturing operations.</div>
+  <div class="sec-title">One site, many areas</div>
+  <div class="bento">
+    <article class="bento-card bento-card--flow reveal">
+      <h3 class="bento-title">How a radio comes to life here</h3>
+      <p class="bento-body">No single team builds a radio. Planners, buyers, engineers, operators, quality, logistics, finance, HR and IT all have a hand in every unit that leaves this site.</p>
+      <ol class="flow" aria-label="How a radio comes to life in São José dos Campos">
+        <li class="flow-node"><span class="flow-ic"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span><span><b>Plan</b><small>What to build, how many and when</small></span></li>
+        <li class="flow-node"><span class="flow-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Source</b><small>Parts and materials from around the world</small></span></li>
+        <li class="flow-node"><span class="flow-ic"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></span><span><b>Build</b><small>Assembled by people, right here</small></span></li>
+        <li class="flow-node"><span class="flow-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span><span><b>Test</b><small>Every unit checked before it leaves</small></span></li>
+        <li class="flow-node flow-node--end"><span class="flow-ic"><svg class="ic" aria-hidden="true"><use href="#i-radio-tower"/></svg></span><span><b>Ship</b><small>On its way to become part of a network</small></span></li>
+      </ol>
+    </article>
+    <article class="bento-card bento-card--stack reveal" style="transition-delay:.1s">
+      <div class="stack-art" aria-hidden="true">
+        <span style="--i:0">You</span><span style="--i:1">Your team</span><span style="--i:2">São José dos Campos</span><span style="--i:3">Ericsson worldwide</span>
       </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Platform</div>
-        <div class="card-title">How We Enable It</div>
-        <div class="card-body">We use Ericsson's Data &amp; Analytics Platform (DAP) as a common, self-service data layer. In this squad's setup, <strong>Snowflake</strong>, <strong>dbt</strong>, and <strong>Python</strong> support data transformation and analytics.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Reach</div>
-        <div class="card-title">Our Impact</div>
-        <div class="card-body">Our data and dashboards help teams worldwide make better decisions across logistics and equipment production, supporting improvements in manufacturing quality and efficiency.</div>
-      </div>
-    </div>
+      <h3 class="bento-title">Where you fit</h3>
+      <p class="bento-body">Whatever your area, you belong to a team, a site and a global company. What you do at your desk reaches all three.</p>
+    </article>
+    <article class="bento-card bento-card--reach reveal" style="transition-delay:.2s">
+      <div class="reach-art" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+      <h3 class="bento-title">From here to the world</h3>
+      <p class="bento-body">What happens on this site ends up on towers and rooftops, connecting people who will never know it started here.</p>
+    </article>
   </div>
 
-  <div class="sec-title">Key Contacts</div>
-  <div class="card-grid">
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Technical</div>
-        <div class="card-title">Manufacturing &amp; Engineering</div>
-        <div class="card-body">For support with manufacturing readiness, production processes, industrialization, testing, automation, and continuous improvement.</div>
-      </div>
+  <div class="sec-title">Key contacts</div>
+  <p class="hub-intro">Not sure who to ask? Every question has a line. Start here.</p>
+  <div class="hub">
+    <div class="hub-col">
+      <div class="hub-node hub-node--l reveal"><span class="hub-ic"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span><div><div class="hub-tag">Your goals</div><h3 class="hub-name">Your manager</h3><p class="hub-body">Priorities, expectations, feedback and anything about your internship plan.</p></div></div>
+      <div class="hub-node hub-node--l reveal"><span class="hub-ic"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></span><div><div class="hub-tag">Day to day</div><h3 class="hub-name">Your buddy and team</h3><p class="hub-body">The quick questions: where things are, how things work, who to talk to.</p></div></div>
     </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Project / TPI</div>
-        <div class="card-title">PMO &amp; Strategy / TPI Project Manager</div>
-        <div class="card-body">For product introduction or transfer projects, planning, tollgates, timelines, risks, and coordination at EDB.</div>
-      </div>
+    <div class="hub-center" aria-hidden="true">
+      <svg viewBox="0 0 200 400" preserveAspectRatio="none">
+        <path class="hub-line" d="M100 200 C 60 200, 40 100, 0 100"/><path class="hub-line" d="M100 200 C 60 200, 40 300, 0 300"/>
+        <path class="hub-line" d="M100 200 C 140 200, 160 100, 200 100"/><path class="hub-line" d="M100 200 C 140 200, 160 300, 200 300"/>
+        <path class="hub-pulse" d="M100 200 C 60 200, 40 100, 0 100"/><path class="hub-pulse" style="animation-delay:.6s" d="M100 200 C 60 200, 40 300, 0 300"/>
+        <path class="hub-pulse" style="animation-delay:1.2s" d="M100 200 C 140 200, 160 100, 200 100"/><path class="hub-pulse" style="animation-delay:1.8s" d="M100 200 C 140 200, 160 300, 200 300"/>
+      </svg>
+      <div class="hub-you"><span>You</span></div>
     </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Infrastructure</div>
-        <div class="card-title">IT Support</div>
-        <div class="card-body">For access, credentials, equipment, systems, and corporate configuration issues.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">People</div>
-        <div class="card-title">HR Direct / EDB People Support</div>
-        <div class="card-body">For HR processes and people-related support. Start with HR Direct; local People support can help with EDB-specific matters.</div>
-      </div>
+    <div class="hub-col">
+      <div class="hub-node hub-node--r reveal"><span class="hub-ic"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span><div><div class="hub-tag">Your equipment</div><h3 class="hub-name">IT Support</h3><p class="hub-body">Laptop, passwords, access and anything that stops working.</p></div></div>
+      <div class="hub-node hub-node--r reveal"><span class="hub-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><div class="hub-tag">Your contract</div><h3 class="hub-name">HR Direct</h3><p class="hub-body">Payments, benefits, documents and any people-related process.</p></div></div>
     </div>
   </div>
 
@@ -1771,84 +2209,48 @@
 <!-- ═══════════════ TAB 2 — Tools ═══════════════ -->
 <div id="tools" class="tab-panel">
 
-  <div class="sec-title">Data Stack</div>
-  <div class="card-grid">
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Cloud Data Platform</div>
-        <div class="card-title">Snowflake / IDAP</div>
-        <div class="card-body">Plataforma de dados do IDAP usada para combinar dados de fábrica e sistemas corporativos e apoiar análises de produção.</div>
-        <div class="badge-row"><span class="badge">SQL</span><span class="badge">Snowsight</span><span class="badge">IDAP</span><span class="badge">Prepared Layer</span></div>
+  <div class="sec-title">Your everyday tools</div>
+  <p class="hub-intro">Whatever your area, these are the tools you will open every day. Your team may use others; your manager will tell you which.</p>
+  <div class="desk">
+    <article class="desk-card desk-card--chat reveal">
+      <div class="mini-chat" aria-hidden="true">
+        <div class="bubble bubble--in" style="--k:0">Welcome to the team!</div>
+        <div class="bubble bubble--in" style="--k:1">Coffee at 10?</div>
+        <div class="bubble bubble--out" style="--k:2">Sure, see you there</div>
+        <div class="typing" style="--k:3"><i></i><i></i><i></i></div>
       </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Visualization</div>
-        <div class="card-title">Power BI</div>
-        <div class="card-body">Ferramenta Ericsson de relatórios e analytics, também utilizada conectando-se a dados no Snowflake para dashboards operacionais de EDB e Supply Chain.</div>
-        <div class="badge-row"><span class="badge">DAX</span><span class="badge">Direct Query</span><span class="badge">Semantic Model</span></div>
+      <div class="desk-meta"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg> Microsoft Teams</div>
+      <h3 class="desk-title">Talk to your team</h3>
+      <p class="desk-body">Chats, calls and meetings. Most of your day-to-day communication happens here.</p>
+    </article>
+    <article class="desk-card desk-card--cal reveal" style="transition-delay:.1s">
+      <div class="mini-cal" aria-hidden="true">
+        <div class="cal-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+        <div class="cal-grid">
+          <b style="--c:1;--r:1;--s:2">Team meeting</b>
+          <b style="--c:2;--r:3;--s:2" class="is-you">1:1 with manager</b>
+          <b style="--c:4;--r:2;--s:3">Training</b>
+          <b style="--c:5;--r:1;--s:1">Coffee</b>
+        </div>
       </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-app-window"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Low-Code Apps</div>
-        <div class="card-title">Power Apps</div>
-        <div class="card-body">Use Power Apps para criar aplicações de negócio de baixo código integradas ao ecossistema Ericsson.</div>
-        <div class="badge-row"><span class="badge">Power Apps</span><span class="badge">Power Automate</span><span class="badge">Dataverse</span></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Productivity</div>
-        <div class="card-title">Microsoft 365 Suite</div>
-        <div class="card-body">O pacote Microsoft 365 inclui Teams, SharePoint, Excel, Word, PowerPoint e outras ferramentas aprovadas para uso corporativo no dia a dia.</div>
-        <div class="badge-row"><span class="badge">Teams</span><span class="badge">SharePoint</span><span class="badge">Excel</span><span class="badge">Word</span><span class="badge">PowerPoint</span></div>
-      </div>
-    </div>
+      <div class="desk-meta"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg> Outlook</div>
+      <h3 class="desk-title">Own your calendar</h3>
+      <p class="desk-body">Email and meetings. Accept invites early and block time for focused work.</p>
+    </article>
+    <article class="desk-card desk-card--files reveal" style="transition-delay:.2s">
+      <div class="mini-files" aria-hidden="true"><span>Onboarding guide</span><span>Team space</span><span>My files</span></div>
+      <div class="desk-meta"><svg class="ic" aria-hidden="true"><use href="#i-app-window"/></svg> SharePoint &amp; OneDrive</div>
+      <h3 class="desk-title">Find and share files</h3>
+      <p class="desk-body">Team sites, shared documents and your own work, saved in the cloud and safe.</p>
+    </article>
   </div>
 
-  <div class="sec-title">Learning</div>
-  <div class="card-grid">
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Learning</div>
-        <div class="card-title">Degreed</div>
-        <div class="card-body">Ericsson's one-stop learning platform for discovering internal and external learning resources, courses, and development content. Available courses and access can depend on eligibility or license.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sec-title">Work Environment</div>
-  <div class="card-grid">
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Setup</div>
-        <div class="card-title">Corporate Workstation</div>
-        <div class="card-body">Use your Ericsson-managed computer and approved software. Install developer tools such as Snowflake CLI or Cortex Code only when required for your assignment and approved for your environment.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Access</div>
-        <div class="card-title">Accounts &amp; Environments</div>
-        <div class="card-body">Use Ericsson SSO and request role-based access to IDAP/Snowflake, Azure DevOps, Power BI, Jira, and Microsoft Teams as needed. Access to dev, test, and production environments is role-dependent.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Daily</div>
-        <div class="card-title">Communication</div>
-        <div class="card-body">Use <strong>Microsoft Teams</strong> for day-to-day team communication. Follow your team calendar for stand-ups, sprint reviews, retrospectives, and other project meetings.</div>
-      </div>
-    </div>
+  <div class="sec-title">Getting set up</div>
+  <div class="setup">
+    <div class="setup-step reveal"><span class="setup-n">1</span><span class="setup-ic"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span><h3>Your laptop</h3><p>Use your Ericsson-managed computer and only approved software.</p></div>
+    <div class="setup-step reveal" style="transition-delay:.1s"><span class="setup-n">2</span><span class="setup-ic"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg></span><h3>Your access</h3><p>Sign in with your Ericsson account. Ask your manager which systems your role needs.</p></div>
+    <div class="setup-step reveal" style="transition-delay:.2s"><span class="setup-n">3</span><span class="setup-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span><h3>Stay safe</h3><p>Never share your password, and report anything suspicious to IT.</p></div>
+    <div class="setup-step reveal" style="transition-delay:.3s"><span class="setup-n">4</span><span class="setup-ic"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg></span><h3>Ask for help</h3><p>Stuck? IT Support for equipment, your buddy for everything else.</p></div>
   </div>
 
 </div>
@@ -1859,6 +2261,11 @@
 
   <!-- HERO -->
   <div class="story-hero">
+    <svg class="hero-waves" viewBox="0 0 400 400" aria-hidden="true">
+      <g class="hero-tower"><path d="M200 380 L170 200 L230 200 Z"/><path d="M178 250 H222 M184 300 H216 M190 340 H210"/><circle cx="200" cy="190" r="9"/></g>
+      <path class="wave" d="M150 150 A70 70 0 0 1 250 150"/><path class="wave" style="animation-delay:.8s" d="M120 120 A115 115 0 0 1 280 120"/>
+      <path class="wave" style="animation-delay:1.6s" d="M90 90 A160 160 0 0 1 310 90"/><path class="wave" style="animation-delay:2.4s" d="M60 60 A205 205 0 0 1 340 60"/>
+    </svg>
     <h2 class="story-hero-title">We don't make radios.<br>We build the infrastructure<br>that connects the world.</h2>
     <p class="story-hero-sub">For 150 years, and for more than a century in Brazil, Ericsson has been the invisible force behind every call, every message and every breakthrough in human communication. You are now part of that story.</p>
   </div>
@@ -1882,7 +2289,7 @@
             <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>Lars Magnus Ericsson was 30 years old when he opened a tiny workshop in central Stockholm to repair telegraph instruments. He didn't have investors or a master plan. He had skilled hands and a conviction that communication would change people's lives.</p>
-              <p>Everything you will see in this building (every radio, every network, every line of data) started there, on a single workbench.</p>
+              <p>Everything you will see in this building (every radio, every network, every connection) started there, on a single workbench.</p>
               <div class="tl-fact"><strong>Did you know?</strong>Ericsson is one of the oldest technology companies still operating in the world. It was founded the same year the telephone was patented.</div>
               <div class="tl-gallery">
                 <figure><img src="images/timeline/1876-2.jpg" alt="Ericsson telegraph instrument" data-credit="Holger Ellgaard, Public domain, via Wikimedia Commons" loading="lazy"><figcaption>Ericsson telegraph instrument<span>Holger Ellgaard, Public domain, via Wikimedia Commons</span></figcaption></figure>
@@ -1980,6 +2387,9 @@
               <p>On July 1st, 1991, the world's first GSM call was made in Finland over a network built with Ericsson equipment. Mobile communication went digital, and a global standard was born that would later connect billions of people.</p>
               <p>Every SMS you have ever sent comes from this moment.</p>
               <div class="tl-fact"><strong>Did you know?</strong>That first call was made by Finland's Prime Minister at the time, Harri Holkeri.</div>
+              <div class="tl-gallery">
+                <figure><img src="images/timeline/1991-3.jpg" alt="Ericsson GH174, made in 1993, one of the first Ericsson GSM phones" data-credit="The Norwegian Telecom Museum, CC BY-SA 4.0, via Wikimedia Commons" loading="lazy"><figcaption>Ericsson GH174, made in 1993, one of the first Ericsson GSM phones<span>The Norwegian Telecom Museum, CC BY-SA 4.0, via Wikimedia Commons</span></figcaption></figure>
+              </div>
             </div>
           </div>
         </div>
@@ -1988,7 +2398,7 @@
           <div class="tl-year">1994</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1994" style="--m1:#0A2370;--m2:#1A5AD0"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-bluetooth"/></svg></div><img src="images/timeline/1994.jpg" alt="Bluetooth technology" loading="lazy"></div>
+            <div class="tl-media" data-year="1994" style="--m1:#0A2370;--m2:#1A5AD0"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-bluetooth"/></svg></div><img src="images/timeline/1994.jpg" alt="King Harald Bluetooth, 16th-century fresco in Roskilde Cathedral, Denmark" data-credit="Orf3us, public domain, via Wikimedia Commons" loading="lazy"></div>
             <div class="tl-title">Bluetooth is Born</div>
             <div class="tl-body">An Ericsson engineer invents the technology now inside billions of devices.</div>
             <div class="tl-more-cta">Read the story</div>
@@ -2058,7 +2468,7 @@
             <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>Every chapter you just read was written by people who, at some point, were also new here. Someone was the first intern on the 1956 factory floor. Someone was the junior engineer in the room for the first GSM call.</p>
-              <p><strong>Today, that someone is you.</strong> The story didn't end in 2019. It continues with the decisions, the code, the data and the questions you bring from today on.</p>
+              <p><strong>Today, that someone is you.</strong> The story didn't end in 2019. It continues with the ideas, the work and the questions you bring from today on.</p>
               <div class="tl-fact"><strong>The next chapter</strong>We don't know yet what the next milestone on this timeline will be. We do know who will help build it.</div>
             </div>
           </div>
@@ -2069,144 +2479,117 @@
   </div>
 
   <!-- WHAT WE REALLY DO -->
-  <div class="sec-title reveal" style="margin-top:56px">What We Really Do</div>
+  <div class="sec-title reveal" style="margin-top:56px">What we really do</div>
   <p class="impact-intro reveal">On paper, we manufacture <strong>radio units</strong>. In practice, every radio that leaves São José dos Campos becomes the invisible link between a person and everything that matters to them. Nobody sees it. Nobody thanks it. <strong>But nothing works without it.</strong></p>
 
-  <div class="impact-flow">
-    <div class="impact-step reveal">
-      <div class="impact-num">01</div>
-      <div class="impact-icon"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div>
-      <div class="impact-title">Built Here</div>
-      <div class="impact-body">Radios are planned, assembled and tested by people, in the same city where you are today.</div>
-    </div>
-    <div class="impact-step reveal" style="transition-delay:.12s">
-      <div class="impact-num">02</div>
-      <div class="impact-icon"><svg class="ic" aria-hidden="true"><use href="#i-radio-tower"/></svg></div>
-      <div class="impact-title">Raised on a Tower</div>
-      <div class="impact-body">On a rooftop, a mast or a hilltop, each radio becomes part of a network.</div>
-    </div>
-    <div class="impact-step reveal" style="transition-delay:.24s">
-      <div class="impact-num">03</div>
-      <div class="impact-icon"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg></div>
-      <div class="impact-title">Carrying Signal</div>
-      <div class="impact-body">Voice and data flow to everyone within reach, day and night, without stopping.</div>
-    </div>
-    <div class="impact-step final reveal" style="transition-delay:.36s">
-      <div class="impact-num">04</div>
-      <div class="impact-icon"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></div>
-      <div class="impact-title">Becoming a Moment</div>
-      <div class="impact-body">A call, a message, a video that matters to someone. <strong>That is our real product.</strong></div>
-    </div>
+  <div class="journey reveal">
+    <svg class="journey-scene" viewBox="0 30 1200 140" aria-hidden="true">
+      <path id="journey-path" class="journey-line" d="M150 110 H1050"/>
+      <path class="journey-line journey-line--lit" d="M150 110 H1050"/>
+      <g class="journey-waves"><path d="M560 70 A60 60 0 0 1 640 70"/><path d="M535 45 A95 95 0 0 1 665 45"/></g>
+      <g class="journey-st" style="--k:0"><circle cx="150" cy="110" r="44"/><use href="#i-factory" x="132" y="92" width="36" height="36"/></g>
+      <g class="journey-st" style="--k:1"><circle cx="450" cy="110" r="44"/><use href="#i-radio-tower" x="432" y="92" width="36" height="36"/></g>
+      <g class="journey-st" style="--k:2"><circle cx="750" cy="110" r="44"/><use href="#i-signal" x="732" y="92" width="36" height="36"/></g>
+      <g class="journey-st" style="--k:3"><circle cx="1050" cy="110" r="44"/><use href="#i-heart" x="1032" y="92" width="36" height="36"/></g>
+      <circle class="journey-packet" r="7"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#journey-path"/></animateMotion></circle>
+    </svg>
+    <ol class="journey-steps">
+      <li><span>01</span><h3>Built here</h3><p>Radios are planned, assembled and tested by people, in the same city where you are today.</p></li>
+      <li><span>02</span><h3>Raised on a tower</h3><p>On a rooftop, a mast or a hilltop, each radio becomes part of a network.</p></li>
+      <li><span>03</span><h3>Carrying signal</h3><p>Voice and data flow to everyone within reach, day and night, without stopping.</p></li>
+      <li class="is-final"><span>04</span><h3>Becoming a moment</h3><p>A call, a message, a video that matters to someone. <strong>That is our real product.</strong></p></li>
+    </ol>
   </div>
 
-  <div class="moments-grid">
-    <div class="moment reveal">
-      <div class="moment-icon"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></div>
-      <div class="moment-text">"A father working abroad watches his daughter take her first steps, live, from 8,000 km away."</div>
-      <div class="moment-tag">Family</div>
-    </div>
-    <div class="moment reveal" style="transition-delay:.1s">
-      <div class="moment-icon"><svg class="ic" aria-hidden="true"><use href="#i-ambulance"/></svg></div>
-      <div class="moment-text">"An emergency call gets through on a rural road at 3 a.m., because there was a signal."</div>
-      <div class="moment-tag">Safety</div>
-    </div>
-    <div class="moment reveal" style="transition-delay:.2s">
-      <div class="moment-icon"><svg class="ic" aria-hidden="true"><use href="#i-wheat"/></svg></div>
-      <div class="moment-text">"A farmer in the interior of Brazil checks the weather, sells her harvest and gets paid, all from a phone."</div>
-      <div class="moment-tag">Opportunity</div>
-    </div>
-    <div class="moment reveal" style="transition-delay:.3s">
-      <div class="moment-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div>
-      <div class="moment-text">"A student in a small town attends classes from a university she has never been able to visit."</div>
-      <div class="moment-tag">Education</div>
-    </div>
+  <div class="notes">
+    <article class="note reveal" style="transition-delay:0s">
+      <div class="note-head"><span class="note-ic"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></span><span class="note-app">Family</span><span class="note-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="note-time">now</span></div>
+      <p class="note-text">A father working abroad watches his daughter take her first steps, live, from 8,000 km away.</p>
+    </article>
+    <article class="note reveal" style="transition-delay:0.12s">
+      <div class="note-head"><span class="note-ic"><svg class="ic" aria-hidden="true"><use href="#i-ambulance"/></svg></span><span class="note-app">Safety</span><span class="note-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="note-time">now</span></div>
+      <p class="note-text">An emergency call gets through on a rural road at 3 a.m., because there was a signal.</p>
+    </article>
+    <article class="note reveal" style="transition-delay:0.24s">
+      <div class="note-head"><span class="note-ic"><svg class="ic" aria-hidden="true"><use href="#i-wheat"/></svg></span><span class="note-app">Opportunity</span><span class="note-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="note-time">now</span></div>
+      <p class="note-text">A farmer in the interior of Brazil checks the weather, sells her harvest and gets paid, all from a phone.</p>
+    </article>
+    <article class="note reveal" style="transition-delay:0.36s">
+      <div class="note-head"><span class="note-ic"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span class="note-app">Education</span><span class="note-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="note-time">now</span></div>
+      <p class="note-text">A student in a small town attends classes from a university she has never been able to visit.</p>
+    </article>
   </div>
 
-  <div class="fit-box reveal">
-    <div class="fit-icon"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></div>
-    <div>
-      <div class="fit-title">And where does our team fit in?</div>
-      <div class="fit-body">Every radio that leaves the factory is the result of thousands of decisions: what to buy, when to build, where to ship. Our team turns Supply &amp; Manufacturing data into those decisions. <em>When the data is right, the radio arrives on time. When the radio arrives on time, a network goes live. When a network goes live, someone, somewhere, gets connected.</em></div>
+  <section class="chain reveal">
+    <div class="chain-intro">
+      <h3 class="chain-title">And where do you fit in?</h3>
+      <p class="chain-body">Every radio that leaves the factory is the result of thousands of decisions: what to buy, when to build, where to ship, who to hire, how to pay. Whatever your area, some of those decisions will be yours.</p>
     </div>
-  </div>
-
-  <div class="meet-cta reveal">
-    <div>
-      <div class="meet-cta-title">Want to see what that looks like in practice?</div>
-      <div class="meet-cta-body">Meet the people on our team and the projects they built here.</div>
-    </div>
-    <button type="button" class="meet-cta-btn" data-goto-tab="contributions">See our contributions</button>
-  </div>
+    <ol class="chain-steps">
+      <li style="--k:0">Your part is done well</li>
+      <li style="--k:1">The radio arrives on time</li>
+      <li style="--k:2">A network goes live</li>
+      <li style="--k:3">Someone, somewhere, gets connected</li>
+    </ol>
+  </section>
 
   <!-- INTERN GROWTH NARRATIVE -->
-  <div class="sec-title">You Are Part of This Story</div>
-  <div class="story-quote-box">
-    <p>"Being an intern at Ericsson isn't just a line on your CV. It's proof that at the beginning of your career, you helped connect the world."</p>
-  </div>
+  <div class="sec-title">You are part of this story</div>
+  <figure class="pull reveal">
+    <blockquote>Being an intern at Ericsson isn’t just a line on your CV. It’s proof that, at the beginning of your career, you helped connect the world.</blockquote>
+  </figure>
 
-  <div class="card-grid" style="margin-top:20px">
-    <div class="card">
-      <div class="card-header" style="background:linear-gradient(135deg,rgba(0,20,60,.9),rgba(0,80,180,.6))">
-        <div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></div>
-      </div>
-      <div class="card-content">
-        <div class="card-eyebrow">Your Edge</div>
-        <div class="card-title">Proactivity</div>
-        <div class="card-body">The interns who stand out here are not always the most technical. They ask the next question, propose a solution before anyone asks for one, and treat every task as if it matters.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header" style="background:linear-gradient(135deg,rgba(0,20,60,.9),rgba(0,100,160,.6))">
-        <div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-trending-up"/></svg></div>
-      </div>
-      <div class="card-content">
-        <div class="card-eyebrow">Your Growth</div>
-        <div class="card-title">Evolution Along the Way</div>
-        <div class="card-body">From your first week you work on the same data, decisions and deadlines as the rest of the team. Most people wait years for that kind of exposure.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header" style="background:linear-gradient(135deg,rgba(0,20,60,.9),rgba(0,150,160,.6))">
-        <div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-door-open"/></svg></div>
-      </div>
-      <div class="card-content">
-        <div class="card-eyebrow">Your Future</div>
-        <div class="card-title">Opportunities Within</div>
-        <div class="card-body">Ericsson invests heavily in its interns. From internal mobility to full-time offers, from local SJC projects to global initiatives, the doors you open here stay open after the internship ends.</div>
-      </div>
-    </div>
+  <div class="poster-row">
+    <article class="poster poster--navy reveal">
+      <div class="poster-tag">Your edge</div>
+      <h3 class="poster-title">Ask the next question.</h3>
+      <p class="poster-body">The interns who stand out here are not always the most technical. They ask the next question, propose a solution before anyone asks for one, and treat every task as if it matters.</p>
+      <svg class="poster-art" viewBox="0 0 240 240" aria-hidden="true"><circle cx="240" cy="240" r="60"/><circle cx="240" cy="240" r="110"/><circle cx="240" cy="240" r="160"/><circle cx="240" cy="240" r="210"/></svg>
+    </article>
+    <article class="poster poster--blue reveal" style="transition-delay:.12s">
+      <div class="poster-tag">Your growth</div>
+      <h3 class="poster-title">Real work from week one.</h3>
+      <p class="poster-body">From your first week you work on the same projects, decisions and deadlines as the rest of the team. Most people wait years for that kind of exposure.</p>
+      <svg class="poster-art poster-art--bars" viewBox="0 0 240 240" aria-hidden="true"><rect x="20" y="170" width="36" height="70"/><rect x="76" y="120" width="36" height="120"/><rect x="132" y="70" width="36" height="170"/><rect x="188" y="20" width="36" height="220"/></svg>
+    </article>
+    <article class="poster poster--light reveal" style="transition-delay:.24s">
+      <div class="poster-tag">Your future</div>
+      <h3 class="poster-title">Doors that stay open.</h3>
+      <p class="poster-body">Ericsson invests in its interns. From internal mobility to full-time offers, from local SJC projects to global initiatives, the doors you open here stay open after the internship ends.</p>
+      <svg class="poster-art poster-art--rings" viewBox="0 0 240 240" aria-hidden="true"><circle cx="90" cy="170" r="70"/><circle cx="170" cy="170" r="70"/></svg>
+    </article>
   </div>
 
   <!-- LEARNING PLATFORMS -->
-  <div class="sec-title" style="margin-top:40px">Keep Growing</div>
-  <div class="card-grid">
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Ericsson Learning</div>
-        <div class="card-title">Degreed</div>
-        <div class="card-body">Ericsson's official learning platform. Courses, learning paths and certifications. Your development is a company priority.</div>
-        <div class="badge-row"><span class="badge">Courses</span><span class="badge">Learning Paths</span><span class="badge">Certifications</span></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Snowflake University</div>
-        <div class="card-title">SnowU</div>
-        <div class="card-body">Free, self-paced courses directly from Snowflake. Build expertise on the platform you work with every day, with badges and certifications along the way.</div>
-        <div class="badge-row"><span class="badge">SnowPro Core</span><span class="badge">Hands-on Labs</span><span class="badge">Free</span></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg></div></div>
-      <div class="card-content">
-        <div class="card-eyebrow">Mindset</div>
-        <div class="card-title">How to Stand Out</div>
-        <div class="card-body">Ask questions in every meeting. Volunteer for cross-functional tasks. Document everything you learn. Share it with the team. The interns who do this finish their internship with a career already started.</div>
-        <div class="badge-row"><span class="badge">Curiosity</span><span class="badge">Documentation</span><span class="badge">Visibility</span></div>
-      </div>
-    </div>
+  <div class="sec-title" style="margin-top:56px">Keep growing</div>
+  <div class="grow">
+    <article class="grow-card grow-card--degreed reveal">
+      <div class="grow-art fan" aria-hidden="true"><span>Learning path</span><span>Certification</span><span>Course</span></div>
+      <div class="grow-meta">Ericsson Learning</div>
+      <h3 class="grow-title">Degreed</h3>
+      <p class="grow-body">Ericsson's official learning platform: courses, learning paths and certifications. Your development is a company priority.</p>
+    </article>
+    <article class="grow-card grow-card--snow reveal" style="transition-delay:.12s">
+      <svg class="grow-art net" viewBox="0 0 200 120" aria-hidden="true">
+        <path d="M100 60 L30 25 M100 60 L40 100 M100 60 L170 20 M100 60 L165 95 M30 25 L40 100 M170 20 L165 95"/>
+        <circle cx="30" cy="25" r="7" style="--k:1"/><circle cx="40" cy="100" r="7" style="--k:2"/><circle cx="170" cy="20" r="7" style="--k:3"/><circle cx="165" cy="95" r="7" style="--k:4"/>
+        <circle class="net-you" cx="100" cy="60" r="12"/>
+      </svg>
+      <div class="grow-meta">People</div>
+      <h3 class="grow-title">Your network</h3>
+      <p class="grow-body">Have a coffee with someone from a different area every week. The people you meet here will open more doors than any course.</p>
+    </article>
+    <article class="grow-card grow-card--mind reveal" style="transition-delay:.24s">
+      <ul class="grow-art ticks" aria-label="Habits of interns who stand out">
+        <li style="--k:0">Ask a question in every meeting</li>
+        <li style="--k:1">Volunteer for cross-functional tasks</li>
+        <li style="--k:2">Document what you learn</li>
+        <li style="--k:3">Share it with the team</li>
+      </ul>
+      <div class="grow-meta">Mindset</div>
+      <h3 class="grow-title">How to stand out</h3>
+      <p class="grow-body">The interns who do this finish their internship with a career already started.</p>
+    </article>
   </div>
 
   <!-- CLOSING MANIFESTO -->
@@ -2289,13 +2672,13 @@
         <div class="team-avatar">NS<img src="images/team/person-2.jpg" alt="Name Surname"></div>
         <div>
           <div class="team-name">Name Surname</div>
-          <div class="team-role">Data Engineer</div>
+          <div class="team-role">Role, Area</div>
           <div class="team-since">X years at Ericsson</div>
         </div>
       </div>
       <div class="team-quote">"What surprised you most when you joined? What still makes you proud?"</div>
       <div class="team-ask-label">Ask me about</div>
-      <div class="badge-row"><span class="badge">Snowflake</span><span class="badge">dbt</span><span class="badge">Pipelines</span></div>
+      <div class="badge-row"><span class="badge">Topic</span><span class="badge">Topic</span><span class="badge">Topic</span></div>
       <div class="team-cta"></div>
 
       <div class="member-detail">
@@ -2320,13 +2703,13 @@
         <div class="team-avatar">NS<img src="images/team/person-3.jpg" alt="Name Surname"></div>
         <div>
           <div class="team-name">Name Surname</div>
-          <div class="team-role">Analytics Engineer</div>
+          <div class="team-role">Role, Area</div>
           <div class="team-since">X years at Ericsson</div>
         </div>
       </div>
       <div class="team-quote">"A moment when your work made a real difference to the factory or the business."</div>
       <div class="team-ask-label">Ask me about</div>
-      <div class="badge-row"><span class="badge">Data Modeling</span><span class="badge">SQL</span><span class="badge">Supply Chain</span></div>
+      <div class="badge-row"><span class="badge">Topic</span><span class="badge">Topic</span><span class="badge">Topic</span></div>
       <div class="team-cta"></div>
 
       <div class="member-detail">
@@ -2349,13 +2732,13 @@
         <div class="team-avatar">NS<img src="images/team/person-4.jpg" alt="Name Surname"></div>
         <div>
           <div class="team-name">Name Surname</div>
-          <div class="team-role">BI Developer, former intern</div>
+          <div class="team-role">Role, former intern</div>
           <div class="team-since">Started as an intern in 20XX</div>
         </div>
       </div>
       <div class="team-quote">"I was sitting where you are. Here is what I wish someone had told me on day one…"</div>
       <div class="team-ask-label">Ask me about</div>
-      <div class="badge-row"><span class="badge">Power BI</span><span class="badge">Intern Life</span><span class="badge">First Steps</span></div>
+      <div class="badge-row"><span class="badge">Topic</span><span class="badge">Intern Life</span><span class="badge">First Steps</span></div>
       <div class="team-cta"></div>
 
       <div class="member-detail">
@@ -2421,7 +2804,7 @@
   </div>
 </div>
 
-<footer>Ericsson DAP, Supply &amp; Manufacturing. Historical photographs via Wikimedia Commons, credited on each photo. Icons by Lucide (ISC licence).</footer>
+<footer>Ericsson, São José dos Campos. Historical photographs via Wikimedia Commons, credited on each photo. Icons by Lucide (ISC licence).</footer>
 
 <!-- Team member modal -->
 <div class="tl-modal" id="member-modal" role="dialog" aria-modal="true" aria-label="Team member details" aria-hidden="true">
@@ -2610,7 +2993,16 @@ updateProgress();
 // ── Timeline media: use the photo if it exists, otherwise keep the illustration
 document.querySelectorAll('.tl-media img').forEach(function (img) {
   var media = img.parentNode;
-  function ok()   { media.classList.add('has-img'); }
+  function ok()   {
+    media.classList.add('has-img');
+    // Blurred copy of the same photo fills the space around the contained image
+    if (!media.querySelector('.tl-media-bg')) {
+      var bg = document.createElement('div');
+      bg.className = 'tl-media-bg';
+      bg.style.backgroundImage = 'url("' + img.getAttribute('src') + '")';
+      media.insertBefore(bg, img);
+    }
+  }
   function fail() { img.remove(); }
   if (img.complete) { img.naturalWidth > 0 ? ok() : fail(); }
   else { img.addEventListener('load', ok); img.addEventListener('error', fail); }
@@ -2896,6 +3288,12 @@ document.addEventListener('keydown', function (e) {
     else if (e.key === 'ArrowLeft' && current > 0) open(current - 1);
   });
 })();
+
+// ── Squad flow: pulse travels the full height of the rail ──
+document.querySelectorAll('.flow').forEach(function (f) {
+  function set() { f.style.setProperty('--flow-h', (f.offsetHeight - 48) + 'px'); }
+  set(); window.addEventListener('resize', set);
+});
 
 // ── Scroll reveal ──────────────────────────────────────────
 (function () {
