@@ -1051,20 +1051,162 @@
     .tl-gallery figcaption span { display: block; margin-top: 2px; font-size: .64rem; color: var(--muted); }
     .tl-modal-media .tl-media.has-img { cursor: zoom-in; }
 
+    /* ════════════════════════════════════════════════════════
+       Refinement pass (design review, Dec 2026)
+       Sources: Hallmark (no emoji icons, no eyebrows / tracked caps),
+       Jakub's skills (type + motion values), Taste Skill (copy tells).
+       ════════════════════════════════════════════════════════ */
+    :root {
+      --ease-out: cubic-bezier(.2, 0, 0, 1);
+      --dur-fast: 150ms;
+      --dur-med: 250ms;
+      --dur-slow: 400ms;
+      --ink: #FFFFFF;
+      --ink-2: rgba(255,255,255,.75);
+      --ink-3: rgba(255,255,255,.5);
+    }
+    html, body { overflow-x: clip; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* Icons (Lucide sprite) */
+    .ic {
+      width: 1em; height: 1em; display: inline-block; vertical-align: middle;
+      fill: none; stroke: currentColor; stroke-width: 1.5;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .card-icon, .value-icon, .impact-icon, .moment-icon, .fit-icon { color: var(--cyan); line-height: 1; }
+    .card-icon { font-size: 2.6rem; }
+    .card-icon .ic, .tl-media-icon .ic { stroke-width: 1.25; }
+    .value-icon { font-size: 1.9rem; }
+    .impact-icon { font-size: 2rem; }
+    .moment-icon { font-size: 1.5rem; }
+    .fit-icon { font-size: 2.6rem; }
+    .tl-media-icon { color: rgba(255,255,255,.92); font-size: 3rem; }
+    .tl-modal-media .tl-media-icon { font-size: 5rem; }
+    .photo-missing .ic { font-size: 1.5rem; }
+    .impact-step.final .impact-icon { color: #fff; }
+
+    /* Typography (Jakub): balanced headings, pretty paragraphs, tight display tracking */
+    h1, h2, h3, h4, .sec-title, .card-title, .culture-title, .value-title, .tl-title, .tl-modal-title,
+    .impact-title, .fit-title, .contrib-title, .story-hero-title, .project-name, .team-name {
+      text-wrap: balance;
+    }
+    p, .card-body, .culture-body, .value-body, .tl-body, .impact-body, .moment-text, .fit-body,
+    .team-quote, .project-desc, .member-bio, .impact-intro, .team-intro, .contrib-sub {
+      text-wrap: pretty;
+    }
+    .banner h1, .story-hero-title, .contrib-title, .manifesto p.strong, .tl-modal-title { letter-spacing: -0.015em; }
+    .stat-num, .tl-year, .tl-modal-year, .impact-num, .progress-label, .tl-modal-counter { font-variant-numeric: tabular-nums; }
+    .impact-intro, .team-intro, .contrib-sub, .story-hero-sub, .tl-modal-body p { max-width: 68ch; }
+
+    /* No eyebrows, no tracked capitals (Hallmark floor 9): labels are the body face, a step smaller */
+    .sec-title {
+      font-size: 1.45rem; font-weight: 700; color: var(--ink);
+      letter-spacing: -0.01em; text-transform: none;
+      margin: 64px 0 20px;
+    }
+    .sec-title:first-child { margin-top: 0; }
+    .tab-btn, .badge, .card-eyebrow, .stat-lbl, .day-label, .progress-label, .congrats,
+    .tl-hint, .tl-more-cta, .tl-fact strong, .tl-modal-nav button, .tl-modal-counter,
+    .impact-num, .moment-tag, .team-role, .team-ask-label, .team-cta, .project-meta, .mm-section,
+    .meet-cta-btn, .topbar-right, .legend-item, .legend-locations span, footer, .manifesto-sign,
+    .manifesto-eyebrow, .story-hero-eyebrow, .banner-eyebrow {
+      text-transform: none; letter-spacing: normal;
+    }
+    .tab-btn { font-size: 14px; font-weight: 500; }
+    .tab-btn.active { font-weight: 700; }
+    .badge { font-size: .74rem; font-weight: 500; padding: 3px 10px; }
+    .card-eyebrow { font-size: .78rem; color: var(--ink-3); font-weight: 500; }
+    .stat-lbl { font-size: .85rem; color: var(--ink-3); }
+    .day-label { font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .progress-label { font-size: .85rem; }
+    .tl-hint { font-size: .82rem; color: var(--ink-3); margin: -8px 0 6px; }
+    .tl-more-cta { font-size: .78rem; font-weight: 600; color: var(--cyan); }
+    .tl-fact strong { font-size: .78rem; font-weight: 700; }
+    .tl-modal-nav button { font-size: .82rem; }
+    .impact-num { font-size: .82rem; font-weight: 700; }
+    .moment-tag { font-size: .76rem; color: var(--ink-3); }
+    .team-role { font-size: .82rem; font-weight: 600; }
+    .team-ask-label { font-size: .76rem; color: var(--ink-3); }
+    .team-cta { font-size: .8rem; font-weight: 600; }
+    .project-meta { font-size: .78rem; color: var(--ink-3); }
+    .mm-section { font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .meet-cta-btn { font-size: .88rem; }
+    .topbar-right { font-size: 12px; }
+    footer { font-size: .78rem; }
+    .manifesto-eyebrow { font-size: clamp(1.05rem, 2.1vw, 1.45rem); font-weight: 300; color: rgba(255,255,255,.88); margin-bottom: 12px; }
+    .manifesto-sign { font-size: .9rem; }
+    .banner-eyebrow { font-size: 1rem; font-weight: 500; color: var(--ink-2); }
+
+    /* Motion (Jakub): named properties only, ease-out, press scale .96 */
+    button, .tab-btn, .tl-card, .team-card, .meet-cta-btn {
+      transition-timing-function: var(--ease-out);
+    }
+    button:not([disabled]):active, .meet-cta-btn:active { transform: scale(.96); transition: transform var(--dur-fast) var(--ease-out); }
+    .tl-modal-box { animation: tlRise var(--dur-slow) var(--ease-out); }
+    @keyframes tlRise { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+    .progress-fill { width: 100% !important; transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .4s var(--ease-out); }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; transition: none; }
+    @media (prefers-reduced-motion: reduce) {
+      button:active, .meet-cta-btn:active { transform: none; }
+      .progress-fill { transition: none; }
+    }
+
     /* ── Footer ──────────────────────────────────────────── */
     footer {
       text-align: center;
       padding: 28px;
-      font-size: .68rem;
+      font-size: .8rem;
       color: var(--muted);
       border-top: 1px solid var(--border);
-      letter-spacing: .12em;
-      text-transform: uppercase;
       margin-top: 20px;
     }
+    button { font-family: inherit; }
   </style>
 </head>
 <body>
+<!-- Icons: Lucide 0.468.0 (ISC licence, lucide.dev) -->
+<svg class="icon-sprite" aria-hidden="true" style="display:none">
+<symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol>
+<symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></symbol>
+<symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+<symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M17 18h1" /> <path d="M12 18h1" /> <path d="M7 18h1" /></symbol>
+<symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-snowflake" viewBox="0 0 24 24"><line x1="2" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="22" /> <path d="m20 16-4-4 4-4" /> <path d="m4 8 4 4-4 4" /> <path d="m16 4-4 4-4-4" /> <path d="m8 20 4-4 4 4" /></symbol>
+<symbol id="i-app-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M10 4v4" /> <path d="M2 8h20" /> <path d="M6 4v4" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
+<symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol>
+<symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17" /></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol>
+<symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" /> <path d="m6.2 5.3 3.1 3.9" /> <path d="m12.4 3.4 3.1 4" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></symbol>
+<symbol id="i-radio-tower" viewBox="0 0 24 24"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" /> <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" /> <circle cx="12" cy="9" r="2" /> <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" /> <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" /> <path d="M9.5 18h5" /> <path d="m8 22 4-11 4 11" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /></symbol>
+<symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 20h.01" /> <path d="M7 20v-4" /> <path d="M12 20v-8" /> <path d="M17 20V8" /> <path d="M22 4v16" /></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+<symbol id="i-baby" viewBox="0 0 24 24"><path d="M9 12h.01" /> <path d="M15 12h.01" /> <path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /> <path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /></symbol>
+<symbol id="i-ambulance" viewBox="0 0 24 24"><path d="M10 10H6" /> <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14" /> <path d="M8 8v4" /> <path d="M9 18h6" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol>
+<symbol id="i-wheat" viewBox="0 0 24 24"><path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /> <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" /> <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" /> <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" /> <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /> <path d="M3.477 10.896a4 4 0 0 1 .585-.396" /> <path d="M19.938 10.5a4 4 0 0 1 .585.396" /> <path d="M6 18a4 4 0 0 1-1.967-.516" /> <path d="M19.967 17.484A4 4 0 0 1 18 18" /></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /> <polyline points="16 7 22 7 22 13" /></symbol>
+<symbol id="i-door-open" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14" /> <path d="M2 20h3" /> <path d="M13 20h9" /> <path d="M10 12v.01" /> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol>
+</svg>
 
 <!-- Animated network background -->
 <canvas id="bg-canvas"></canvas>
@@ -1074,14 +1216,14 @@
   <div class="topbar-brand">
     <span class="topbar-logo">≡</span>
     Ericsson DAP
-    <span class="topbar-sub">· Supply &amp; Manufacturing</span>
+    <span class="topbar-sub">Supply &amp; Manufacturing</span>
   </div>
   <div class="topbar-right">Data Analytics Platform</div>
 </div>
 
 <!-- Banner -->
 <div class="banner">
-  <div class="banner-eyebrow">Onboarding · Intern Program</div>
+  <div class="banner-eyebrow">Intern onboarding program</div>
   <h1>Welcome to Ericsson!</h1>
   <div class="banner-line"></div>
 </div>
@@ -1089,7 +1231,7 @@
 <!-- Tab navigation -->
 <div class="tab-nav">
   <button class="tab-btn active" data-tab="overview">Overview</button>
-  <button class="tab-btn" data-tab="story">🌍 Our Story</button>
+  <button class="tab-btn" data-tab="story">Our Story</button>
   <button class="tab-btn" data-tab="tools">Tools &amp; Technologies</button>
   <button class="tab-btn" data-tab="contributions">Our Contributions</button>
   <button class="tab-btn" data-tab="checklist">First Days Checklist</button>
@@ -1098,12 +1240,12 @@
 <!-- ═══════════════ TAB 1 — Overview ═══════════════ -->
 <div id="overview" class="tab-panel active">
 
-  <div class="sec-title">Ericsson by the Numbers</div>
+  <div class="sec-title">Ericsson by the numbers</div>
   <div class="stat-row">
-    <div class="stat-card"><div class="stat-num">~95K</div><div class="stat-lbl">Global Employees</div></div>
-    <div class="stat-card"><div class="stat-num">180+</div><div class="stat-lbl">Countries of Operation</div></div>
-    <div class="stat-card"><div class="stat-num">150</div><div class="stat-lbl">Years of History</div></div>
-    <div class="stat-card"><div class="stat-num">40%+</div><div class="stat-lbl">Global 5G Networks</div></div>
+    <div class="stat-card"><div class="stat-num">~95K</div><div class="stat-lbl">Employees worldwide</div></div>
+    <div class="stat-card"><div class="stat-num">180+</div><div class="stat-lbl">Countries where we operate</div></div>
+    <div class="stat-card"><div class="stat-num">150</div><div class="stat-lbl">Years of history</div></div>
+    <div class="stat-card"><div class="stat-num">1924</div><div class="stat-lbl">Year Ericsson arrived in Brazil</div></div>
   </div>
   <div class="sec-title">Our Global Presence</div>
   <div class="map-wrapper">
@@ -1479,24 +1621,24 @@
   <div class="sec-title">Our Values</div>
   <div class="value-grid">
     <div class="value-card">
-      <div class="value-icon">🏆</div>
+      <div class="value-icon"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></div>
       <div class="value-title">Professionalism</div>
       <div class="value-body">We act with competence, accountability, and high standards in everything we do.</div>
     </div>
     <div class="value-card">
-      <div class="value-icon">🤝</div>
+      <div class="value-icon"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></div>
       <div class="value-title">Respect</div>
-      <div class="value-body">We value every person and perspective — in our team and with our customers.</div>
+      <div class="value-body">We value every person and every perspective, in our team and with our customers.</div>
     </div>
     <div class="value-card">
-      <div class="value-icon">💪</div>
+      <div class="value-icon"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg></div>
       <div class="value-title">Perseverance</div>
       <div class="value-body">We stay committed to our goals, even in the face of challenges and change.</div>
     </div>
     <div class="value-card">
-      <div class="value-icon">⚖️</div>
+      <div class="value-icon"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></div>
       <div class="value-title">Integrity</div>
-      <div class="value-body">We are honest, transparent, and do what is right — always.</div>
+      <div class="value-body">We are honest and transparent, and we do what is right.</div>
     </div>
   </div>
 
@@ -1535,7 +1677,7 @@
         </svg>
       </div>
       <div class="culture-title">We collaborate.</div>
-      <div class="culture-body">We work as one Ericsson — sharing knowledge, building on each other's strengths.</div>
+      <div class="culture-body">We work as one Ericsson, sharing knowledge and building on each other's strengths.</div>
     </div>
     <div class="culture-card">
       <div class="culture-icon">
@@ -1559,10 +1701,10 @@
     </div>
   </div>
 
-  <div class="sec-title">Our Squad — DAP Supply &amp; Manufacturing</div>
+  <div class="sec-title">Our squad: DAP Supply &amp; Manufacturing</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-header"><div class="card-icon">📊</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Role</div>
         <div class="card-title">What We Do</div>
@@ -1570,7 +1712,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">🗄️</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Platform</div>
         <div class="card-title">How We Enable It</div>
@@ -1578,7 +1720,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">🌍</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Reach</div>
         <div class="card-title">Our Impact</div>
@@ -1590,7 +1732,7 @@
   <div class="sec-title">Key Contacts</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-header"><div class="card-icon">🏭</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Technical</div>
         <div class="card-title">Manufacturing &amp; Engineering</div>
@@ -1598,7 +1740,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">📋</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Project / TPI</div>
         <div class="card-title">PMO &amp; Strategy / TPI Project Manager</div>
@@ -1606,7 +1748,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">🔐</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Infrastructure</div>
         <div class="card-title">IT Support</div>
@@ -1614,7 +1756,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">👥</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">People</div>
         <div class="card-title">HR Direct / EDB People Support</div>
@@ -1632,7 +1774,7 @@
   <div class="sec-title">Data Stack</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-header"><div class="card-icon">❄️</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Cloud Data Platform</div>
         <div class="card-title">Snowflake / IDAP</div>
@@ -1641,7 +1783,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">📊</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Visualization</div>
         <div class="card-title">Power BI</div>
@@ -1650,7 +1792,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">🟦</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-app-window"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Low-Code Apps</div>
         <div class="card-title">Power Apps</div>
@@ -1659,7 +1801,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">💼</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Productivity</div>
         <div class="card-title">Microsoft 365 Suite</div>
@@ -1672,7 +1814,7 @@
   <div class="sec-title">Learning</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-header"><div class="card-icon">🎓</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Learning</div>
         <div class="card-title">Degreed</div>
@@ -1684,7 +1826,7 @@
   <div class="sec-title">Work Environment</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-header"><div class="card-icon">🖥️</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Setup</div>
         <div class="card-title">Corporate Workstation</div>
@@ -1692,7 +1834,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">🔑</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Access</div>
         <div class="card-title">Accounts &amp; Environments</div>
@@ -1700,7 +1842,7 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">📡</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Daily</div>
         <div class="card-title">Communication</div>
@@ -1717,14 +1859,13 @@
 
   <!-- HERO -->
   <div class="story-hero">
-    <div class="story-hero-eyebrow">150 Years · 180+ Countries · 40%+ of 5G Networks</div>
     <h2 class="story-hero-title">We don't make radios.<br>We build the infrastructure<br>that connects the world.</h2>
-    <p class="story-hero-sub">For 150 years — and more than a century in Brazil — Ericsson has been the invisible force behind every call, every message, every breakthrough in human communication. You are now part of that story.</p>
+    <p class="story-hero-sub">For 150 years, and for more than a century in Brazil, Ericsson has been the invisible force behind every call, every message and every breakthrough in human communication. You are now part of that story.</p>
   </div>
 
   <!-- TIMELINE — click any card to open the full story -->
   <div class="sec-title reveal">Our Legacy</div>
-  <div class="tl-hint">150 years in 11 moments · click a card to hear the story · drag or use the arrows</div>
+  <div class="tl-hint">Open any moment to read its story. Drag the timeline or use the arrows to travel through 150 years.</div>
   <div class="timeline-wrap">
     <button class="tl-nav tl-nav-prev" type="button" aria-label="Scroll timeline left">‹</button>
     <button class="tl-nav tl-nav-next" type="button" aria-label="Scroll timeline right">›</button>
@@ -1735,17 +1876,17 @@
           <div class="tl-year">1876</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1876" style="--m1:#3A2410;--m2:#7A5226"><div class="tl-media-icon">🔧</div><img src="images/timeline/1876.jpg" alt="Lars Magnus Ericsson and his wife Hilda with telecom equipment, Stockholm, 1880s" data-credit="Max Sievert · Public domain · Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-media" data-year="1876" style="--m1:#3A2410;--m2:#7A5226"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></div><img src="images/timeline/1876.jpg" style="object-position:center 15%" alt="Lars Magnus Ericsson and his wife Hilda with telecom equipment, Stockholm, 1880s" data-credit="Max Sievert, Public domain, via Wikimedia Commons" loading="lazy"></div>
             <div class="tl-title">Born to Connect</div>
             <div class="tl-body">A small telegraph repair shop opens in Stockholm. One man, one workbench, one belief.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>Lars Magnus Ericsson was 30 years old when he opened a tiny workshop in central Stockholm to repair telegraph instruments. He didn't have investors or a master plan. He had skilled hands and a conviction that communication would change people's lives.</p>
-              <p>Everything you will see in this building — every radio, every network, every line of data — started there, on a single workbench.</p>
+              <p>Everything you will see in this building (every radio, every network, every line of data) started there, on a single workbench.</p>
               <div class="tl-fact"><strong>Did you know?</strong>Ericsson is one of the oldest technology companies still operating in the world. It was founded the same year the telephone was patented.</div>
               <div class="tl-gallery">
-                <figure><img src="images/timeline/1876-2.jpg" alt="Ericsson telegraph instrument" data-credit="Holger Ellgaard · Public domain · Wikimedia Commons" loading="lazy"><figcaption>Ericsson telegraph instrument<span>Holger Ellgaard · Public domain · Wikimedia Commons</span></figcaption></figure>
-                <figure><img src="images/timeline/1876-3.jpg" alt="Portable dial telegraph made by L.M. Ericsson in 1877 for Swedish railway stations" data-credit="Matti Blume · CC BY-SA 4.0 · Wikimedia Commons" loading="lazy"><figcaption>Portable dial telegraph made by L.M. Ericsson in 1877 for Swedish railway stations<span>Matti Blume · CC BY-SA 4.0 · Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1876-2.jpg" alt="Ericsson telegraph instrument" data-credit="Holger Ellgaard, Public domain, via Wikimedia Commons" loading="lazy"><figcaption>Ericsson telegraph instrument<span>Holger Ellgaard, Public domain, via Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1876-3.jpg" alt="Portable dial telegraph made by L.M. Ericsson in 1877 for Swedish railway stations" data-credit="Matti Blume, CC BY-SA 4.0, via Wikimedia Commons" loading="lazy"><figcaption>Portable dial telegraph made by L.M. Ericsson in 1877 for Swedish railway stations<span>Matti Blume, CC BY-SA 4.0, via Wikimedia Commons</span></figcaption></figure>
               </div>
             </div>
           </div>
@@ -1755,17 +1896,17 @@
           <div class="tl-year">1878</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1878" style="--m1:#33220F;--m2:#8A5A22"><div class="tl-media-icon">☎️</div><img src="images/timeline/1878.jpg" alt="One of the first Ericsson telephones" data-credit="hakeem.gadi · GFDL 1.2 · Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-media" data-year="1878" style="--m1:#33220F;--m2:#8A5A22"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></div><img src="images/timeline/1878.jpg" alt="One of the first Ericsson telephones" data-credit="hakeem.gadi, GFDL 1.2, via Wikimedia Commons" loading="lazy"></div>
             <div class="tl-title">From Repairing to Creating</div>
             <div class="tl-body">Only two years later, the workshop starts building its own telephones.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>Fixing other people's machines wasn't enough. In 1878 the workshop began manufacturing its own telephones, and soon they were being sold well beyond Sweden.</p>
               <p>This is the first time a pattern shows up, and it keeps repeating for 150 years: Ericsson doesn't wait for the future. It builds it.</p>
               <div class="tl-fact"><strong>Did you know?</strong>Ericsson's 1890s "skeleton" desk telephone became one of the most recognised telephone designs of its era.</div>
               <div class="tl-gallery">
-                <figure><img src="images/timeline/1878-2.jpg" alt="Ericsson "Eiffel Tower" desk telephone, c. 1885" data-credit="Daderot · CC0 · Wikimedia Commons" loading="lazy"><figcaption>Ericsson "Eiffel Tower" desk telephone, c. 1885<span>Daderot · CC0 · Wikimedia Commons</span></figcaption></figure>
-                <figure><img src="images/timeline/1878-3.jpg" alt="Early Ericsson wall telephone" data-credit="Flocci Nivis · CC BY 4.0 · Wikimedia Commons" loading="lazy"><figcaption>Early Ericsson wall telephone<span>Flocci Nivis · CC BY 4.0 · Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1878-2.jpg" alt="Ericsson "Eiffel Tower" desk telephone, c. 1885" data-credit="Daderot, CC0, via Wikimedia Commons" loading="lazy"><figcaption>Ericsson "Eiffel Tower" desk telephone, c. 1885<span>Daderot, CC0, via Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1878-3.jpg" alt="Early Ericsson wall telephone" data-credit="Flocci Nivis, CC BY 4.0, via Wikimedia Commons" loading="lazy"><figcaption>Early Ericsson wall telephone<span>Flocci Nivis, CC BY 4.0, via Wikimedia Commons</span></figcaption></figure>
               </div>
             </div>
           </div>
@@ -1775,17 +1916,17 @@
           <div class="tl-year">1924</div>
           <div class="tl-dot tl-dot-br"></div>
           <div class="tl-card tl-card-highlight" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1924" style="--m1:#0B4A2C;--m2:#1F8A4A"><div class="tl-media-icon">🌎</div><img src="images/timeline/1924.jpg" alt="Facade of the first telephone exchange in Sao Paulo (illustrative, early 20th century)" data-credit="Unknown author · Public domain · Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-media" data-year="1924" style="--m1:#0B4A2C;--m2:#1F8A4A"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div><img src="images/timeline/1924.jpg" alt="Facade of the first telephone exchange in Sao Paulo (illustrative, early 20th century)" data-credit="Unknown author, Public domain, via Wikimedia Commons" loading="lazy"></div>
             <div class="tl-title">Ericsson Arrives in Brazil</div>
             <div class="tl-body">The beginning of more than a century of connecting Brazilians.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>Ericsson starts operating in Brazil, at a time when a phone call between two Brazilian cities was a luxury, and calling another country was almost unthinkable.</p>
               <p>A hundred years later, Brazil is one of Ericsson's most important hubs in the Americas. The connection your family takes for granted today was built, in part, by people who sat where you are sitting now.</p>
               <div class="tl-fact"><strong>Think about it</strong>Your grandparents probably made their first phone call on a network that Ericsson helped build.</div>
               <div class="tl-gallery">
-                <figure><img src="images/timeline/1924-2.jpg" alt="Telephone exchange building in Flamengo, Rio de Janeiro, 1948" data-credit="Unknown author · Public domain · Wikimedia Commons" loading="lazy"><figcaption>Telephone exchange building in Flamengo, Rio de Janeiro, 1948<span>Unknown author · Public domain · Wikimedia Commons</span></figcaption></figure>
-                <figure><img src="images/timeline/1924-3.jpg" alt="Tocantins telephone exchange in Santos, 1948" data-credit="Unknown author · Public domain · Wikimedia Commons" loading="lazy"><figcaption>Tocantins telephone exchange in Santos, 1948<span>Unknown author · Public domain · Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1924-2.jpg" alt="Telephone exchange building in Flamengo, Rio de Janeiro, 1948" data-credit="Unknown author, Public domain, via Wikimedia Commons" loading="lazy"><figcaption>Telephone exchange building in Flamengo, Rio de Janeiro, 1948<span>Unknown author, Public domain, via Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1924-3.jpg" alt="Tocantins telephone exchange in Santos, 1948" data-credit="Unknown author, Public domain, via Wikimedia Commons" loading="lazy"><figcaption>Tocantins telephone exchange in Santos, 1948<span>Unknown author, Public domain, via Wikimedia Commons</span></figcaption></figure>
               </div>
             </div>
           </div>
@@ -1795,10 +1936,10 @@
           <div class="tl-year">1956</div>
           <div class="tl-dot tl-dot-br"></div>
           <div class="tl-card tl-card-highlight" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1956" style="--m1:#0B4A2C;--m2:#B08A12"><div class="tl-media-icon">🏭</div><img src="images/timeline/1956.jpg" alt="Ericsson factory in Sao Jose dos Campos" loading="lazy"></div>
+            <div class="tl-media" data-year="1956" style="--m1:#0B4A2C;--m2:#B08A12"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div><img src="images/timeline/1956.jpg" alt="Ericsson factory in Sao Jose dos Campos" loading="lazy"></div>
             <div class="tl-title">São José dos Campos</div>
             <div class="tl-body">The factory opens in the same city where you are today. 70 years of history, right here.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>Ericsson opens its factory in <strong>São José dos Campos</strong>. Generations of engineers, operators, planners and analysts have walked through these doors since then. Many of them started exactly like you: young, curious, and a little nervous on their first day.</p>
               <p>Today the radios that leave this site go out across the Americas. When a network goes live in another country, a piece of São José dos Campos is up on that tower.</p>
@@ -1811,17 +1952,17 @@
           <div class="tl-year">1981</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1981" style="--m1:#1A2350;--m2:#3A4FA0"><div class="tl-media-icon">🚗</div><img src="images/timeline/1981.jpg" alt="Ericsson Hotline, a mobile phone for the NMT network" data-credit="Peter Häll / Tekniska museet · CC BY 4.0 · Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-media" data-year="1981" style="--m1:#1A2350;--m2:#3A4FA0"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></div><img src="images/timeline/1981.jpg" alt="Ericsson Hotline, a mobile phone for the NMT network" data-credit="Peter Häll / Tekniska museet, CC BY 4.0, via Wikimedia Commons" loading="lazy"></div>
             <div class="tl-title">The Phone Leaves the Wall</div>
             <div class="tl-body">The first NMT mobile networks go live. Communication is no longer tied to a place.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>For a century, a phone was something attached to a wall. In 1981 the first automatic mobile networks based on the NMT standard went live, with Ericsson as one of the main suppliers, and for the first time a phone could follow its owner.</p>
               <p>The "mobile" phones of the time were heavy, expensive and mostly installed in cars. But the idea had been born: people, not places, should be connected.</p>
               <div class="tl-fact"><strong>Did you know?</strong>NMT was one of the first mobile systems that worked across country borders. Roaming started here.</div>
               <div class="tl-gallery">
-                <figure><img src="images/timeline/1981-2.jpg" alt="Ericsson Hotline mobile phone for the NMT network" data-credit="The Norwegian Telecom Museum · CC BY-SA 4.0 · Wikimedia Commons" loading="lazy"><figcaption>Ericsson Hotline mobile phone for the NMT network<span>The Norwegian Telecom Museum · CC BY-SA 4.0 · Wikimedia Commons</span></figcaption></figure>
-                <figure><img src="images/timeline/1981-3.jpg" alt="Ericsson Hotline Pocket, a handheld NMT phone" data-credit="Peter Häll / Tekniska museet · CC BY 4.0 · Wikimedia Commons" loading="lazy"><figcaption>Ericsson Hotline Pocket, a handheld NMT phone<span>Peter Häll / Tekniska museet · CC BY 4.0 · Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1981-2.jpg" alt="Ericsson Hotline mobile phone for the NMT network" data-credit="The Norwegian Telecom Museum, CC BY-SA 4.0, via Wikimedia Commons" loading="lazy"><figcaption>Ericsson Hotline mobile phone for the NMT network<span>The Norwegian Telecom Museum, CC BY-SA 4.0, via Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1981-3.jpg" alt="Ericsson Hotline Pocket, a handheld NMT phone" data-credit="Peter Häll / Tekniska museet, CC BY 4.0, via Wikimedia Commons" loading="lazy"><figcaption>Ericsson Hotline Pocket, a handheld NMT phone<span>Peter Häll / Tekniska museet, CC BY 4.0, via Wikimedia Commons</span></figcaption></figure>
               </div>
             </div>
           </div>
@@ -1831,10 +1972,10 @@
           <div class="tl-year">1991</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1991" style="--m1:#08306A;--m2:#1665C0"><div class="tl-media-icon">📲</div><img src="images/timeline/1991.jpg" alt="Ericsson GH174, an early Ericsson GSM mobile phone" data-credit="Peter Häll / Tekniska museet · CC BY 4.0 · Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-media" data-year="1991" style="--m1:#08306A;--m2:#1665C0"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></div><img src="images/timeline/1991.jpg" alt="Ericsson GH174, an early Ericsson GSM mobile phone" data-credit="Peter Häll / Tekniska museet, CC BY 4.0, via Wikimedia Commons" loading="lazy"></div>
             <div class="tl-title">The First GSM Call</div>
             <div class="tl-body">Finland makes the world's first GSM call, on a network built with Ericsson equipment.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>On July 1st, 1991, the world's first GSM call was made in Finland over a network built with Ericsson equipment. Mobile communication went digital, and a global standard was born that would later connect billions of people.</p>
               <p>Every SMS you have ever sent comes from this moment.</p>
@@ -1847,10 +1988,10 @@
           <div class="tl-year">1994</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1994" style="--m1:#0A2370;--m2:#1A5AD0"><div class="tl-media-icon">📶</div><img src="images/timeline/1994.jpg" alt="Bluetooth technology" loading="lazy"></div>
+            <div class="tl-media" data-year="1994" style="--m1:#0A2370;--m2:#1A5AD0"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-bluetooth"/></svg></div><img src="images/timeline/1994.jpg" alt="Bluetooth technology" loading="lazy"></div>
             <div class="tl-title">Bluetooth is Born</div>
             <div class="tl-body">An Ericsson engineer invents the technology now inside billions of devices.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>At Ericsson in Lund, Sweden, engineer Jaap Haartsen develops a short-range wireless technology to replace cables. Today it's in your earphones, your car, your watch and your keyboard.</p>
               <p>It was named after Harald "Bluetooth", the Viking king who united rival tribes. A unifier. That is still exactly what we do.</p>
@@ -1863,10 +2004,10 @@
           <div class="tl-year">2001</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="2001" style="--m1:#003A66;--m2:#0080B0"><div class="tl-media-icon">🌐</div><img src="images/timeline/2001.jpg" alt="Ericsson T68, an Ericsson mobile phone from 2001" data-credit="The Norwegian Telecom Museum · CC BY-SA 4.0 · Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-media" data-year="2001" style="--m1:#003A66;--m2:#0080B0"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg></div><img src="images/timeline/2001.jpg" alt="Ericsson T68, an Ericsson mobile phone from 2001" data-credit="The Norwegian Telecom Museum, CC BY-SA 4.0, via Wikimedia Commons" loading="lazy"></div>
             <div class="tl-title">The Internet Goes Mobile</div>
             <div class="tl-body">3G arrives. For billions of people, the first internet they ever use is on a phone.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>The first commercial 3G networks go live. Suddenly the internet is no longer something you sit down to use. It travels in your pocket.</p>
               <p>In many parts of the world, including large parts of Brazil, people skipped the desktop computer entirely. Their first contact with the internet was through a mobile network.</p>
@@ -1879,10 +2020,10 @@
           <div class="tl-year">2009</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="2009" style="--m1:#2A0E5A;--m2:#6A2AB0"><div class="tl-media-icon">🎬</div><img src="images/timeline/2009.jpg" alt="Ericsson headquarters in Kista, Stockholm" data-credit="Alexandar Vujadinovic · CC BY-SA 4.0 · Wikimedia Commons" loading="lazy"></div>
-            <div class="tl-title">4G — The World Streams</div>
+            <div class="tl-media" data-year="2009" style="--m1:#2A0E5A;--m2:#6A2AB0"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg></div><img src="images/timeline/2009.jpg" alt="Ericsson headquarters in Kista, Stockholm" data-credit="Alexandar Vujadinovic, CC BY-SA 4.0, via Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-title">The World Starts Streaming</div>
             <div class="tl-body">The first commercial 4G/LTE network goes live in Stockholm, built by Ericsson.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>In December 2009 the world's first commercial 4G/LTE network went live in Stockholm, the same city where Lars Magnus opened his workshop 133 years earlier.</p>
               <p>Video calls, streaming, ride-sharing apps, mobile banking, remote work. A whole generation of services was only possible because the network underneath became fast enough.</p>
@@ -1895,10 +2036,10 @@
           <div class="tl-year">2019</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="2019" style="--m1:#003A55;--m2:#00A0A8"><div class="tl-media-icon">📡</div><img src="images/timeline/2019.jpg" alt="5G radio equipment on a mobile site" data-credit="Fabian Horst · CC BY-SA 4.0 · Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-media" data-year="2019" style="--m1:#003A55;--m2:#00A0A8"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-radio-tower"/></svg></div><img src="images/timeline/2019.jpg" alt="5G radio equipment on a mobile site" data-credit="Fabian Horst, CC BY-SA 4.0, via Wikimedia Commons" loading="lazy"></div>
             <div class="tl-title">5G Goes Live</div>
             <div class="tl-body">Commercial 5G launches worldwide, with Ericsson powering many of the first networks.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>5G isn't just "faster 4G". It connects machines as well as people: factories, ports, mines, hospitals, cars.</p>
               <p>Many of the first commercial 5G networks in the world were switched on with Ericsson technology, and some of those radios were built right here in São José dos Campos.</p>
@@ -1911,10 +2052,10 @@
           <div class="tl-year">Now</div>
           <div class="tl-dot tl-dot-now"></div>
           <div class="tl-card tl-card-now" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="Now" style="--m1:#0040A0;--m2:#00B5A5"><div class="tl-media-icon">✨</div><img src="images/timeline/now.jpg" alt="Interns at Ericsson today" loading="lazy"></div>
+            <div class="tl-media" data-year="Now" style="--m1:#0040A0;--m2:#00B5A5"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></div><img src="images/timeline/now.jpg" alt="Interns at Ericsson today" loading="lazy"></div>
             <div class="tl-title">You Are Here</div>
             <div class="tl-body">150 years of history led to this exact moment, and to you.</div>
-            <div class="tl-more-cta">Read the story →</div>
+            <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
               <p>Every chapter you just read was written by people who, at some point, were also new here. Someone was the first intern on the 1956 factory floor. Someone was the junior engineer in the room for the first GSM call.</p>
               <p><strong>Today, that someone is you.</strong> The story didn't end in 2019. It continues with the decisions, the code, the data and the questions you bring from today on.</p>
@@ -1934,25 +2075,25 @@
   <div class="impact-flow">
     <div class="impact-step reveal">
       <div class="impact-num">01</div>
-      <div class="impact-icon">🏭</div>
+      <div class="impact-icon"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div>
       <div class="impact-title">Built Here</div>
       <div class="impact-body">Radios are planned, assembled and tested by people, in the same city where you are today.</div>
     </div>
     <div class="impact-step reveal" style="transition-delay:.12s">
       <div class="impact-num">02</div>
-      <div class="impact-icon">🗼</div>
+      <div class="impact-icon"><svg class="ic" aria-hidden="true"><use href="#i-radio-tower"/></svg></div>
       <div class="impact-title">Raised on a Tower</div>
       <div class="impact-body">On a rooftop, a mast or a hilltop, each radio becomes part of a network.</div>
     </div>
     <div class="impact-step reveal" style="transition-delay:.24s">
       <div class="impact-num">03</div>
-      <div class="impact-icon">📡</div>
+      <div class="impact-icon"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg></div>
       <div class="impact-title">Carrying Signal</div>
       <div class="impact-body">Voice and data flow to everyone within reach, day and night, without stopping.</div>
     </div>
     <div class="impact-step final reveal" style="transition-delay:.36s">
       <div class="impact-num">04</div>
-      <div class="impact-icon">❤️</div>
+      <div class="impact-icon"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></div>
       <div class="impact-title">Becoming a Moment</div>
       <div class="impact-body">A call, a message, a video that matters to someone. <strong>That is our real product.</strong></div>
     </div>
@@ -1960,29 +2101,29 @@
 
   <div class="moments-grid">
     <div class="moment reveal">
-      <div class="moment-icon">👶</div>
+      <div class="moment-icon"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></div>
       <div class="moment-text">"A father working abroad watches his daughter take her first steps, live, from 8,000 km away."</div>
       <div class="moment-tag">Family</div>
     </div>
     <div class="moment reveal" style="transition-delay:.1s">
-      <div class="moment-icon">🚑</div>
+      <div class="moment-icon"><svg class="ic" aria-hidden="true"><use href="#i-ambulance"/></svg></div>
       <div class="moment-text">"An emergency call gets through on a rural road at 3 a.m., because there was a signal."</div>
       <div class="moment-tag">Safety</div>
     </div>
     <div class="moment reveal" style="transition-delay:.2s">
-      <div class="moment-icon">🌾</div>
+      <div class="moment-icon"><svg class="ic" aria-hidden="true"><use href="#i-wheat"/></svg></div>
       <div class="moment-text">"A farmer in the interior of Brazil checks the weather, sells her harvest and gets paid, all from a phone."</div>
       <div class="moment-tag">Opportunity</div>
     </div>
     <div class="moment reveal" style="transition-delay:.3s">
-      <div class="moment-icon">🎓</div>
+      <div class="moment-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div>
       <div class="moment-text">"A student in a small town attends classes from a university she has never been able to visit."</div>
       <div class="moment-tag">Education</div>
     </div>
   </div>
 
   <div class="fit-box reveal">
-    <div class="fit-icon">🧠</div>
+    <div class="fit-icon"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></div>
     <div>
       <div class="fit-title">And where does our team fit in?</div>
       <div class="fit-body">Every radio that leaves the factory is the result of thousands of decisions: what to buy, when to build, where to ship. Our team turns Supply &amp; Manufacturing data into those decisions. <em>When the data is right, the radio arrives on time. When the radio arrives on time, a network goes live. When a network goes live, someone, somewhere, gets connected.</em></div>
@@ -1994,7 +2135,7 @@
       <div class="meet-cta-title">Want to see what that looks like in practice?</div>
       <div class="meet-cta-body">Meet the people on our team and the projects they built here.</div>
     </div>
-    <button type="button" class="meet-cta-btn" data-goto-tab="contributions">See Our Contributions →</button>
+    <button type="button" class="meet-cta-btn" data-goto-tab="contributions">See our contributions</button>
   </div>
 
   <!-- INTERN GROWTH NARRATIVE -->
@@ -2006,32 +2147,32 @@
   <div class="card-grid" style="margin-top:20px">
     <div class="card">
       <div class="card-header" style="background:linear-gradient(135deg,rgba(0,20,60,.9),rgba(0,80,180,.6))">
-        <div class="card-icon">⚡</div>
+        <div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></div>
       </div>
       <div class="card-content">
         <div class="card-eyebrow">Your Edge</div>
         <div class="card-title">Proactivity</div>
-        <div class="card-body">The interns who stand out here aren't necessarily the most technical — they're the ones who ask the next question, propose solutions before they're asked, and treat every task as if it matters. Because here, it does.</div>
+        <div class="card-body">The interns who stand out here are not always the most technical. They ask the next question, propose a solution before anyone asks for one, and treat every task as if it matters.</div>
       </div>
     </div>
     <div class="card">
       <div class="card-header" style="background:linear-gradient(135deg,rgba(0,20,60,.9),rgba(0,100,160,.6))">
-        <div class="card-icon">📈</div>
+        <div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-trending-up"/></svg></div>
       </div>
       <div class="card-content">
         <div class="card-eyebrow">Your Growth</div>
         <div class="card-title">Evolution Along the Way</div>
-        <div class="card-body">From day one to the last day of your internship, you will have touched real data, real decisions, real impact. The professionals you're becoming here — it's not entry-level experience. It's industry-grade exposure most people wait years for.</div>
+        <div class="card-body">From your first week you work on the same data, decisions and deadlines as the rest of the team. Most people wait years for that kind of exposure.</div>
       </div>
     </div>
     <div class="card">
       <div class="card-header" style="background:linear-gradient(135deg,rgba(0,20,60,.9),rgba(0,150,160,.6))">
-        <div class="card-icon">🚪</div>
+        <div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-door-open"/></svg></div>
       </div>
       <div class="card-content">
         <div class="card-eyebrow">Your Future</div>
         <div class="card-title">Opportunities Within</div>
-        <div class="card-body">Ericsson invests heavily in its interns. From internal mobility to full-time offers, from local SJC projects to global initiatives — the doors you open here don't close when the internship ends.</div>
+        <div class="card-body">Ericsson invests heavily in its interns. From internal mobility to full-time offers, from local SJC projects to global initiatives, the doors you open here stay open after the internship ends.</div>
       </div>
     </div>
   </div>
@@ -2040,29 +2181,29 @@
   <div class="sec-title" style="margin-top:40px">Keep Growing</div>
   <div class="card-grid">
     <div class="card">
-      <div class="card-header"><div class="card-icon">🎓</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Ericsson Learning</div>
         <div class="card-title">Degreed</div>
-        <div class="card-body">Ericsson's official learning platform. Courses, learning paths, certifications — your development is a company priority here, not an afterthought.</div>
+        <div class="card-body">Ericsson's official learning platform. Courses, learning paths and certifications. Your development is a company priority.</div>
         <div class="badge-row"><span class="badge">Courses</span><span class="badge">Learning Paths</span><span class="badge">Certifications</span></div>
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">❄️</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Snowflake University</div>
         <div class="card-title">SnowU</div>
-        <div class="card-body">Free, self-paced courses directly from Snowflake. Build expertise on the platform you work with daily — badges and certifications included.</div>
+        <div class="card-body">Free, self-paced courses directly from Snowflake. Build expertise on the platform you work with every day, with badges and certifications along the way.</div>
         <div class="badge-row"><span class="badge">SnowPro Core</span><span class="badge">Hands-on Labs</span><span class="badge">Free</span></div>
       </div>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-icon">💡</div></div>
+      <div class="card-header"><div class="card-icon"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg></div></div>
       <div class="card-content">
         <div class="card-eyebrow">Mindset</div>
         <div class="card-title">How to Stand Out</div>
-        <div class="card-body">Ask questions in every meeting. Volunteer for cross-functional tasks. Document everything you learn. Share it with the team. The interns who do this don't just finish an internship — they start a career.</div>
+        <div class="card-body">Ask questions in every meeting. Volunteer for cross-functional tasks. Document everything you learn. Share it with the team. The interns who do this finish their internship with a career already started.</div>
         <div class="badge-row"><span class="badge">Curiosity</span><span class="badge">Documentation</span><span class="badge">Visibility</span></div>
       </div>
     </div>
@@ -2076,7 +2217,7 @@
     <p class="reveal" style="transition-delay:.3s">someone is saying "I'm okay, I made it home" to a person who was worried.</p>
     <p class="pause reveal" style="transition-delay:.45s">None of them know our name.</p>
     <p class="strong reveal" style="transition-delay:.6s">But every one of those moments<br>travelled through something we built.</p>
-    <div class="manifesto-sign reveal" style="transition-delay:.8s">Welcome to Ericsson · Welcome to the people who connect the world</div>
+    <div class="manifesto-sign reveal" style="transition-delay:.8s">Welcome to Ericsson. Welcome to the people who connect the world.</div>
   </div>
 
 </div>
@@ -2095,7 +2236,7 @@
 
   <div class="contrib-hero reveal">
     <div class="story-hero-eyebrow">Our Contributions</div>
-    <h2 class="contrib-title">Every number has a face.<br>Every dashboard has a story.</h2>
+    <h2 class="contrib-title">The people behind the numbers,<br>and what they built here.</h2>
     <p class="contrib-sub">These are the people you will work with, and what we have built here at Ericsson. Click on a person to see their projects.</p>
   </div>
 
@@ -2120,7 +2261,7 @@
         <p class="member-bio">Short bio: your background, how you got to Ericsson, and what you work on today.</p>
 
         <div class="project">
-          <div class="project-meta">2025 · Area / Stakeholder</div>
+          <div class="project-meta">Area / Stakeholder, 2025</div>
           <h4 class="project-name">Project Name</h4>
           <p class="project-desc">What problem did it solve? Who uses it today? What changed for the business because of it? Two or three sentences are enough.</p>
           <div class="badge-row"><span class="badge">Tool</span><span class="badge">Tool</span></div>
@@ -2131,7 +2272,7 @@
         </div>
 
         <div class="project">
-          <div class="project-meta">2024 · Area / Stakeholder</div>
+          <div class="project-meta">Area / Stakeholder, 2024</div>
           <h4 class="project-name">Another Project</h4>
           <p class="project-desc">Describe the project, your role in it and the impact it had.</p>
           <div class="badge-row"><span class="badge">Tool</span></div>
@@ -2160,7 +2301,7 @@
       <div class="member-detail">
         <p class="member-bio">Short bio: your background, how you got to Ericsson, and what you work on today.</p>
         <div class="project">
-          <div class="project-meta">2025 · Area / Stakeholder</div>
+          <div class="project-meta">Area / Stakeholder, 2025</div>
           <h4 class="project-name">Project Name</h4>
           <p class="project-desc">What problem did it solve? Who uses it today? What changed for the business because of it?</p>
           <div class="badge-row"><span class="badge">Tool</span><span class="badge">Tool</span></div>
@@ -2191,7 +2332,7 @@
       <div class="member-detail">
         <p class="member-bio">Short bio: your background, how you got to Ericsson, and what you work on today.</p>
         <div class="project">
-          <div class="project-meta">2025 · Area / Stakeholder</div>
+          <div class="project-meta">Area / Stakeholder, 2025</div>
           <h4 class="project-name">Project Name</h4>
           <p class="project-desc">What problem did it solve? Who uses it today? What changed for the business because of it?</p>
           <div class="badge-row"><span class="badge">Tool</span></div>
@@ -2208,7 +2349,7 @@
         <div class="team-avatar">NS<img src="images/team/person-4.jpg" alt="Name Surname"></div>
         <div>
           <div class="team-name">Name Surname</div>
-          <div class="team-role">Former Intern · BI Developer</div>
+          <div class="team-role">BI Developer, former intern</div>
           <div class="team-since">Started as an intern in 20XX</div>
         </div>
       </div>
@@ -2220,7 +2361,7 @@
       <div class="member-detail">
         <p class="member-bio">Short bio: how your internship started, and where it took you.</p>
         <div class="project">
-          <div class="project-meta">Internship project · 20XX</div>
+          <div class="project-meta">Internship project, 20XX</div>
           <h4 class="project-name">My First Project Here</h4>
           <p class="project-desc">What you built as an intern, and what it taught you. This one is gold for the new interns.</p>
           <div class="badge-row"><span class="badge">Tool</span></div>
@@ -2239,7 +2380,7 @@
 <div id="checklist" class="tab-panel">
 
   <div id="congrats-msg" class="congrats">
-    ✓ &nbsp; Congratulations — Onboarding Complete. Welcome to the Team!
+    Onboarding complete. Welcome to the team.
   </div>
 
   <div class="progress-wrap">
@@ -2249,7 +2390,7 @@
     <div class="progress-label" id="prog-label">0 / 0 Completed</div>
   </div>
 
-  <div class="day-label">Day 1 · Arrive &amp; Settle In</div>
+  <div class="day-label">Day 1: arrive and settle in</div>
   <div class="check-group">
     <label class="check-item"><input type="checkbox" /><span class="check-label">Meet your manager and your buddy / mentor</span></label>
     <label class="check-item"><input type="checkbox" /><span class="check-label">Get your badge, laptop and log in to your Ericsson account</span></label>
@@ -2259,7 +2400,7 @@
     <label class="check-item"><input type="checkbox" /><span class="check-label">Introduce yourself to the team (a short hello in the chat counts!)</span></label>
   </div>
 
-  <div class="day-label">Week 1 · Understand Where You Are</div>
+  <div class="day-label">Week 1: understand where you are</div>
   <div class="check-group">
     <label class="check-item"><input type="checkbox" /><span class="check-label">Complete your mandatory onboarding and compliance trainings</span></label>
     <label class="check-item"><input type="checkbox" /><span class="check-label">Have a 1:1 with your manager to align on expectations for your internship</span></label>
@@ -2269,7 +2410,7 @@
     <label class="check-item"><input type="checkbox" /><span class="check-label">Start a notes document: acronyms, contacts, and everything you learn</span></label>
   </div>
 
-  <div class="day-label">First Month · Start Making an Impact</div>
+  <div class="day-label">First month: start making an impact</div>
   <div class="check-group">
     <label class="check-item"><input type="checkbox" /><span class="check-label">Receive your first real task and deliver it</span></label>
     <label class="check-item"><input type="checkbox" /><span class="check-label">Define 2–3 goals for your internship together with your manager</span></label>
@@ -2280,7 +2421,7 @@
   </div>
 </div>
 
-<footer>Ericsson DAP &nbsp;·&nbsp; Supply &amp; Manufacturing &nbsp;·&nbsp; Data Analytics Platform</footer>
+<footer>Ericsson DAP, Supply &amp; Manufacturing. Historical photographs via Wikimedia Commons, credited on each photo. Icons by Lucide (ISC licence).</footer>
 
 <!-- Team member modal -->
 <div class="tl-modal" id="member-modal" role="dialog" aria-modal="true" aria-label="Team member details" aria-hidden="true">
@@ -2289,9 +2430,9 @@
     <div class="mm-head" id="mm-head"></div>
     <div class="mm-body" id="mm-body"></div>
     <div class="tl-modal-nav">
-      <button type="button" id="mm-prev">← Previous</button>
+      <button type="button" id="mm-prev">Previous</button>
       <span class="tl-modal-counter" id="mm-counter"></span>
-      <button type="button" id="mm-next">Next →</button>
+      <button type="button" id="mm-next">Next</button>
     </div>
   </div>
 </div>
@@ -2312,9 +2453,9 @@
     <div class="tl-modal-body" id="tl-modal-body"></div>
     <div class="tl-modal-credit" id="tl-modal-credit"></div>
     <div class="tl-modal-nav">
-      <button type="button" id="tl-modal-prev">← Previous</button>
+      <button type="button" id="tl-modal-prev">Previous</button>
       <span class="tl-modal-counter" id="tl-modal-counter"></span>
-      <button type="button" id="tl-modal-next">Next →</button>
+      <button type="button" id="tl-modal-next">Next</button>
     </div>
   </div>
 </div>
@@ -2452,7 +2593,7 @@ checkBoxes.forEach(function (cb, i) {
 function updateProgress() {
   var done = document.querySelectorAll('.check-item input[type="checkbox"]:checked').length;
   var pct  = total ? Math.round((done / total) * 100) : 0;
-  document.getElementById('prog-fill').style.width  = pct + '%';
+  document.getElementById('prog-fill').style.setProperty('--p', pct / 100);
   document.getElementById('prog-label').textContent = done + ' / ' + total + ' Completed';
   document.getElementById('congrats-msg').style.display = (pct === 100) ? 'block' : 'none';
 }
@@ -2642,7 +2783,7 @@ document.querySelectorAll('.project-gallery img').forEach(function (img) {
   whenImage(img, function () {}, function () {
     var ph = document.createElement('div');
     ph.className = 'photo-missing';
-    ph.innerHTML = '<b>📷</b><span></span>';
+    ph.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span></span>';
     ph.querySelector('span').textContent = 'Add photo: ' + img.getAttribute('src');
     img.replaceWith(ph);
   });
@@ -2684,7 +2825,7 @@ document.addEventListener('keydown', function (e) {
   cards.forEach(function (card) {
     var n = card.querySelectorAll('.member-detail .project').length;
     card.querySelector('.team-cta').textContent =
-      (n ? n + (n === 1 ? ' project' : ' projects') + ' · ' : '') + 'View details →';
+      (n ? n + (n === 1 ? ' project' : ' projects') + ' · ' : '') + 'View details';
   });
 
   function open(i) {
