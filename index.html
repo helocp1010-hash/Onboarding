@@ -1681,8 +1681,10 @@
 
     /* Map: Ericsson mark filled with each country's flag */
     .map-site { cursor: pointer; outline: none; }
-    .map-site .site-mark { transform-box: fill-box; transform-origin: center; transition: transform .35s var(--ease-out); }
-    .map-site:hover .site-mark, .map-site:focus-visible .site-mark { transform: scale(1.3); }
+    .map-site > circle { transition: stroke .3s, stroke-width .3s, fill .3s; }
+    .map-site:hover > circle, .map-site:focus-visible > circle { stroke: #00C8E8; stroke-width: 2.2; fill: rgba(0,40,100,.95); }
+    .map-site .site-mark { transition: filter .3s; }
+    .map-site:hover .site-mark, .map-site:focus-visible .site-mark { filter: drop-shadow(0 0 5px rgba(0,200,232,.9)) brightness(1.15); }
     .map-site .site-label-box { transition: fill .25s, stroke .25s; }
     .map-site:hover .site-label-box, .map-site:focus-visible .site-label-box { fill: #1A8CFF; stroke: #1A8CFF; }
     .map-site:hover .site-label, .map-site:focus-visible .site-label { fill: #fff; }
@@ -1789,9 +1791,9 @@
     .tale--blue.in .rune-h { animation: runeH3 7s ease-in-out .3s infinite; }
     .tale--blue.in .rune-b { animation: runeB3 7s ease-in-out .3s infinite; }
     .tale--blue.in .rune-badge, .tale--blue.in .rune-bt { animation: runeBT 7s ease-in-out .3s infinite; }
-    @keyframes runeH3 { 0% { stroke-dashoffset: 360; opacity: 1; } 18%, 30% { stroke-dashoffset: 0; opacity: 1; } 40%, 56% { stroke-dashoffset: 0; opacity: .3; } 64%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-    @keyframes runeB3 { 0%, 30% { stroke-dashoffset: 360; opacity: 1; } 48%, 56% { stroke-dashoffset: 0; opacity: 1; } 64%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-    @keyframes runeBT { 0%, 56% { opacity: 0; transform: scale(.85); } 66%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes runeH3 { 0% { stroke-dashoffset: 360; opacity: 1; } 18%, 30% { stroke-dashoffset: 0; opacity: 1; } 35%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes runeB3 { 0%, 37% { stroke-dashoffset: 360; opacity: 1; } 50%, 57% { stroke-dashoffset: 0; opacity: 1; } 62%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes runeBT { 0%, 61% { opacity: 0; transform: scale(.85); } 69%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
 
     /* Story hero: a network that lights up, a word struck out */
     .story-hero.hero2 {
@@ -1939,6 +1941,214 @@
       .i9-art img { transition: none; }
     }
 
+    /* ════════ Round 3: Hilda's coil makes a telephone ring ════════ */
+    .tale--hilda > .tale-art.coil { width: 46%; max-width: 46%; height: auto; overflow: visible; left: 24px; }
+    .coil * { vector-effect: non-scaling-stroke; }
+    .coil-spool circle { fill: rgba(201,130,46,.18); stroke: #8A5A2B; stroke-width: 2; }
+    .coil-spool path { fill: none; stroke: #8A5A2B; stroke-width: 1.5; opacity: .7; }
+    .coil-spool { transform-box: fill-box; transform-origin: center; }
+    .coil-spool-hub { fill: #8A5A2B; }
+    .coil-feed { fill: none; stroke: #B5651D; stroke-width: 1.6; }
+    .coil-core { fill: #D9C3A0; }
+    .coil-flange { fill: #6B4423; }
+    .coil-turns { fill: none; stroke: #B5651D; stroke-width: 2.6; stroke-linejoin: round; stroke-dasharray: 800; stroke-dashoffset: 0; }
+    .coil-lead { fill: none; stroke: #B5651D; stroke-width: 1.6; }
+    .coil-pulse { fill: #FFD24D; opacity: 0; }
+    .coil-phone path { fill: none; stroke: #3A2A1A; stroke-width: 1.8; stroke-linejoin: round; }
+    .coil-phone { transform-box: fill-box; transform-origin: center; }
+    .coil-wave { fill: none; stroke: #B5651D; stroke-width: 2; stroke-linecap: round; opacity: 1; }
+    .tale--hilda.in .coil-spool { animation: coilSpin 8s linear infinite; }
+    .tale--hilda.in .coil-turns { animation: coilWind 8s linear infinite; }
+    .tale--hilda.in .coil-feed { animation: coilFeed 8s linear infinite; }
+    .tale--hilda.in .coil-pulse { animation: coilPulse 8s linear infinite; }
+    .tale--hilda.in .coil-phone { animation: coilRing 8s linear infinite; }
+    .tale--hilda.in .coil-wave { animation: coilWave 8s linear infinite; }
+    .tale--hilda.in .coil-wave.w2 { animation-delay: .12s; }
+    .tale--hilda.in .coil-wave.w3 { animation-delay: .24s; }
+    @keyframes coilSpin { 0% { transform: rotate(0); } 50%, 100% { transform: rotate(-1080deg); } }
+    @keyframes coilWind { 0% { stroke-dashoffset: 800; } 50%, 92% { stroke-dashoffset: 0; opacity: 1; } 98% { opacity: 0; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 800; } }
+    @keyframes coilFeed { 0% { d: path("M34 38 L104 34"); } 50%, 100% { d: path("M34 38 L166 34"); } }
+    @keyframes coilPulse { 0%, 52% { opacity: 0; transform: translateX(0); } 54% { opacity: 1; } 62% { opacity: 1; transform: translateX(20px); } 64%, 100% { opacity: 0; transform: translateX(20px); } }
+    @keyframes coilRing {
+      0%, 62% { transform: rotate(0); }
+      64% { transform: rotate(-14deg); } 66% { transform: rotate(12deg); } 68% { transform: rotate(-12deg); }
+      70% { transform: rotate(10deg); } 72% { transform: rotate(-8deg); } 74% { transform: rotate(6deg); }
+      76%, 100% { transform: rotate(0); }
+    }
+    @keyframes coilWave { 0%, 63% { opacity: 0; } 66%, 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .tale--hilda .coil * { animation: none !important; }
+      .coil-turns { stroke-dashoffset: 0; }
+    }
+
+    /* ════════ Round 4: Lars grows a network, Contributions page ════════ */
+    .tale--lars > .tale-art.grow { width: 44%; max-width: 44%; height: auto; left: 24px; top: 24px; overflow: visible; }
+    .grow-br { fill: none; stroke: #00C8E8; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .grow-web { fill: none; stroke: rgba(0,200,232,.45); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .grow-node { fill: #fff; transform-box: fill-box; transform-origin: center; }
+    .grow-node.l3 { fill: #00C8E8; }
+    .grow-bench rect { fill: #8FA6C8; } .grow-bench path { stroke: #8FA6C8; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .grow-seed { fill: #FFD24D; }
+    .tale--lars.in .grow-seed { animation: growSeed 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tale--lars.in .grow-br.l1 { animation: growL1 9s ease-out infinite; }
+    .tale--lars.in .grow-br.l2 { animation: growL2 9s ease-out infinite; }
+    .tale--lars.in .grow-br.l3 { animation: growL3 9s ease-out infinite; }
+    .tale--lars.in .grow-web { animation: growWeb 9s ease-out infinite; }
+    .tale--lars.in .grow-node.l1 { animation: growN1 9s ease-out infinite; }
+    .tale--lars.in .grow-node.l2 { animation: growN2 9s ease-out infinite; }
+    .tale--lars.in .grow-node.l3 { animation: growN3 9s ease-out infinite; }
+    @keyframes growSeed { 0%, 100% { transform: scale(1); } 3% { transform: scale(1.8); } 6% { transform: scale(1); } }
+    @keyframes growL1 { 0%, 5% { stroke-dashoffset: 1; opacity: 1; } 16%, 84% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes growL2 { 0%, 18% { stroke-dashoffset: 1; opacity: 1; } 29%, 84% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes growL3 { 0%, 31% { stroke-dashoffset: 1; opacity: 1; } 42%, 84% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes growWeb { 0%, 46% { stroke-dashoffset: 1; opacity: 1; } 58%, 84% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes growN1 { 0%, 15% { transform: scale(0); } 19% { transform: scale(1.5); } 22%, 84% { transform: scale(1); opacity: 1; } 92%, 100% { transform: scale(1); opacity: 0; } }
+    @keyframes growN2 { 0%, 28% { transform: scale(0); } 32% { transform: scale(1.5); } 35%, 84% { transform: scale(1); opacity: 1; } 92%, 100% { transform: scale(1); opacity: 0; } }
+    @keyframes growN3 { 0%, 41% { transform: scale(0); } 45% { transform: scale(1.6); } 48%, 60% { transform: scale(1); opacity: 1; filter: none; } 66%, 78% { opacity: 1; filter: drop-shadow(0 0 4px #00C8E8); } 84% { opacity: 1; filter: none; } 92%, 100% { transform: scale(1); opacity: 0; } }
+
+    /* Contributions: stats */
+    .contrib-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: -8px 0 36px; }
+    .contrib-stats > div { padding: 20px 20px 18px; border-left: 1px solid var(--border); }
+    .contrib-stats > div:first-child { border-left: 0; padding-left: 0; }
+    .contrib-stats strong { display: block; font-size: 2rem; font-weight: 800; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+    .contrib-stats span { display: block; margin-top: 8px; font-size: .82rem; color: var(--ink-3); }
+
+    /* Contributions: richer cards */
+    #contributions .team-card { padding: 0; --acc: var(--cyan); }
+    #contributions .team-card::before { background: var(--acc); z-index: 2; }
+    #contributions .team-card > :not(.team-cover):not(.member-detail) { margin-left: 24px; margin-right: 24px; }
+    #contributions .team-card > .team-cta { padding-bottom: 24px; }
+    .team-cover { position: relative; aspect-ratio: 16 / 8; overflow: hidden; background: #050B16; margin-bottom: -30px; }
+    .team-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: .5; filter: saturate(.8); transform: scale(1.02); transition: transform 1.2s var(--ease-out), opacity .4s; }
+    .team-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,14,28,.15) 0%, rgba(8,18,36,.75) 55%, #0B1628 100%); }
+    #contributions .team-card:hover .team-cover img { transform: scale(1.08); opacity: .75; }
+    .team-area, .team-flag, .soon-label { position: absolute; z-index: 1; top: 14px; font-size: .74rem; font-weight: 700; padding: 5px 9px; }
+    .team-area { left: 14px; background: rgba(6,14,28,.8); color: var(--acc); border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); }
+    .team-flag { right: 14px; background: #FFD24D; color: #0A1428; }
+    #contributions .team-head { position: relative; z-index: 1; }
+    #contributions .team-card .team-avatar { width: 72px; height: 72px; font-size: 1.2rem; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--acc); }
+    .mm-head .team-avatar { box-shadow: 0 0 0 3px rgba(0,200,232,.2); }
+    .team-cover--soon { background: repeating-linear-gradient(90deg, rgba(26,140,255,.06) 0 1px, transparent 1px 22px), #07122A; }
+    .soon-lines { position: absolute; left: 24px; right: 40%; top: 48px; display: grid; gap: 9px; }
+    .soon-lines i { display: block; height: 7px; width: 0; background: rgba(26,140,255,.45); animation: soonType 4.8s steps(14) infinite; animation-delay: calc(var(--k, 0) * .2s); }
+    .soon-lines i:nth-child(2) { --k: 1; background: rgba(0,200,232,.4); } .soon-lines i:nth-child(3) { --k: 2; }
+    .soon-lines i:nth-child(4) { --k: 3; background: rgba(0,200,232,.4); } .soon-lines i:nth-child(5) { --k: 4; }
+    @keyframes soonType { 0% { width: 0; } 40%, 80% { width: var(--w); } 100% { width: 0; } }
+    .soon-label { right: 14px; color: #9CC9FF; background: rgba(26,140,255,.15); border: 1px solid rgba(26,140,255,.35); }
+    .soon-label::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #1A8CFF; margin-right: 6px; vertical-align: 1px; animation: soonDot 1.4s ease-in-out infinite; }
+    @keyframes soonDot { 50% { opacity: .2; } }
+    .team-projects { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 6px; }
+    .team-projects li { position: relative; padding: 9px 12px 9px 30px; background: rgba(255,255,255,.035); border: 1px solid var(--border); font-size: .88rem; font-weight: 600; color: #fff; }
+    .team-projects li::before { content: ''; position: absolute; left: 12px; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: var(--acc); }
+
+    /* Before / after */
+    .ba-sec { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px; align-items: center; margin: 80px 0 0; padding: 56px 48px; background: #F3F6FA; color: #0A1428; }
+    .ba-sec .story-hero-eyebrow { color: #0063D8; }
+    .ba-title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.25; margin: 10px 0 14px; }
+    .ba-sub { font-size: .95rem; line-height: 1.7; color: #3A4A63; }
+    .ba { position: relative; aspect-ratio: 1400 / 788; overflow: hidden; background: #0A1428; box-shadow: 0 24px 60px -24px rgba(10,20,40,.45); user-select: none; }
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ba-before { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+    .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 12px rgba(0,0,0,.4); pointer-events: none; }
+    .ba-handle span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0A1428; display: grid; place-items: center; font-weight: 800; font-size: .9rem; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+    .ba-tag { position: absolute; bottom: 14px; padding: 5px 10px; font-size: .78rem; font-weight: 700; background: rgba(10,20,40,.82); color: #fff; pointer-events: none; }
+    .ba-tag--l { left: 14px; } .ba-tag--r { right: 14px; background: #1A8CFF; }
+    .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .ba-range:focus-visible + * , .ba:focus-within .ba-handle span { outline: 3px solid #1A8CFF; outline-offset: 2px; }
+
+    /* From idea to impact */
+    .i2i { margin: 80px 0 0; }
+    .i2i-steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; }
+    .i2i-steps::before { content: ''; position: absolute; left: 22px; right: 22px; top: 22px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease-out) .2s; }
+    .i2i.in .i2i-steps::before { transform: scaleX(1); }
+    .i2i-steps li { position: relative; padding-right: 24px; }
+    .i2i-ic { position: relative; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; background: #060E1C; border: 2px solid var(--cyan); color: var(--cyan); margin-bottom: 18px; transform: scale(.6); opacity: 0; transition: transform .5s var(--ease-out), opacity .5s; transition-delay: calc(.3s + var(--k) * .35s); }
+    .i2i.in .i2i-ic { transform: none; opacity: 1; }
+    .i2i-ic .ic { width: 20px; height: 20px; }
+    .i2i-steps strong { display: block; font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .i2i-steps p { font-size: .9rem; line-height: 1.65; color: var(--ink-2); }
+
+    /* Your turn */
+    .your-turn { margin: 80px 0 24px; padding: 64px 48px; text-align: center; border: 1px dashed rgba(0,200,232,.45); background: radial-gradient(ellipse at 50% 0%, rgba(26,140,255,.16), transparent 70%); }
+    .yt-card { display: inline-flex; align-items: center; gap: 16px; text-align: left; padding: 16px 22px 16px 16px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 32px; }
+    .yt-avatar { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed var(--cyan); color: var(--cyan); font-size: 1.8rem; font-weight: 300; animation: ytPulse 2.4s ease-in-out infinite; }
+    @keyframes ytPulse { 50% { box-shadow: 0 0 0 8px rgba(0,200,232,.12); } }
+    .yt-name { font-size: 1.1rem; font-weight: 700; min-height: 1.4em; min-width: 9ch; }
+    .yt-caret { display: inline-block; width: 2px; height: 1.1em; background: var(--cyan); margin-left: 2px; vertical-align: -2px; animation: soonDot 1s steps(1) infinite; }
+    .yt-title { font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+    .yt-sub { font-size: 1rem; color: var(--ink-2); max-width: 52ch; margin: 0 auto; line-height: 1.7; }
+
+    @media (max-width: 1000px) {
+      .contrib-stats, .i2i-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .i2i-steps { row-gap: 28px; } .i2i-steps::before { display: none; }
+      .ba-sec { grid-template-columns: minmax(0, 1fr); padding: 40px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tale--lars .grow * { animation: none !important; }
+      .soon-lines i { animation: none; width: var(--w); }
+      .yt-avatar, .yt-caret, .soon-label::before { animation: none; }
+      .i2i-steps::before, .i2i-ic { transition: none; transform: none; opacity: 1; }
+    }
+
+    /* ════════ Round 5: big member modal, slider inside, doors ════════ */
+    .member-box { width: min(1240px, 96vw); }
+    .mm-body .project { padding: 32px 36px; }
+    .mm-body .project-desc { max-width: 80ch; }
+    .mm-body .project-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; margin-top: 22px; }
+    .mm-body .project-gallery img { aspect-ratio: auto; height: auto; object-fit: contain; background: #050B16; }
+    .mm-body .project-gallery figcaption { font-size: .85rem; }
+    .member-detail .ba-fig { display: none; }
+    .ba-fig { margin: 24px 0 0; }
+    .ba-fig figcaption { font-size: .85rem; color: var(--ink-3); margin-top: 10px; line-height: 1.5; }
+    .ba { box-shadow: 0 24px 60px -24px rgba(0,0,0,.6); border: 1px solid var(--border); }
+
+    .doors-sec { margin: 88px 0 24px; }
+    .doors-title { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.15; margin: 10px 0 12px; }
+    .doors-sub { font-size: 1rem; color: var(--ink-2); max-width: 60ch; line-height: 1.7; }
+    .doors-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; margin-top: 32px; align-items: stretch; }
+    .doors-photo { margin: 0; min-height: 340px; background: #07122A; border: 1px solid var(--border); position: relative; overflow: hidden; }
+    .doors-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .doors-photo-empty { position: absolute; inset: 14px; border: 1px dashed rgba(0,200,232,.35); display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--ink-3); font-size: .9rem; }
+    .doors-photo-empty .ic { width: 28px; height: 28px; color: var(--cyan); }
+    .doors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .door { position: relative; min-height: 340px; perspective: 1100px; }
+    .door-room {
+      position: absolute; inset: 0; padding: 22px 16px 22px 54px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
+      background: radial-gradient(ellipse at 50% 110%, rgba(255,210,77,.55), rgba(255,210,77,.08) 60%, transparent 80%), #0B1A33;
+      border: 1px solid rgba(255,210,77,.35);
+    }
+    .door:nth-child(2) .door-room { background: radial-gradient(ellipse at 50% 110%, rgba(0,200,232,.55), rgba(0,200,232,.08) 60%, transparent 80%), #0B1A33; border-color: rgba(0,200,232,.4); }
+    .door:nth-child(3) .door-room { background: radial-gradient(ellipse at 50% 110%, rgba(26,140,255,.6), rgba(26,140,255,.08) 60%, transparent 80%), #0B1A33; border-color: rgba(26,140,255,.45); }
+    .door-kicker { font-size: .76rem; color: var(--ink-3); }
+    .door-room strong { font-size: 1.2rem; font-weight: 800; line-height: 1.2; color: #fff; }
+    .door-who { font-size: .82rem; color: var(--ink-2); }
+    .door-panel {
+      position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+      background: linear-gradient(90deg, #13294D, #0E1F3D); border: 1px solid rgba(255,255,255,.12);
+      box-shadow: inset 0 0 0 10px #0E1F3D, inset 0 0 0 11px rgba(255,255,255,.08);
+      transition: transform 1.4s cubic-bezier(.2,.7,.2,1), box-shadow 1.4s; transition-delay: calc(.4s + var(--k) * .45s);
+    }
+    .door-panel::before, .door-panel::after { content: ''; position: absolute; left: 22px; right: 22px; border: 1px solid rgba(255,255,255,.08); }
+    .door-panel::before { top: 22px; height: 38%; } .door-panel::after { bottom: 22px; height: 38%; }
+    .door-knob { position: absolute; right: 16px; top: 52%; width: 8px; height: 8px; border-radius: 50%; background: #FFD24D; }
+    .doors-sec.in .door-panel { transform: rotateY(-74deg); box-shadow: inset 0 0 0 10px #0E1F3D, inset 0 0 0 11px rgba(255,255,255,.08), 30px 0 40px rgba(0,0,0,.5); }
+    .door:hover .door-panel { transform: rotateY(-84deg); transition-delay: 0s; }
+    @media (max-width: 1000px) { .doors-body { grid-template-columns: minmax(0, 1fr); } .door { min-height: 240px; } }
+    @media (prefers-reduced-motion: reduce) { .door-panel { transition: none; transform: rotateY(-74deg); } }
+
+    /* Skills by area: a short note under each tool */
+    .area-tools li em { display: block; font-style: normal; font-size: .76rem; font-weight: 400; opacity: .7; margin-top: 2px; }
+
+    /* Interns' trajectory: photo on top, one door under each person */
+    .doors-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .doors-photo { min-height: 0; aspect-ratio: 16 / 7.5; border-bottom: 0; }
+    .doors-photo img { object-position: 50% 30%; }
+    .doors { gap: 0; }
+    .door { min-height: 210px; overflow: hidden; perspective: 1600px; }
+    .doors-sec.in .door-panel, .door:hover .door-panel { transform: rotateY(-88deg); }
+    .door-room { padding-left: 40px; }
+    .door + .door .door-room, .door + .door .door-panel { border-left-width: 0; }
+
     /* ── Footer ──────────────────────────────────────────── */    footer {
       text-align: center;
       padding: 28px;
@@ -2027,10 +2237,10 @@
 
   <div class="sec-title">Ericsson by the numbers</div>
   <div class="stat-row">
-    <div class="stat-card"><div class="stat-num">~95K</div><div class="stat-lbl">Employees worldwide</div></div>
+    <div class="stat-card"><div class="stat-num">85K+</div><div class="stat-lbl">Employees worldwide</div></div>
     <div class="stat-card"><div class="stat-num">180+</div><div class="stat-lbl">Countries where we operate</div></div>
     <div class="stat-card"><div class="stat-num">150</div><div class="stat-lbl">Years of history</div></div>
-    <div class="stat-card"><div class="stat-num">1924</div><div class="stat-lbl">Year Ericsson arrived in Brazil</div></div>
+    <div class="stat-card"><div class="stat-num">~50%</div><div class="stat-lbl">Of mobile traffic outside China runs on Ericsson networks</div></div>
   </div>
   <div class="sec-title">Our Global Presence</div>
   <div class="map-wrapper">
@@ -2624,56 +2834,63 @@
   <p class="hub-intro">Every area has its own toolbox. These are tools and skills commonly used in each field across the industry, a good guide for what to learn next. Your team will tell you which ones it uses.</p>
   <div class="areas">
     <div class="areas-list" role="tablist" aria-label="Areas">
-      <button type="button" class="area-btn is-on" role="tab" aria-selected="true" aria-controls="area-0" id="area-tab-0"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg><span>Production &amp; Engineering</span></button>
-      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-1" id="area-tab-1"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>Supply Chain &amp; Logistics</span></button>
-      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-2" id="area-tab-2"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Quality</span></button>
-      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-3" id="area-tab-3"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg><span>Finance</span></button>
-      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-4" id="area-tab-4"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>People &amp; HR</span></button>
-      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-5" id="area-tab-5"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg><span>IT &amp; Data</span></button>
-      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-6" id="area-tab-6"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg><span>Projects &amp; Operations</span></button>
+      <button type="button" class="area-btn is-on" role="tab" aria-selected="true" aria-controls="area-0" id="area-tab-0"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg><span>Software &amp; Data Engineering</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-1" id="area-tab-1"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg><span>Manufacturing Engineering</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-2" id="area-tab-2"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg><span>Test Engineering</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-3" id="area-tab-3"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>Supply Chain &amp; Logistics</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-4" id="area-tab-4"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Quality</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-5" id="area-tab-5"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg><span>Finance &amp; Business Control</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-6" id="area-tab-6"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>People &amp; HR</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-7" id="area-tab-7"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><span>Facilities &amp; Maintenance</span></button>
     </div>
     <div class="areas-panels">
       <div class="area-panel is-on" role="tabpanel" id="area-0" aria-labelledby="area-tab-0">
-        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div>
-        <h3 class="area-name">Production &amp; Engineering</h3>
-        <p class="area-desc">Turning designs into radios that work, every time.</p>
-        <ul class="area-tools"><li style="--k:0">Excel</li><li style="--k:1">Lean manufacturing</li><li style="--k:2">Six Sigma</li><li style="--k:3">Minitab</li><li style="--k:4">CAD basics</li><li style="--k:5">Process mapping</li></ul>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></div>
+        <h3 class="area-name">Software &amp; Data Engineering</h3>
+        <p class="area-desc">The systems and data the factory runs on, built here in São José dos Campos.</p>
+        <ul class="area-tools"><li style="--k:0">PCSys 2.0<em>production tracking (EMT)</em></li><li style="--k:1">Angular<em>web front-end</em></li><li style="--k:2">TypeScript<em>front-end code</em></li><li style="--k:3">C# and .NET<em>back-end services</em></li><li style="--k:4">Entity Framework Core<em>data access</em></li><li style="--k:5">Azure<em>cloud</em></li><li style="--k:6">Snowflake<em>data platform</em></li><li style="--k:7">Streamlit<em>data apps on Snowflake</em></li></ul>
       </div>
       <div class="area-panel" role="tabpanel" id="area-1" aria-labelledby="area-tab-1" hidden>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div>
+        <h3 class="area-name">Manufacturing Engineering</h3>
+        <p class="area-desc">Turning designs into radios that work, every time, on our lines.</p>
+        <ul class="area-tools"><li style="--k:0">Compass Apriso<em>production data</em></li><li style="--k:1">vManage<em>production and materials</em></li><li style="--k:2">PCSys<em>production tracking</em></li><li style="--k:3">FujiFlexa<em>SMT line programming</em></li><li style="--k:4">SAP<em>materials and orders</em></li><li style="--k:5">PVT Map Tool<em>planning product changes</em></li></ul>
+      </div>
+      <div class="area-panel" role="tabpanel" id="area-2" aria-labelledby="area-tab-2" hidden>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg></div>
+        <h3 class="area-name">Test Engineering</h3>
+        <p class="area-desc">Making sure every radio is tested before it leaves the site.</p>
+        <ul class="area-tools"><li style="--k:0">Testnet and Testnet NCS<em>test systems</em></li><li style="--k:1">Tracy NG<em>traceability</em></li><li style="--k:2">MI<em>Manufacturing Intelligence</em></li><li style="--k:3">STEAM<em>test stations</em></li><li style="--k:4">Power BI<em>test station utilisation</em></li></ul>
+      </div>
+      <div class="area-panel" role="tabpanel" id="area-3" aria-labelledby="area-tab-3" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div>
         <h3 class="area-name">Supply Chain &amp; Logistics</h3>
         <p class="area-desc">The right part, in the right place, at the right moment.</p>
-        <ul class="area-tools"><li style="--k:0">Advanced Excel</li><li style="--k:1">SAP</li><li style="--k:2">Power BI</li><li style="--k:3">Demand planning</li><li style="--k:4">Inventory analysis</li></ul>
+        <ul class="area-tools"><li style="--k:0">SAP<em>inventory and orders</em></li><li style="--k:1">SWB<em>inventory management</em></li><li style="--k:2">WAM<em>warehouse material flow</em></li><li style="--k:3">Power BI<em>operations follow-up</em></li><li style="--k:4">Python<em>data extraction</em></li><li style="--k:5">Microsoft 365<em>everyday work</em></li></ul>
       </div>
-      <div class="area-panel" role="tabpanel" id="area-2" aria-labelledby="area-tab-2" hidden>
+      <div class="area-panel" role="tabpanel" id="area-4" aria-labelledby="area-tab-4" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></div>
         <h3 class="area-name">Quality</h3>
         <p class="area-desc">Making sure nothing leaves the site that we would not be proud of.</p>
-        <ul class="area-tools"><li style="--k:0">Minitab</li><li style="--k:1">Root cause analysis (8D)</li><li style="--k:2">Ishikawa diagrams</li><li style="--k:3">ISO 9001</li><li style="--k:4">Statistical process control</li></ul>
+        <ul class="area-tools"><li style="--k:0">EMT Operational Efficiency<em>DPMO, line stops and quality alerts</em></li><li style="--k:1">MI<em>test and quality reports</em></li></ul>
       </div>
-      <div class="area-panel" role="tabpanel" id="area-3" aria-labelledby="area-tab-3" hidden>
+      <div class="area-panel" role="tabpanel" id="area-5" aria-labelledby="area-tab-5" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></div>
-        <h3 class="area-name">Finance</h3>
+        <h3 class="area-name">Finance &amp; Business Control</h3>
         <p class="area-desc">Keeping the numbers honest and the decisions sound.</p>
-        <ul class="area-tools"><li style="--k:0">Advanced Excel</li><li style="--k:1">SAP</li><li style="--k:2">Power BI</li><li style="--k:3">Financial modelling</li><li style="--k:4">Budgeting</li></ul>
+        <ul class="area-tools"><li style="--k:0">Investment Tracker<em>investment decisions</em></li><li style="--k:1">Power BI<em>dashboards</em></li><li style="--k:2">EDW (SAP HANA)<em>financial data</em></li><li style="--k:3">Snowflake<em>data platform</em></li><li style="--k:4">Excel<em>analysis</em></li></ul>
       </div>
-      <div class="area-panel" role="tabpanel" id="area-4" aria-labelledby="area-tab-4" hidden>
+      <div class="area-panel" role="tabpanel" id="area-6" aria-labelledby="area-tab-6" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
         <h3 class="area-name">People &amp; HR</h3>
         <p class="area-desc">Taking care of the people who make everything else possible.</p>
-        <ul class="area-tools"><li style="--k:0">Excel</li><li style="--k:1">HR information systems</li><li style="--k:2">Power BI</li><li style="--k:3">Recruitment platforms</li><li style="--k:4">Labour legislation basics</li></ul>
+        <ul class="area-tools"><li style="--k:0">APDATA<em>HR portal</em></li><li style="--k:1">SuccessFactors<em>onboarding and talent</em></li><li style="--k:2">Power BI<em>people dashboards</em></li></ul>
       </div>
-      <div class="area-panel" role="tabpanel" id="area-5" aria-labelledby="area-tab-5" hidden>
-        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></div>
-        <h3 class="area-name">IT &amp; Data</h3>
-        <p class="area-desc">The systems and data that every other area runs on.</p>
-        <ul class="area-tools"><li style="--k:0">SQL</li><li style="--k:1">Python</li><li style="--k:2">Power BI</li><li style="--k:3">Cloud data platforms</li><li style="--k:4">Git</li></ul>
-      </div>
-      <div class="area-panel" role="tabpanel" id="area-6" aria-labelledby="area-tab-6" hidden>
-        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></div>
-        <h3 class="area-name">Projects &amp; Operations</h3>
-        <p class="area-desc">Bringing people together to deliver on time.</p>
-        <ul class="area-tools"><li style="--k:0">Microsoft Planner / Project</li><li style="--k:1">Jira</li><li style="--k:2">Agile &amp; Scrum</li><li style="--k:3">Risk management</li><li style="--k:4">Stakeholder communication</li></ul>
+      <div class="area-panel" role="tabpanel" id="area-7" aria-labelledby="area-tab-7" hidden>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></div>
+        <h3 class="area-name">Facilities &amp; Maintenance</h3>
+        <p class="area-desc">Keeping the building, the utilities and the workplace running.</p>
+        <ul class="area-tools"><li style="--k:0">SSMI<em>work orders and preventive plans</em></li><li style="--k:1">Flowscape<em>desk and room booking</em></li><li style="--k:2">Streamlit and Snowflake<em>the Vendors Portal</em></li></ul>
       </div>
       <p class="areas-all"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> In every area: <strong>Excel</strong>, <strong>PowerPoint</strong> and <strong>English</strong>. They are worth getting good at, whatever you do.</p>
     </div>
@@ -2861,7 +3078,7 @@
           <div class="tl-year">1994</div>
           <div class="tl-dot"></div>
           <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1994" style="--m1:#0A2370;--m2:#1A5AD0"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-bluetooth"/></svg></div><img src="images/timeline/1994.jpg" alt="King Harald Bluetooth, 16th-century fresco in Roskilde Cathedral, Denmark" data-credit="Orf3us, public domain, via Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-media" data-year="1994" style="--m1:#0A2370;--m2:#1A5AD0"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-bluetooth"/></svg></div><img src="images/timeline/1994.svg" alt="The Bluetooth mark" loading="lazy"></div>
             <div class="tl-title">Bluetooth is Born</div>
             <div class="tl-body">An Ericsson engineer invents the technology now inside billions of devices.</div>
             <div class="tl-more-cta">Read the story</div>
@@ -2947,9 +3164,20 @@
   <div class="tales">
     <article id="tale-hilda" class="tale tale--hilda reveal">
       <img class="tale-portrait" src="images/portraits/hilda.png" alt="Hilda Ericsson" data-credit="Max Sievert, public domain">
-      <svg class="tale-art coil" viewBox="0 0 220 120" aria-hidden="true">
-        <rect x="20" y="40" width="180" height="40" rx="4"/>
-        <path class="coil-wire" d="M30 40 C 30 80, 46 80, 46 40 C 46 80, 62 80, 62 40 C 62 80, 78 80, 78 40 C 78 80, 94 80, 94 40 C 94 80, 110 80, 110 40 C 110 80, 126 80, 126 40 C 126 80, 142 80, 142 40 C 142 80, 158 80, 158 40 C 158 80, 174 80, 174 40 C 174 80, 190 80, 190 40"/>
+      <svg class="tale-art coil" viewBox="0 0 250 110" aria-hidden="true">
+        <g class="coil-spool"><circle cx="34" cy="62" r="24"/><path d="M34 40 V84 M12 62 H56 M18 46 L50 78 M50 46 L18 78"/></g>
+        <circle class="coil-spool-hub" cx="34" cy="62" r="6"/>
+        <path class="coil-feed" d="M34 38 L104 34"/>
+        <rect class="coil-core" x="100" y="48" width="70" height="28"/>
+        <path class="coil-turns" d="M104 44 L107 80 L110 44 L113 80 L116 44 L119 80 L122 44 L125 80 L128 44 L131 80 L134 44 L137 80 L140 44 L143 80 L146 44 L149 80 L152 44 L155 80 L158 44 L161 80 L164 44 L167 80"/>
+        <rect class="coil-flange" x="94" y="34" width="6" height="56"/>
+        <rect class="coil-flange" x="170" y="34" width="6" height="56"/>
+        <path class="coil-lead" d="M176 62 H196"/>
+        <circle class="coil-pulse" cx="176" cy="62" r="3.5"/>
+        <g class="coil-phone"><path transform="translate(196 50) scale(1)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>
+        <path class="coil-wave w1" d="M224 50 a8 8 0 0 1 0 14"/>
+        <path class="coil-wave w2" d="M230 45 a14 14 0 0 1 0 24"/>
+        <path class="coil-wave w3" d="M236 40 a20 20 0 0 1 0 34"/>
       </svg>
       <div class="tale-meta">1878 · The co-founder</div>
       <h3 class="tale-title">Hilda</h3>
@@ -2958,7 +3186,13 @@
     </article>
     <article id="tale-lars" class="tale tale--lars reveal" style="transition-delay:.12s">
       <img class="tale-portrait" src="images/portraits/lars.png" alt="Lars Magnus Ericsson" data-credit="Unknown author, public domain">
-      <div class="tale-art seeds" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i><i style="--k:28"></i><i style="--k:29"></i><i style="--k:30"></i><i style="--k:31"></i><i style="--k:32"></i><i style="--k:33"></i><i style="--k:34"></i><i style="--k:35"></i><i style="--k:36"></i><i style="--k:37"></i><i style="--k:38"></i><i style="--k:39"></i><i style="--k:40"></i><i style="--k:41"></i><i style="--k:42"></i><i style="--k:43"></i><i style="--k:44"></i><i style="--k:45"></i><i style="--k:46"></i><i style="--k:47"></i><i style="--k:48"></i><i style="--k:49"></i><i style="--k:50"></i><i style="--k:51"></i><i style="--k:52"></i><i style="--k:53"></i><i style="--k:54"></i><i style="--k:55"></i><i style="--k:56"></i><i style="--k:57"></i><i style="--k:58"></i><i style="--k:59"></i></div>
+      <svg class="tale-art grow" viewBox="0 0 160 112" aria-hidden="true">
+        <path class="grow-web" pathLength="1" d="M20 20 L38 12 L58 10 L76 14 L84 14 L102 10 L122 12 L140 20"/>
+        <path class="grow-br l1" pathLength="1" d="M80 92 V70"/><path class="grow-br l1" pathLength="1" d="M80 70 L52 52"/><path class="grow-br l1" pathLength="1" d="M80 70 L108 52"/><path class="grow-br l2" pathLength="1" d="M52 52 L34 34"/><path class="grow-br l2" pathLength="1" d="M52 52 L62 30"/><path class="grow-br l2" pathLength="1" d="M108 52 L98 30"/><path class="grow-br l2" pathLength="1" d="M108 52 L126 34"/><path class="grow-br l3" pathLength="1" d="M34 34 L20 20"/><path class="grow-br l3" pathLength="1" d="M34 34 L38 12"/><path class="grow-br l3" pathLength="1" d="M62 30 L58 10"/><path class="grow-br l3" pathLength="1" d="M62 30 L76 14"/><path class="grow-br l3" pathLength="1" d="M98 30 L84 14"/><path class="grow-br l3" pathLength="1" d="M98 30 L102 10"/><path class="grow-br l3" pathLength="1" d="M126 34 L122 12"/><path class="grow-br l3" pathLength="1" d="M126 34 L140 20"/>
+        <circle class="grow-node l1" cx="80" cy="70" r="3"/><circle class="grow-node l1" cx="52" cy="52" r="3"/><circle class="grow-node l1" cx="108" cy="52" r="3"/><circle class="grow-node l2" cx="34" cy="34" r="3"/><circle class="grow-node l2" cx="62" cy="30" r="3"/><circle class="grow-node l2" cx="98" cy="30" r="3"/><circle class="grow-node l2" cx="126" cy="34" r="3"/><circle class="grow-node l3" cx="20" cy="20" r="3"/><circle class="grow-node l3" cx="38" cy="12" r="3"/><circle class="grow-node l3" cx="58" cy="10" r="3"/><circle class="grow-node l3" cx="76" cy="14" r="3"/><circle class="grow-node l3" cx="84" cy="14" r="3"/><circle class="grow-node l3" cx="102" cy="10" r="3"/><circle class="grow-node l3" cx="122" cy="12" r="3"/><circle class="grow-node l3" cx="140" cy="20" r="3"/>
+        <g class="grow-bench"><rect x="58" y="96" width="44" height="4"/><path d="M63 100 V109 M97 100 V109"/></g>
+        <circle class="grow-seed" cx="80" cy="92" r="3.5"/>
+      </svg>
       <div class="tale-meta">1926 · The founder</div>
       <h3 class="tale-title">No headstone</h3>
       <p class="tale-body">Lars Magnus Ericsson disliked publicity and did not want to be idolised. When he died in 1926, he was buried at Hågelby, south of Stockholm, and at his explicit request there is no headstone on his grave.</p>
@@ -3139,14 +3373,15 @@
   <div class="contrib-hero reveal">
     <div class="story-hero-eyebrow">Our Contributions</div>
     <h2 class="contrib-title">The people behind the numbers,<br>and what they built here.</h2>
-    <p class="contrib-sub">Three interns, three different areas, and what each of them built here. Click on a person to see their projects.</p>
+    <p class="contrib-sub">Three interns, three different areas, and what each of them built here. Select a person to see their projects.</p>
   </div>
 
   <div class="team-grid">
 
-    <div class="team-card reveal" tabindex="0" role="button" aria-haspopup="dialog">
+    <div class="team-card reveal" style="--acc:#00C8E8" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="team-cover"><img src="images/projects/heloisa-vendors-portal.png" alt=""><span class="team-area">Facilities &amp; Maintenance</span></div>
       <div class="team-head">
-        <div class="team-avatar">HP</div>
+        <div class="team-avatar">HP<img src="images/team/heloisa.jpg" alt="Heloísa Pereira"></div>
         <div>
           <div class="team-name">Heloísa Pereira</div>
           <div class="team-role">Intern, Facilities &amp; Maintenance</div>
@@ -3186,9 +3421,10 @@
       </div>
     </div>
 
-    <div class="team-card reveal" style="transition-delay:0.1s" tabindex="0" role="button" aria-haspopup="dialog">
+    <div class="team-card reveal" style="transition-delay:0.1s;--acc:#FFD24D" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="team-cover"><img src="images/projects/daniel-after.jpg" alt=""><span class="team-area">Business Control</span><span class="team-flag">Presented at i9!</span></div>
       <div class="team-head">
-        <div class="team-avatar">DP</div>
+        <div class="team-avatar">DP<img src="images/team/daniel.jpg" alt="Daniel Pontes"></div>
         <div>
           <div class="team-name">Daniel Pontes</div>
           <div class="team-role">Intern, Business Control</div>
@@ -3209,16 +3445,28 @@
           <p class="project-desc">Daniel built a Power BI dashboard connected to the EDW and to the rate spreadsheet. It shows delivery values by market, local or export, and lets anyone move between years, months and days.</p>
           <p class="project-desc">It refreshes automatically three times a day. No more waiting for information, no manual updates, and the same view for Business Control, leaders, Inbound and Outbound.</p>
           <div class="badge-row"><span class="badge">Power BI</span><span class="badge">EDW (SAP HANA)</span><span class="badge">Excel</span><span class="badge">Snowflake</span></div>
+          <figure class="ba-fig">
+            <div class="ba" style="--p:50%">
+              <img class="ba-after" src="images/projects/daniel-after.jpg" alt="After: the Delivery Value dashboard">
+              <img class="ba-before" src="images/projects/daniel-before.jpg" alt="Before: the manual spreadsheet">
+              <span class="ba-tag ba-tag--l">Before</span><span class="ba-tag ba-tag--r">After</span>
+              <div class="ba-handle" aria-hidden="true"><span>‹ ›</span></div>
+              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the spreadsheet before and the dashboard after">
+            </div>
+            <figcaption>Drag the handle. On the left, the spreadsheet rebuilt by hand every day. On the right, the dashboard that now refreshes itself three times a day.</figcaption>
+          </figure>
           <div class="project-gallery">
-            <figure><img src="images/projects/daniel-before.jpg" alt="Before: the manual spreadsheet"><figcaption>Before: a manual spreadsheet, rebuilt every day</figcaption></figure>
-            <figure><img src="images/projects/daniel-after.jpg" alt="After: the Delivery Value dashboard"><figcaption>After: the Delivery Value dashboard, refreshed three times a day</figcaption></figure>
             <figure><img src="images/projects/daniel-i9.jpg" alt="i9! Supply Brazil 2026"><figcaption>Presented at i9! Supply Brazil 2026, with Marcelo Mendonça, Vinicius Picone and Wilson Souza</figcaption></figure>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="team-card reveal" style="transition-delay:0.2s" tabindex="0" role="button" aria-haspopup="dialog">
+    <div class="team-card reveal" style="transition-delay:0.2s;--acc:#1A8CFF" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="team-cover team-cover--soon" aria-hidden="true">
+        <div class="soon-lines"><i style="--w:62%"></i><i style="--w:84%"></i><i style="--w:40%"></i><i style="--w:72%"></i><i style="--w:55%"></i></div>
+        <span class="team-area">Data &amp; SW Engineering</span><span class="soon-label">Building now</span>
+      </div>
       <div class="team-head">
         <div class="team-avatar">GA<img src="images/team/gianluca.png" alt="Gianluca Lourenço Alves"></div>
         <div>
@@ -3240,6 +3488,46 @@
 
 
   </div>
+
+  <!-- From idea to impact -->
+  <section class="i2i reveal" aria-labelledby="i2i-title">
+    <div class="story-hero-eyebrow">How it happens</div>
+    <h3 id="i2i-title" class="ba-title">Every project here started the same way.</h3>
+    <ol class="i2i-steps">
+      <li style="--k:0"><span class="i2i-ic"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg></span><strong>Notice</strong><p>Something slow, manual or confusing in your routine. That is where Heloísa and Daniel started.</p></li>
+      <li style="--k:1"><span class="i2i-ic"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg></span><strong>Ask</strong><p>Talk to your manager and your buddy. They know who has the data and who has tried before.</p></li>
+      <li style="--k:2"><span class="i2i-ic"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span><strong>Build</strong><p>Start small, test it with the people who will use it, and improve it together.</p></li>
+      <li style="--k:3"><span class="i2i-ic"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span><strong>Share</strong><p>Show it to your team and beyond. i9! is the stage for exactly that.</p></li>
+    </ol>
+  </section>
+
+  <!-- Where it leads -->
+  <section class="doors-sec reveal" aria-labelledby="doors-title">
+    <div class="doors-head">
+      <div class="story-hero-eyebrow">Interns&rsquo; trajectory</div>
+      <h3 id="doors-title" class="doors-title">An internship opens doors.</h3>
+      <p class="doors-sub">Some lead further inside Ericsson. Some lead to other great companies. All of them started here, in São José dos Campos.</p>
+    </div>
+    <div class="doors-body">
+      <figure class="doors-photo">
+        <img src="images/team/trajectory.jpg" alt="Daniel and two former interns at the São José dos Campos site">
+      </figure>
+      <ol class="doors">
+        <li class="door" style="--k:0">
+          <div class="door-room"><span class="door-kicker">Today</span><strong>Still here, building</strong><span class="door-who">Daniel Pontes · Business Control</span></div>
+          <div class="door-panel" aria-hidden="true"><i class="door-knob"></i></div>
+        </li>
+        <li class="door" style="--k:1">
+          <div class="door-room"><span class="door-kicker">Next door</span><strong>Hired by Ericsson</strong><span class="door-who">Name coming soon</span></div>
+          <div class="door-panel" aria-hidden="true"><i class="door-knob"></i></div>
+        </li>
+        <li class="door" style="--k:2">
+          <div class="door-room"><span class="door-kicker">Another door</span><strong>Now at Nestlé</strong><span class="door-who">Name coming soon</span></div>
+          <div class="door-panel" aria-hidden="true"><i class="door-knob"></i></div>
+        </li>
+      </ol>
+    </div>
+  </section>
 </div>
 
 <!-- ═══════════════ TAB 4 — Checklist ═══════════════ -->
@@ -3593,6 +3881,44 @@ document.addEventListener('click', function (e) {
   }
 }, true);
 
+// ── Contributions: before/after slider and "your name" typing ──
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.initBA = function (root) { (root || document).querySelectorAll('.ba').forEach(function (ba) {
+    if (ba.dataset.ready) return; ba.dataset.ready = '1';
+    var range = ba.querySelector('.ba-range');
+    function set(v) { ba.style.setProperty('--p', v + '%'); range.value = v; }
+    range.addEventListener('input', function () { ba.classList.add('touched'); set(range.value); });
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      var t0 = null;
+      function hint(t) {
+        if (ba.classList.contains('touched')) return;
+        if (!t0) t0 = t; var k = (t - t0) / 2400; if (k > 1) { set(50); return; }
+        set(50 + Math.sin(k * Math.PI * 2) * 22); requestAnimationFrame(hint);
+      }
+      setTimeout(function () { requestAnimationFrame(hint); }, 500);
+    }, { threshold: .5 });
+    io.observe(ba);
+  }); };
+  document.querySelectorAll('.yt-type').forEach(function (el) {
+    var txt = el.getAttribute('data-text');
+    if (reduce || !('IntersectionObserver' in window)) { el.textContent = txt; return; }
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      var i = 0, dir = 1;
+      (function tick() {
+        i += dir; el.textContent = txt.slice(0, i);
+        if (i === txt.length) { dir = -1; return setTimeout(tick, 2600); }
+        if (i === 0) { dir = 1; return setTimeout(tick, 700); }
+        setTimeout(tick, dir > 0 ? 110 : 45);
+      })();
+    }, { threshold: .6 });
+    io.observe(el);
+  });
+})();
+
 // ── Timeline: story modal ──────────────────────────────────
 (function () {
   var items = Array.prototype.slice.call(document.querySelectorAll('.tl-item'));
@@ -3758,6 +4084,16 @@ document.addEventListener('keydown', function (e) {
   // "N projects · View details →" label on each card
   cards.forEach(function (card) {
     var n = card.querySelectorAll('.member-detail .project').length;
+    if (n) {
+      var ul = document.createElement('ul');
+      ul.className = 'team-projects';
+      card.querySelectorAll('.member-detail .project').forEach(function (p) {
+        var li = document.createElement('li');
+        li.textContent = p.querySelector('.project-name').textContent;
+        ul.appendChild(li);
+      });
+      card.insertBefore(ul, card.querySelector('.team-ask-label'));
+    }
     card.querySelector('.team-cta').textContent =
       (n ? n + (n === 1 ? ' project' : ' projects') + ' · ' : '') + 'View details';
   });
@@ -3785,6 +4121,7 @@ document.addEventListener('keydown', function (e) {
         projects.forEach(function (p) { body.appendChild(p.cloneNode(true)); });
       }
     }
+    if (window.initBA) setTimeout(function () { window.initBA(body); }, 0);
     body.querySelectorAll('.project-gallery img').forEach(function (img) {
       img.addEventListener('click', function () {
         var cap = img.closest('figure').querySelector('figcaption');

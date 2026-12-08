@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 312">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1A4FD0"/><stop offset=".55" stop-color="#0A2370"/><stop offset="1" stop-color="#050E2E"/></radialGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A9BFF"/><stop offset="1" stop-color="#0063D8"/></linearGradient>
+  </defs>
+  <rect width="440" height="312" fill="url(#bg)"/>
+  <g fill="none" stroke="#7FC4FF" stroke-linecap="round">
+    <circle cx="220" cy="150" r="92" stroke-opacity=".28" stroke-width="1.5"/>
+    <circle cx="220" cy="150" r="128" stroke-opacity=".16" stroke-width="1.5"/>
+    <circle cx="220" cy="150" r="166" stroke-opacity=".08" stroke-width="1.5"/>
+    <path d="M318 112 a52 52 0 0 1 0 76 M336 96 a76 76 0 0 1 0 108" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M122 112 a52 52 0 0 0 0 76 M104 96 a76 76 0 0 0 0 108" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+  <rect x="180" y="96" width="80" height="108" rx="40" fill="url(#badge)"/>
+  <polyline points="201,128 239,164 220,182 220,118 239,136 201,172" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
