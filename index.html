@@ -1894,7 +1894,7 @@
     @keyframes fnFill { to { color: #fff; -webkit-text-stroke-color: transparent; } }
     .fn-line { display: block; width: 100%; max-width: 900px; height: 60px; margin: 18px auto 24px; overflow: visible; }
     .fn-track { stroke: rgba(255,255,255,.12); stroke-width: 2; fill: none; }
-    .fn-run { stroke: url(#er-shine); stroke: #00C8E8; stroke-width: 2.5; fill: none; stroke-dasharray: 880; stroke-dashoffset: 880; filter: drop-shadow(0 0 6px #00C8E8); }
+    .fn-run { stroke: url(#er-shine); stroke: #00C8E8; stroke-width: 2.5; fill: none; stroke-dasharray: 920; stroke-dashoffset: 920; filter: drop-shadow(0 0 6px #00C8E8); }
     .finale.in .fn-run { animation: pDraw 2.6s cubic-bezier(.33,1,.68,1) forwards; }
     .fn-dot { fill: #0F2347; stroke: rgba(0,200,232,.6); stroke-width: 1.5; }
     .finale.in .fn-dot { animation: fnDot .4s ease-out forwards; animation-delay: calc(var(--k) * .22s); }
@@ -2024,7 +2024,7 @@
     #contributions .team-card:hover .team-cover img { transform: scale(1.08); opacity: .75; }
     .team-area, .team-flag, .soon-label { position: absolute; z-index: 1; top: 14px; font-size: .74rem; font-weight: 700; padding: 5px 9px; }
     .team-area { left: 14px; background: rgba(6,14,28,.8); color: var(--acc); border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); }
-    .team-flag { right: 14px; background: #FFD24D; color: #0A1428; }
+    .team-flag { right: 14px; background: var(--acc); color: #04121F; }
     #contributions .team-head { position: relative; z-index: 1; }
     #contributions .team-card .team-avatar { width: 72px; height: 72px; font-size: 1.2rem; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--acc); }
     .mm-head .team-avatar { box-shadow: 0 0 0 3px rgba(0,200,232,.2); }
@@ -2149,6 +2149,108 @@
     .door-room { padding-left: 40px; }
     .door + .door .door-room, .door + .door .door-panel { border-left-width: 0; }
 
+    /* ════════ Round 6: trajectory captions, Heloísa demos, tool icons ════════ */
+    .traj { position: relative; height: 176px; border: 1px solid var(--border); border-top: 0; background: #060E1C; }
+    .traj-p { position: absolute; top: 0; left: var(--x); transform: translateX(-50%); width: min(21%, 270px); text-align: center; }
+    .traj-p::before { content: ''; display: block; width: 1px; height: 40px; margin: 0 auto 14px; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform .7s var(--ease-out); transition-delay: calc(.3s + var(--k) * .35s); }
+    .traj-dot { position: absolute; top: -5px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #060E1C; transform: scale(0); transition: transform .4s var(--ease-out); transition-delay: calc(.2s + var(--k) * .35s); }
+    .traj-p strong, .traj-p span, .traj-p em { display: block; opacity: 0; transform: translateY(6px); transition: opacity .5s, transform .5s var(--ease-out); transition-delay: calc(.8s + var(--k) * .35s); }
+    .traj-p strong { font-size: 1rem; font-weight: 700; color: #fff; }
+    .traj-p span { font-size: .8rem; color: var(--ink-3); margin-top: 2px; }
+    .traj-p em { font-style: normal; font-size: 1.15rem; font-weight: 800; color: var(--c); margin-top: 10px; }
+    .traj-p em::before { content: '→ '; font-weight: 400; opacity: .6; }
+    .doors-sec.in .traj-p::before, .doors-sec.in .traj-dot { transform: none; }
+    .doors-sec.in .traj-p strong, .doors-sec.in .traj-p span, .doors-sec.in .traj-p em { opacity: 1; transform: none; }
+    @media (max-width: 760px) { .traj { height: auto; display: grid; gap: 18px; padding: 20px; } .traj-p { position: static; transform: none; width: auto; text-align: left; } .traj-p::before, .traj-dot { display: none; } }
+
+    .member-links { margin: 14px 0 4px; }
+    .member-links a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border: 1px solid rgba(0,200,232,.45); color: var(--cyan); font-size: .88rem; font-weight: 600; text-decoration: none; transition: background .2s; }
+    .member-links a:hover, .member-links a:focus-visible { background: rgba(0,200,232,.1); }
+
+    .sortdemo { margin: 22px 0 0; border: 1px solid var(--border); background: #050B16; padding: 18px 20px 16px; }
+    .sd-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .sd-state { font-size: .9rem; font-weight: 600; color: #fff; }
+    .sd-btn { padding: 8px 14px; background: var(--cyan); color: #04121F; border: 0; font-weight: 700; font-size: .85rem; cursor: pointer; }
+    .sd-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .sd-stage { position: relative; height: 300px; }
+    .sd-tile { position: absolute; background: #1C2A44; transition: left .9s cubic-bezier(.65,0,.35,1), top .9s cubic-bezier(.65,0,.35,1), width .9s cubic-bezier(.65,0,.35,1), height .9s cubic-bezier(.65,0,.35,1), background .6s; }
+    .sd-tile::after { content: ''; position: absolute; left: 8px; right: 30%; top: 50%; height: 3px; margin-top: -1.5px; background: rgba(255,255,255,.16); transition: opacity .4s; }
+    .is-sorted .sd-tile { background: var(--c); }
+    .is-sorted .sd-tile::after { opacity: 0; }
+    .sd-lbl { position: absolute; font-size: .74rem; line-height: 1.3; color: var(--ink-2); opacity: 0; transition: opacity .5s .8s; }
+    .sd-lbl b { display: block; font-size: 1rem; color: #fff; }
+    .is-sorted .sd-lbl { opacity: 1; }
+    .sortdemo figcaption { font-size: .85rem; color: var(--ink-3); margin-top: 12px; line-height: 1.5; }
+
+    .vflow { margin: 22px 0 0; padding: 20px; border: 1px solid var(--border); background: #050B16; display: grid; gap: 14px; }
+    .vf-step { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: baseline; column-gap: 16px; row-gap: 6px; }
+    .vf-n { font-size: 1.8rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; grid-row: span 2; }
+    .vf-l { font-size: .88rem; color: var(--ink-2); }
+    .vf-bar { display: block; height: 8px; background: #34D399; width: 0; transition: width 1.2s cubic-bezier(.33,1,.68,1); transition-delay: calc(var(--k) * .25s); }
+    .vf-step:first-child .vf-bar { background: #1F7A55; }
+    .vflow.in .vf-bar { width: var(--w); }
+    .vf-note { font-size: .9rem; color: var(--ink-2); line-height: 1.6; border-top: 1px solid var(--border); padding-top: 12px; }
+    .vf-note strong { color: #fff; }
+
+    .ba-before { clip-path: none; }
+    .ba-after { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+    .ba-tag--l { background: #1A8CFF; } .ba-tag--r { background: rgba(10,20,40,.82); }
+
+    .area-tools li { display: flex; align-items: center; gap: 12px; }
+    .tool-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; background: rgba(0,200,232,.1); border: 1px solid rgba(0,200,232,.25); }
+    .tool-ic svg { width: 18px; height: 18px; fill: none; stroke: var(--cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .tool-ic.is-brand svg { stroke: none; fill: currentColor; color: var(--cyan); width: 19px; height: 19px; }
+    .tool-ic.is-brand svg use[href="#b-excel"] { stroke: currentColor; }
+    .tool-tx { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .traj-p::before, .traj-dot, .traj-p strong, .traj-p span, .traj-p em { transition: none; transform: none; opacity: 1; }
+      .sd-tile, .sd-lbl, .vf-bar { transition: none; }
+    }
+
+    /* ════════ Round 7: spotlight tours, Gianluca's migration ════════ */
+    .tour { margin: 22px 0 0; }
+    .tour-stage { position: relative; overflow: hidden; border: 1px solid var(--border); background: #050B16; }
+    .tour-stage img { display: block; width: 100%; height: auto; }
+    .tour-spot { position: absolute; left: 0; top: 0; width: 100%; height: 100%; outline: 2px solid var(--cyan); outline-offset: 0; box-shadow: 0 0 0 9999px rgba(3,8,18,.66); transition: left .7s cubic-bezier(.65,0,.35,1), top .7s cubic-bezier(.65,0,.35,1), width .7s cubic-bezier(.65,0,.35,1), height .7s cubic-bezier(.65,0,.35,1); pointer-events: none; opacity: 0; }
+    .tour.is-active .tour-spot { opacity: 1; }
+    .tour-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--border); border-top: 0; }
+    .tour-steps li + li { border-left: 1px solid var(--border); }
+    .tour-steps button { display: block; width: 100%; height: 100%; text-align: left; padding: 14px 16px; background: transparent; border: 0; color: var(--ink-2); cursor: pointer; position: relative; font: inherit; }
+    .tour-steps button::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--cyan); transform: scaleX(0); transform-origin: left; }
+    .tour-steps .is-on button { background: rgba(0,200,232,.07); color: #fff; }
+    .tour-steps .is-on button::before { transform: scaleX(1); transition: transform 4.2s linear; }
+    .tour-steps button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+    .tour-n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border: 1px solid currentColor; font-size: .74rem; font-weight: 700; vertical-align: 1px; }
+    .tour-steps b { font-size: .9rem; font-weight: 700; }
+    .tour-d { display: block; margin-top: 8px; font-size: .82rem; line-height: 1.5; color: var(--ink-3); }
+    .tour-steps .is-on .tour-d { color: var(--ink-2); }
+    @media (max-width: 900px) { .tour-steps { grid-auto-flow: row; } .tour-steps li + li { border-left: 0; border-top: 1px solid var(--border); } }
+
+    .team-flag--blue { background: var(--acc); }
+    .migr { position: relative; display: grid; grid-template-columns: 160px minmax(0, 1fr) 190px; grid-template-rows: 1fr 1fr; align-items: center; margin: 22px 0 0; padding: 22px; border: 1px solid var(--border); background: #050B16; min-height: 180px; }
+    .migr-src, .migr-dst { position: relative; z-index: 1; padding: 12px 14px; border: 1px solid var(--border); background: #0B1628; }
+    .migr-src b, .migr-dst b { display: block; font-size: 1rem; font-weight: 800; color: #fff; }
+    .migr-src span, .migr-dst span { display: block; font-size: .76rem; color: var(--ink-3); margin-top: 2px; }
+    .migr-old { grid-column: 1; grid-row: 1; margin-bottom: 8px; animation: migrOld 8s ease-in-out infinite; }
+    .migr-new { grid-column: 1; grid-row: 2; margin-top: 8px; border-color: rgba(26,140,255,.6); animation: migrNew 8s ease-in-out infinite; }
+    .migr-dst { grid-column: 3; grid-row: 1 / span 2; border-color: rgba(0,200,232,.6); }
+    .migr-wires { grid-column: 2; grid-row: 1 / span 2; width: 100%; height: 100%; }
+    .migr-wires path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .mw-old { stroke: #5B6B86; animation: migrOldW 8s ease-in-out infinite; }
+    .mw-new { stroke: #1A8CFF; animation: migrNewW 8s ease-in-out infinite; }
+    .mp-old { fill: #8FA0BC; animation: migrOldW 8s ease-in-out infinite; }
+    .mp-new { fill: #00C8E8; animation: migrNewW 8s ease-in-out infinite; }
+    @keyframes migrOldW { 0%, 40% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes migrNewW { 0%, 42% { opacity: 0; } 52%, 90% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes migrOld { 0%, 40% { opacity: 1; } 50%, 92% { opacity: .35; } 100% { opacity: 1; } }
+    @keyframes migrNew { 0%, 40% { opacity: .35; } 50%, 90% { opacity: 1; } 100% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) {
+      .tour-spot, .tour-steps .is-on button::before { transition: none; }
+      .migr * { animation: none !important; } .mw-old, .mp-old { opacity: 0; } .migr-old { opacity: .35; }
+    }
+    @media (max-width: 700px) { .migr { grid-template-columns: 1fr; grid-template-rows: auto; gap: 10px; } .migr-wires { display: none; } .migr-src, .migr-dst { grid-column: auto; grid-row: auto; margin: 0; } }
+
     /* ── Footer ──────────────────────────────────────────── */    footer {
       text-align: center;
       padding: 28px;
@@ -2163,7 +2265,7 @@
 <body>
 <!-- Icons: Lucide 0.468.0 (ISC licence, lucide.dev) -->
 <svg class="icon-sprite" aria-hidden="true" style="display:none">
-<symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol>
+<symbol id="b-angular" viewBox="0 0 24 24" fill="currentColor"><path d="M16.712 17.711H7.288l-1.204 2.916L12 24l5.916-3.373-1.204-2.916ZM14.692 0l7.832 16.855.814-12.856L14.692 0ZM9.308 0 .662 3.999l.814 12.856L9.308 0Zm-.405 13.93h6.198L12 6.396 8.903 13.93Z"/></symbol><symbol id="b-typescript" viewBox="0 0 24 24" fill="currentColor"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></symbol><symbol id="b-dotnet" viewBox="0 0 24 24" fill="currentColor"><path d="M24 8.77h-2.468v7.565h-1.425V8.77h-2.462V7.53H24zm-6.852 7.565h-4.821V7.53h4.63v1.24h-3.205v2.494h2.953v1.234h-2.953v2.604h3.396zm-6.708 0H8.882L4.78 9.863a2.896 2.896 0 0 1-.258-.51h-.036c.032.189.048.592.048 1.21v5.772H3.157V7.53h1.659l3.965 6.32c.167.261.275.442.323.54h.024c-.04-.233-.06-.629-.06-1.185V7.529h1.372zm-8.703-.693a.868.829 0 0 1-.869.829.868.829 0 0 1-.868-.83.868.829 0 0 1 .868-.828.868.829 0 0 1 .869.829Z"/></symbol><symbol id="b-snowflake" viewBox="0 0 24 24" fill="currentColor"><path d="M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864"/></symbol><symbol id="b-streamlit" viewBox="0 0 24 24" fill="currentColor"><path d="M16.673 11.32l6.862-3.618c.233-.136.554.12.442.387L20.463 17.1zm-8.556-.229l3.473-5.187c.203-.328.578-.316.793-.028l7.886 11.75zm-3.375 7.25c-.28 0-.835-.284-.993-.716l-3.72-9.46c-.118-.331.139-.614.48-.464l19.474 10.306c-.149.147-.453.337-.72.334z"/></symbol><symbol id="b-sap" viewBox="0 0 24 24" fill="currentColor"><path d="M0 6.064v11.872h12.13L24 6.064zm3.264 2.208h.005c.863.001 1.915.245 2.676.633l-.82 1.43c-.835-.404-1.255-.442-1.73-.467-.708-.038-1.064.215-1.069.488-.007.332.669.633 1.305.838.964.306 2.19.715 2.377 1.9L7.77 8.437h2.046l2.064 5.576-.007-5.575h2.37c2.257 0 3.318.764 3.318 2.519 0 1.575-1.09 2.514-2.936 2.514h-.763l-.01 2.094-3.588-.003-.25-.908c-.37.122-.787.189-1.23.189-.456 0-.885-.071-1.263-.2l-.358.919-2 .006.09-.462c-.029.025-.057.05-.087.074-.535.43-1.208.629-2.037.644l-.213.002a5.075 5.075 0 0 1-2.581-.675l.73-1.448c.79.467 1.286.572 1.956.558.347-.007.598-.07.761-.239a.557.557 0 0 0 .156-.369c.007-.376-.53-.553-1.185-.756-.531-.164-1.135-.389-1.606-.735-.559-.41-.825-.924-.812-1.65a1.99 1.99 0 0 1 .566-1.377c.519-.537 1.357-.863 2.363-.863zm10.597 1.67v1.904h.521c.694 0 1.247-.23 1.248-.964 0-.709-.554-.94-1.248-.94zm-5.087.767l-.748 2.362c.223.085.481.133.757.133.268 0 .52-.047.742-.126l-.736-2.37z"/></symbol><symbol id="b-python" viewBox="0 0 24 24" fill="currentColor"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></symbol><symbol id="b-powerbi" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="5" height="9" rx="1.2" opacity=".5"/><rect x="9.5" y="7.5" width="5" height="13.5" rx="1.2" opacity=".75"/><rect x="16" y="3" width="5" height="18" rx="1.2"/></symbol><symbol id="b-excel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8.5 8l7 8M15.5 8l-7 8"/></symbol><symbol id="b-azure" viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 3h5.2L7.6 21H2.5z"/><path d="M14.2 9.6 21.5 21H10.6l3.8-2.4-3-4.2z" opacity=".6"/></symbol><symbol id="b-m365" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8.4" height="8.4"/><rect x="12.6" y="3" width="8.4" height="8.4" opacity=".75"/><rect x="3" y="12.6" width="8.4" height="8.4" opacity=".75"/><rect x="12.6" y="12.6" width="8.4" height="8.4" opacity=".5"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol>
 <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></symbol>
 <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></symbol>
 <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></symbol>
@@ -2848,49 +2950,49 @@
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></div>
         <h3 class="area-name">Software &amp; Data Engineering</h3>
         <p class="area-desc">The systems and data the factory runs on, built here in São José dos Campos.</p>
-        <ul class="area-tools"><li style="--k:0">PCSys 2.0<em>production tracking (EMT)</em></li><li style="--k:1">Angular<em>web front-end</em></li><li style="--k:2">TypeScript<em>front-end code</em></li><li style="--k:3">C# and .NET<em>back-end services</em></li><li style="--k:4">Entity Framework Core<em>data access</em></li><li style="--k:5">Azure<em>cloud</em></li><li style="--k:6">Snowflake<em>data platform</em></li><li style="--k:7">Streamlit<em>data apps on Snowflake</em></li></ul>
+        <ul class="area-tools"><li style="--k:0"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-factory"/></svg></span><span class="tool-tx">PCSys 2.0<em>production tracking (EMT)</em></span></li><li style="--k:1"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-angular"/></svg></span><span class="tool-tx">Angular<em>web front-end</em></span></li><li style="--k:2"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-typescript"/></svg></span><span class="tool-tx">TypeScript<em>front-end code</em></span></li><li style="--k:3"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-dotnet"/></svg></span><span class="tool-tx">C# and .NET<em>back-end services</em></span></li><li style="--k:4"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-database"/></svg></span><span class="tool-tx">Entity Framework Core<em>data access</em></span></li><li style="--k:5"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-azure"/></svg></span><span class="tool-tx">Azure<em>cloud</em></span></li><li style="--k:6"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-snowflake"/></svg></span><span class="tool-tx">Snowflake<em>data platform</em></span></li><li style="--k:7"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-streamlit"/></svg></span><span class="tool-tx">Streamlit<em>data apps on Snowflake</em></span></li></ul>
       </div>
       <div class="area-panel" role="tabpanel" id="area-1" aria-labelledby="area-tab-1" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div>
         <h3 class="area-name">Manufacturing Engineering</h3>
         <p class="area-desc">Turning designs into radios that work, every time, on our lines.</p>
-        <ul class="area-tools"><li style="--k:0">Compass Apriso<em>production data</em></li><li style="--k:1">vManage<em>production and materials</em></li><li style="--k:2">PCSys<em>production tracking</em></li><li style="--k:3">FujiFlexa<em>SMT line programming</em></li><li style="--k:4">SAP<em>materials and orders</em></li><li style="--k:5">PVT Map Tool<em>planning product changes</em></li></ul>
+        <ul class="area-tools"><li style="--k:0"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-app-window"/></svg></span><span class="tool-tx">Compass Apriso<em>production data</em></span></li><li style="--k:1"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-clipboard-list"/></svg></span><span class="tool-tx">vManage<em>production and materials</em></span></li><li style="--k:2"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-factory"/></svg></span><span class="tool-tx">PCSys<em>production tracking</em></span></li><li style="--k:3"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="tool-tx">FujiFlexa<em>SMT line programming</em></span></li><li style="--k:4"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-sap"/></svg></span><span class="tool-tx">SAP<em>materials and orders</em></span></li><li style="--k:5"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-map-pin"/></svg></span><span class="tool-tx">PVT Map Tool<em>planning product changes</em></span></li></ul>
       </div>
       <div class="area-panel" role="tabpanel" id="area-2" aria-labelledby="area-tab-2" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg></div>
         <h3 class="area-name">Test Engineering</h3>
         <p class="area-desc">Making sure every radio is tested before it leaves the site.</p>
-        <ul class="area-tools"><li style="--k:0">Testnet and Testnet NCS<em>test systems</em></li><li style="--k:1">Tracy NG<em>traceability</em></li><li style="--k:2">MI<em>Manufacturing Intelligence</em></li><li style="--k:3">STEAM<em>test stations</em></li><li style="--k:4">Power BI<em>test station utilisation</em></li></ul>
+        <ul class="area-tools"><li style="--k:0"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-signal"/></svg></span><span class="tool-tx">Testnet and Testnet NCS<em>test systems</em></span></li><li style="--k:1"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-clipboard-list"/></svg></span><span class="tool-tx">Tracy NG<em>traceability</em></span></li><li style="--k:2"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-chart-column"/></svg></span><span class="tool-tx">MI<em>Manufacturing Intelligence</em></span></li><li style="--k:3"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-zap"/></svg></span><span class="tool-tx">STEAM<em>test stations</em></span></li><li style="--k:4"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-powerbi"/></svg></span><span class="tool-tx">Power BI<em>test station utilisation</em></span></li></ul>
       </div>
       <div class="area-panel" role="tabpanel" id="area-3" aria-labelledby="area-tab-3" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div>
         <h3 class="area-name">Supply Chain &amp; Logistics</h3>
         <p class="area-desc">The right part, in the right place, at the right moment.</p>
-        <ul class="area-tools"><li style="--k:0">SAP<em>inventory and orders</em></li><li style="--k:1">SWB<em>inventory management</em></li><li style="--k:2">WAM<em>warehouse material flow</em></li><li style="--k:3">Power BI<em>operations follow-up</em></li><li style="--k:4">Python<em>data extraction</em></li><li style="--k:5">Microsoft 365<em>everyday work</em></li></ul>
+        <ul class="area-tools"><li style="--k:0"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-sap"/></svg></span><span class="tool-tx">SAP<em>inventory and orders</em></span></li><li style="--k:1"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-database"/></svg></span><span class="tool-tx">SWB<em>inventory management</em></span></li><li style="--k:2"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-trending-up"/></svg></span><span class="tool-tx">WAM<em>warehouse material flow</em></span></li><li style="--k:3"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-powerbi"/></svg></span><span class="tool-tx">Power BI<em>operations follow-up</em></span></li><li style="--k:4"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-python"/></svg></span><span class="tool-tx">Python<em>data extraction</em></span></li><li style="--k:5"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-m365"/></svg></span><span class="tool-tx">Microsoft 365<em>everyday work</em></span></li></ul>
       </div>
       <div class="area-panel" role="tabpanel" id="area-4" aria-labelledby="area-tab-4" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></div>
         <h3 class="area-name">Quality</h3>
         <p class="area-desc">Making sure nothing leaves the site that we would not be proud of.</p>
-        <ul class="area-tools"><li style="--k:0">EMT Operational Efficiency<em>DPMO, line stops and quality alerts</em></li><li style="--k:1">MI<em>test and quality reports</em></li></ul>
+        <ul class="area-tools"><li style="--k:0"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-factory"/></svg></span><span class="tool-tx">EMT Operational Efficiency<em>DPMO, line stops and quality alerts</em></span></li><li style="--k:1"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-chart-column"/></svg></span><span class="tool-tx">MI<em>test and quality reports</em></span></li></ul>
       </div>
       <div class="area-panel" role="tabpanel" id="area-5" aria-labelledby="area-tab-5" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></div>
         <h3 class="area-name">Finance &amp; Business Control</h3>
         <p class="area-desc">Keeping the numbers honest and the decisions sound.</p>
-        <ul class="area-tools"><li style="--k:0">Investment Tracker<em>investment decisions</em></li><li style="--k:1">Power BI<em>dashboards</em></li><li style="--k:2">EDW (SAP HANA)<em>financial data</em></li><li style="--k:3">Snowflake<em>data platform</em></li><li style="--k:4">Excel<em>analysis</em></li></ul>
+        <ul class="area-tools"><li style="--k:0"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-trending-up"/></svg></span><span class="tool-tx">Investment Tracker<em>investment decisions</em></span></li><li style="--k:1"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-powerbi"/></svg></span><span class="tool-tx">Power BI<em>dashboards</em></span></li><li style="--k:2"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-sap"/></svg></span><span class="tool-tx">EDW (SAP HANA)<em>financial data</em></span></li><li style="--k:3"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-snowflake"/></svg></span><span class="tool-tx">Snowflake<em>data platform</em></span></li><li style="--k:4"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-excel"/></svg></span><span class="tool-tx">Excel<em>analysis</em></span></li></ul>
       </div>
       <div class="area-panel" role="tabpanel" id="area-6" aria-labelledby="area-tab-6" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
         <h3 class="area-name">People &amp; HR</h3>
         <p class="area-desc">Taking care of the people who make everything else possible.</p>
-        <ul class="area-tools"><li style="--k:0">APDATA<em>HR portal</em></li><li style="--k:1">SuccessFactors<em>onboarding and talent</em></li><li style="--k:2">Power BI<em>people dashboards</em></li></ul>
+        <ul class="area-tools"><li style="--k:0"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="tool-tx">APDATA<em>HR portal</em></span></li><li style="--k:1"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-sap"/></svg></span><span class="tool-tx">SuccessFactors<em>onboarding and talent</em></span></li><li style="--k:2"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-powerbi"/></svg></span><span class="tool-tx">Power BI<em>people dashboards</em></span></li></ul>
       </div>
       <div class="area-panel" role="tabpanel" id="area-7" aria-labelledby="area-tab-7" hidden>
         <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></div>
         <h3 class="area-name">Facilities &amp; Maintenance</h3>
         <p class="area-desc">Keeping the building, the utilities and the workplace running.</p>
-        <ul class="area-tools"><li style="--k:0">SSMI<em>work orders and preventive plans</em></li><li style="--k:1">Flowscape<em>desk and room booking</em></li><li style="--k:2">Streamlit and Snowflake<em>the Vendors Portal</em></li></ul>
+        <ul class="area-tools"><li style="--k:0"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-wrench"/></svg></span><span class="tool-tx">SSMI<em>work orders and preventive plans</em></span></li><li style="--k:1"><span class="tool-ic"><svg aria-hidden="true"><use href="#i-map-pin"/></svg></span><span class="tool-tx">Flowscape<em>desk and room booking</em></span></li><li style="--k:2"><span class="tool-ic is-brand"><svg aria-hidden="true"><use href="#b-streamlit"/></svg></span><span class="tool-tx">Streamlit and Snowflake<em>the Vendors Portal</em></span></li></ul>
       </div>
       <p class="areas-all"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> In every area: <strong>Excel</strong>, <strong>PowerPoint</strong> and <strong>English</strong>. They are worth getting good at, whatever you do.</p>
     </div>
@@ -3342,8 +3444,8 @@
   <section class="manifesto finale" aria-label="Welcome">
     <div class="fn-year" aria-hidden="true"><span class="fn-count" data-from="1876" data-to="2026">1876</span></div>
     <svg class="fn-line" viewBox="0 0 1000 60" aria-hidden="true">
-      <path class="fn-track" d="M20 30 H900"/>
-      <path class="fn-run" d="M20 30 H900"/>
+      <path class="fn-track" d="M20 30 H940"/>
+      <path class="fn-run" d="M20 30 H940"/>
       <circle class="fn-dot" cx="20" cy="30" r="4" style="--k:0"/><circle class="fn-dot" cx="98" cy="30" r="4" style="--k:1"/><circle class="fn-dot" cx="300" cy="30" r="4" style="--k:2"/><circle class="fn-dot" cx="365" cy="30" r="4" style="--k:3"/><circle class="fn-dot" cx="368" cy="30" r="4" style="--k:4"/><circle class="fn-dot" cx="428" cy="30" r="4" style="--k:5"/><circle class="fn-dot" cx="505" cy="30" r="4" style="--k:6"/><circle class="fn-dot" cx="553" cy="30" r="4" style="--k:7"/><circle class="fn-dot" cx="595" cy="30" r="4" style="--k:8"/><circle class="fn-dot" cx="668" cy="30" r="4" style="--k:9"/><circle class="fn-dot" cx="813" cy="30" r="4" style="--k:10"/>
       <g class="fn-you"><circle class="fn-ring" cx="950" cy="30" r="12"/><circle class="fn-ring fn-ring2" cx="950" cy="30" r="12"/><circle class="fn-core" cx="950" cy="30" r="10"/></g>
     </svg>
@@ -3395,6 +3497,7 @@
 
       <div class="member-detail">
         <p class="member-bio">Heloísa is part of the Building Maintenance team, which takes care of the site’s infrastructure with preventive and corrective routines. She turned two everyday problems of her team into tools that everyone now uses.</p>
+        <p class="member-links"><a href="https://ericsson.sharepoint.com/sites/FacilitiesManagement/BuildingMaintenance/SitePages/SCHome.aspx" target="_blank" rel="noopener">Building Maintenance SharePoint<span aria-hidden="true"> ↗</span></a></p>
         <div class="project">
           <div class="project-meta">Facilities &amp; Maintenance</div>
           <h4 class="project-name">Vendors Portal</h4>
@@ -3402,9 +3505,16 @@
           <p class="project-desc">Heloísa built an intuitive Streamlit application on top of Snowflake’s security, centralising the whole supplier base and organising it by area.</p>
           <p class="project-desc">Today the team finds the right supplier for each request in a few clicks, with a clean place to search, more operational agility and full governance of the site’s data.</p>
           <div class="badge-row"><span class="badge">Streamlit</span><span class="badge">Snowflake</span></div>
-          <div class="project-gallery">
-            <figure><img src="images/projects/heloisa-vendors-portal.png" alt="Vendors Portal dashboard"><figcaption>Vendors Portal: suppliers by area, owner, category and status</figcaption></figure>
-          </div>
+          <figure class="tour">
+            <div class="tour-stage"><img src="images/projects/heloisa-vendors-portal.png" alt="Vendors Portal dashboard"><i class="tour-spot" aria-hidden="true"></i></div>
+            <ol class="tour-steps">
+              <li data-r="16.6,24.6,79.4,9.4"><button type="button"><span class="tour-n">1</span><b>The whole base at a glance</b><span class="tour-d">54 suppliers, 6 areas and 45 types of service, always up to date.</span></button></li>
+              <li data-r="16.4,40.6,38.2,29.0"><button type="button"><span class="tour-n">2</span><b>Find by area</b><span class="tour-d">Suppliers grouped by the part of the site they serve, from calibration to property security.</span></button></li>
+              <li data-r="58.8,40.6,37.6,29.0"><button type="button"><span class="tour-n">3</span><b>Know who owns it</b><span class="tour-d">Every supplier has a responsible person on the team, so you know who to call.</span></button></li>
+              <li data-r="16.4,73.4,79.6,19.6"><button type="button"><span class="tour-n">4</span><b>Category and status</b><span class="tour-d">National or international, and whether the supplier is active.</span></button></li>
+              <li data-r="0,5.8,13.6,22.6"><button type="button"><span class="tour-n">5</span><b>Access by profile</b><span class="tour-d">People sign in with their Ericsson account and see what their profile allows, from the dashboard to the full supplier portal.</span></button></li>
+            </ol>
+          </figure>
         </div>
 
         <div class="project">
@@ -3414,14 +3524,20 @@
           <p class="project-desc">It covers the whole field routine, from registering each supplier visit to the delivery of its report, and brings the follow-up metrics into a single panel: completed tasks and the exact number of pending visits.</p>
           <p class="project-desc">The result is less noise in communication with partners, more predictable deliveries and rigorous follow-up of the agreements in place.</p>
           <div class="badge-row"><span class="badge">Dashboard</span><span class="badge">Supplier follow-up</span></div>
-          <div class="project-gallery">
-            <figure><img src="images/projects/heloisa-supplier-visits.png" alt="Supplier Visit Management dashboard"><figcaption>Scheduled visits, completed visits and delivered reports, with the monthly calendar</figcaption></figure>
-          </div>
+          <figure class="tour">
+            <div class="tour-stage"><img src="images/projects/heloisa-supplier-visits.png" alt="Supplier Visit Management dashboard"><i class="tour-spot" aria-hidden="true"></i></div>
+            <ol class="tour-steps">
+              <li data-r="3.0,12.8,93.6,17.2"><button type="button"><span class="tour-n">1</span><b>From plan to report</b><span class="tour-d">335 visits scheduled for 2026, 301 completed and 301 reports delivered. Every completed visit has its report.</span></button></li>
+              <li data-r="1.6,32.4,48.0,63.8"><button type="button"><span class="tour-n">2</span><b>Every supplier, all year</b><span class="tour-d">Completed and scheduled visits for each supplier, side by side.</span></button></li>
+              <li data-r="50.8,32.4,47.8,63.8"><button type="button"><span class="tour-n">3</span><b>What comes next</b><span class="tour-d">The calendar shows which supplier is coming on which day.</span></button></li>
+              <li data-r="78.0,0,22.0,11.6"><button type="button"><span class="tour-n">4</span><b>Always current</b><span class="tour-d">The panel shows when the data was last refreshed.</span></button></li>
+            </ol>
+          </figure>
         </div>
       </div>
     </div>
 
-    <div class="team-card reveal" style="transition-delay:0.1s;--acc:#FFD24D" tabindex="0" role="button" aria-haspopup="dialog">
+    <div class="team-card reveal" style="transition-delay:0.1s;--acc:#5B7CFF" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="team-cover"><img src="images/projects/daniel-after.jpg" alt=""><span class="team-area">Business Control</span><span class="team-flag">Presented at i9!</span></div>
       <div class="team-head">
         <div class="team-avatar">DP<img src="images/team/daniel.jpg" alt="Daniel Pontes"></div>
@@ -3446,14 +3562,14 @@
           <p class="project-desc">It refreshes automatically three times a day. No more waiting for information, no manual updates, and the same view for Business Control, leaders, Inbound and Outbound.</p>
           <div class="badge-row"><span class="badge">Power BI</span><span class="badge">EDW (SAP HANA)</span><span class="badge">Excel</span><span class="badge">Snowflake</span></div>
           <figure class="ba-fig">
-            <div class="ba" style="--p:50%">
-              <img class="ba-after" src="images/projects/daniel-after.jpg" alt="After: the Delivery Value dashboard">
+            <div class="ba" style="--p:12%">
               <img class="ba-before" src="images/projects/daniel-before.jpg" alt="Before: the manual spreadsheet">
-              <span class="ba-tag ba-tag--l">Before</span><span class="ba-tag ba-tag--r">After</span>
+              <img class="ba-after" src="images/projects/daniel-after.jpg" alt="After: the Delivery Value dashboard">
+              <span class="ba-tag ba-tag--l">After</span><span class="ba-tag ba-tag--r">Before</span>
               <div class="ba-handle" aria-hidden="true"><span>‹ ›</span></div>
-              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the spreadsheet before and the dashboard after">
+              <input class="ba-range" type="range" min="0" max="100" value="12" aria-label="Compare the spreadsheet before and the dashboard after">
             </div>
-            <figcaption>Drag the handle. On the left, the spreadsheet rebuilt by hand every day. On the right, the dashboard that now refreshes itself three times a day.</figcaption>
+            <figcaption>Drag the handle to the right to reveal the dashboard that now refreshes itself three times a day, in place of the spreadsheet rebuilt by hand every day.</figcaption>
           </figure>
           <div class="project-gallery">
             <figure><img src="images/projects/daniel-i9.jpg" alt="i9! Supply Brazil 2026"><figcaption>Presented at i9! Supply Brazil 2026, with Marcelo Mendonça, Vinicius Picone and Wilson Souza</figcaption></figure>
@@ -3463,10 +3579,7 @@
     </div>
 
     <div class="team-card reveal" style="transition-delay:0.2s;--acc:#1A8CFF" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="team-cover team-cover--soon" aria-hidden="true">
-        <div class="soon-lines"><i style="--w:62%"></i><i style="--w:84%"></i><i style="--w:40%"></i><i style="--w:72%"></i><i style="--w:55%"></i></div>
-        <span class="team-area">Data &amp; SW Engineering</span><span class="soon-label">Building now</span>
-      </div>
+      <div class="team-cover"><img src="images/projects/gianluca-emt.jpg" alt=""><span class="team-area">Data &amp; SW Engineering</span><span class="team-flag team-flag--blue">EMT starts in SJC</span></div>
       <div class="team-head">
         <div class="team-avatar">GA<img src="images/team/gianluca.png" alt="Gianluca Lourenço Alves"></div>
         <div>
@@ -3475,14 +3588,46 @@
           <div class="team-since">São José dos Campos</div>
         </div>
       </div>
-      <div class="team-quote">Builds and supports the software and reports that the factory runs on.</div>
+      <div class="team-quote">Keeps PCSys running for production, and helped build EMT, Ericsson’s new global tracker.</div>
       <div class="team-ask-label">Ask me about</div>
-      <div class="badge-row"><span class="badge">Data</span><span class="badge">Software</span><span class="badge">Production reports</span></div>
+      <div class="badge-row"><span class="badge">PCSys</span><span class="badge">EMT</span><span class="badge">Angular &amp; C#</span></div>
       <div class="team-cta"></div>
 
       <div class="member-detail">
-        <p class="member-bio">Gianluca is part of the site’s Data &amp; Software Engineering team. He works on the adjustments and tests of PCSys 2.0 and supports the users of the site’s production reports and dashboards.</p>
-        <p class="member-bio"><em>Projects coming soon.</em></p>
+        <p class="member-bio">Gianluca is a software developer in the site’s Data &amp; Software Engineering team. He works mainly on PCSys, the production tracking system of the São José dos Campos lines: he supports the requests that come from production, builds new features and fixes bugs.</p>
+        <div class="project">
+          <div class="project-meta">Data &amp; SW Engineering · PCSys 2.0</div>
+          <h4 class="project-name">PCSys: from Apriso to EMT</h4>
+          <p class="project-desc">PCSys used to read its production data from Apriso. With EMT arriving as Ericsson’s new global manufacturing tracker, PCSys had to change its source while production kept using it every day.</p>
+          <p class="project-desc">Gianluca carried out the whole migration, moving PCSys from consuming Apriso data to consuming EMT data.</p>
+          <div class="badge-row"><span class="badge">PCSys 2.0</span><span class="badge">EMT</span><span class="badge">Apriso</span><span class="badge">Data migration</span></div>
+          <div class="migr" aria-label="PCSys switches its data source from Apriso to EMT">
+            <div class="migr-src migr-old"><b>Apriso</b><span>previous data source</span></div>
+            <div class="migr-src migr-new"><b>EMT</b><span>new global tracker</span></div>
+            <svg class="migr-wires" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+              <path class="mw-old" d="M0 40 C 200 40, 200 80, 400 80"/>
+              <path class="mw-new" d="M0 120 C 200 120, 200 80, 400 80"/>
+              <circle class="mp mp-old" r="4"><animateMotion dur="1.6s" repeatCount="indefinite" path="M0 40 C 200 40, 200 80, 400 80"/></circle>
+              <circle class="mp mp-new" r="4"><animateMotion dur="1.6s" repeatCount="indefinite" path="M0 120 C 200 120, 200 80, 400 80"/></circle>
+            </svg>
+            <div class="migr-dst"><b>PCSys 2.0</b><span>the SJC lines keep using it every day</span></div>
+          </div>
+          <div class="project-gallery">
+            <figure><img src="images/projects/gianluca-pcsys.jpg" alt="PCSys 2.0 Scrap Control screen"><figcaption>PCSys 2.0, Scrap Control, now with filters by EMT area</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-meta">Global · Launching first in São José dos Campos</div>
+          <h4 class="project-name">EMT: Ericsson Manufacturing Tracker</h4>
+          <p class="project-desc">EMT is the new global manufacturing software Ericsson is rolling out to its factories, and São José dos Campos is the first site to receive it.</p>
+          <p class="project-desc">Gianluca built a complete feature, from the front end to the back end, and fixed bugs across the whole application.</p>
+          <p class="project-desc">His feature, Package ID Rules, defines when the Package ID is required while repairing SMA components: the action codes, workcenter prefixes and prefix and length rules, with a live summary of the rule being configured.</p>
+          <div class="badge-row"><span class="badge">Angular</span><span class="badge">C# and .NET</span><span class="badge">Azure</span><span class="badge">Full stack</span></div>
+          <div class="project-gallery">
+            <figure><img src="images/projects/gianluca-emt.jpg" alt="EMT Package ID Rules screen"><figcaption>EMT, Repair Settings, Package ID Rules: configuration steps on the right and a live summary of the rule</figcaption></figure>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -3510,22 +3655,13 @@
     </div>
     <div class="doors-body">
       <figure class="doors-photo">
-        <img src="images/team/trajectory.jpg" alt="Daniel and two former interns at the São José dos Campos site">
+        <img src="images/team/trajectory.jpg" alt="Daniel Pontes, Isabelly Rodrigues and Bruna Prado at the São José dos Campos site">
       </figure>
-      <ol class="doors">
-        <li class="door" style="--k:0">
-          <div class="door-room"><span class="door-kicker">Today</span><strong>Still here, building</strong><span class="door-who">Daniel Pontes · Business Control</span></div>
-          <div class="door-panel" aria-hidden="true"><i class="door-knob"></i></div>
-        </li>
-        <li class="door" style="--k:1">
-          <div class="door-room"><span class="door-kicker">Next door</span><strong>Hired by Ericsson</strong><span class="door-who">Name coming soon</span></div>
-          <div class="door-panel" aria-hidden="true"><i class="door-knob"></i></div>
-        </li>
-        <li class="door" style="--k:2">
-          <div class="door-room"><span class="door-kicker">Another door</span><strong>Now at Nestlé</strong><span class="door-who">Name coming soon</span></div>
-          <div class="door-panel" aria-hidden="true"><i class="door-knob"></i></div>
-        </li>
-      </ol>
+      <div class="traj">
+        <div class="traj-p" style="--x:27%;--k:0;--c:#1A8CFF"><i class="traj-dot"></i><strong>Daniel Pontes</strong><span>Intern, Business Control</span><em>Still here, building</em></div>
+        <div class="traj-p" style="--x:50%;--k:1;--c:#FFFFFF"><i class="traj-dot"></i><strong>Isabelly Rodrigues</strong><span>Former intern</span><em>Now at Nestlé</em></div>
+        <div class="traj-p" style="--x:71.5%;--k:2;--c:#1A8CFF"><i class="traj-dot"></i><strong>Bruna Prado</strong><span>Former intern</span><em>Hired by Ericsson</em></div>
+      </div>
     </div>
   </section>
 </div>
@@ -3895,8 +4031,8 @@ document.addEventListener('click', function (e) {
       var t0 = null;
       function hint(t) {
         if (ba.classList.contains('touched')) return;
-        if (!t0) t0 = t; var k = (t - t0) / 2400; if (k > 1) { set(50); return; }
-        set(50 + Math.sin(k * Math.PI * 2) * 22); requestAnimationFrame(hint);
+        if (!t0) t0 = t; var k = (t - t0) / 2600; if (k > 1) { set(12); return; }
+        set(Math.round(12 + Math.sin(k * Math.PI) * 46)); requestAnimationFrame(hint);
       }
       setTimeout(function () { requestAnimationFrame(hint); }, 500);
     }, { threshold: .5 });
@@ -3917,6 +4053,84 @@ document.addEventListener('click', function (e) {
     }, { threshold: .6 });
     io.observe(el);
   });
+})();
+
+// ── Contributions: Heloísa's sorting demo and visit counters ──
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rand(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+  window.initSort = function (root) {
+    (root || document).querySelectorAll('.sortdemo').forEach(function (fig) {
+      if (fig.dataset.ready) return; fig.dataset.ready = '1';
+      var names = fig.dataset.areas.split('|'), counts = fig.dataset.counts.split(',').map(Number), colors = fig.dataset.colors.split(',');
+      var stage = fig.querySelector('.sd-stage'), btn = fig.querySelector('.sd-btn'), state = fig.querySelector('.sd-state');
+      var tiles = [], labels = [], sorted = false;
+      counts.forEach(function (n, a) { for (var k = 0; k < n; k++) tiles.push({ a: a, k: k }); });
+      var rnd = rand(7); var order = tiles.map(function (_, i) { return i; }).sort(function () { return rnd() - .5; });
+      tiles.forEach(function (t, i) { t.el = document.createElement('i'); t.el.className = 'sd-tile'; t.el.style.setProperty('--c', colors[t.a]); t.el.style.transitionDelay = (i * 9) + 'ms'; stage.appendChild(t.el); t.pos = order.indexOf(i); });
+      names.forEach(function (nm, a) { var l = document.createElement('span'); l.className = 'sd-lbl'; l.innerHTML = '<b>' + counts[a] + '</b>' + nm; stage.appendChild(l); labels.push(l); });
+      function layout() {
+        var W = stage.clientWidth, H = stage.clientHeight; if (!W) return;
+        if (!sorted) {
+          var cols = 5, gap = 4, rows = Math.ceil(tiles.length / cols), cw = (W - (cols - 1) * gap) / cols, ch = (H - (rows - 1) * gap) / rows;
+          tiles.forEach(function (t) { var c = t.pos % cols, rr = Math.floor(t.pos / cols);
+            Object.assign(t.el.style, { left: c * (cw + gap) + 'px', top: rr * (ch + gap) + 'px', width: cw + 'px', height: ch + 'px' }); });
+        } else {
+          var n = names.length, g = 14, colW = (W - (n - 1) * g) / n, th = 13, tg = 3, base = H - 52;
+          tiles.forEach(function (t) { Object.assign(t.el.style, { left: t.a * (colW + g) + 'px', top: base - (t.k + 1) * (th + tg) + 'px', width: colW + 'px', height: th + 'px' }); });
+          labels.forEach(function (l, a) { Object.assign(l.style, { left: a * (colW + g) + 'px', width: colW + 'px', top: (base + 8) + 'px' }); });
+        }
+        stage.classList.toggle('is-sorted', sorted);
+      }
+      function toggle(v) {
+        sorted = typeof v === 'boolean' ? v : !sorted; layout();
+        btn.textContent = sorted ? 'Show the old spreadsheet' : 'Organise by area';
+        state.textContent = sorted ? 'After: the Vendors Portal, six areas, one click away' : 'Before: one spreadsheet, every supplier mixed together';
+      }
+      btn.addEventListener('click', function () { toggle(); });
+      if ('ResizeObserver' in window) new ResizeObserver(layout).observe(stage);
+      requestAnimationFrame(layout);
+      if (reduce || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; io.disconnect(); setTimeout(function () { if (!sorted) toggle(true); }, 1100); }, { threshold: .6 });
+      io.observe(stage);
+    });
+    (root || document).querySelectorAll('.vflow').forEach(function (vf) {
+      if (vf.dataset.ready) return; vf.dataset.ready = '1';
+      if (reduce || !('IntersectionObserver' in window)) { vf.classList.add('in'); return; }
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect(); vf.classList.add('in');
+        vf.querySelectorAll('.vf-n').forEach(function (el, i) {
+          var to = +el.dataset.to, t0 = null;
+          (function f(t) { if (!t0) t0 = t + i * 250; var k = Math.min(1, Math.max(0, (t - t0) / 1200)); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(performance.now());
+        });
+      }, { threshold: .5 });
+      io.observe(vf);
+    });
+  };
+})();
+
+// ── Contributions: spotlight tours over real screenshots ──
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.initTour = function (root) {
+    (root || document).querySelectorAll('.tour').forEach(function (t) {
+      if (t.dataset.ready) return; t.dataset.ready = '1';
+      var spot = t.querySelector('.tour-spot'), items = Array.prototype.slice.call(t.querySelectorAll('.tour-steps li'));
+      var cur = -1, timer = null, auto = !reduce;
+      function go(i) {
+        cur = i; var rc = items[i].dataset.r.split(',');
+        spot.style.left = rc[0] + '%'; spot.style.top = rc[1] + '%'; spot.style.width = rc[2] + '%'; spot.style.height = rc[3] + '%';
+        items.forEach(function (li, k) { li.classList.toggle('is-on', k === i); li.querySelector('button').setAttribute('aria-pressed', k === i); });
+        t.classList.add('is-active');
+      }
+      function next() { go((cur + 1) % items.length); }
+      function play() { clearInterval(timer); if (auto) timer = setInterval(next, 4200); }
+      items.forEach(function (li, k) { li.querySelector('button').addEventListener('click', function () { auto = false; clearInterval(timer); go(k); }); });
+      t.addEventListener('mouseenter', function () { clearInterval(timer); });
+      t.addEventListener('mouseleave', play);
+      go(0); play();
+    });
+  };
 })();
 
 // ── Timeline: story modal ──────────────────────────────────
@@ -4112,6 +4326,8 @@ document.addEventListener('keydown', function (e) {
     if (detail) {
       var bio = detail.querySelector('.member-bio');
       if (bio) body.appendChild(bio.cloneNode(true));
+      var links = detail.querySelector('.member-links');
+      if (links) body.appendChild(links.cloneNode(true));
       var projects = detail.querySelectorAll('.project');
       if (projects.length) {
         var title = document.createElement('div');
@@ -4122,6 +4338,8 @@ document.addEventListener('keydown', function (e) {
       }
     }
     if (window.initBA) setTimeout(function () { window.initBA(body); }, 0);
+    if (window.initSort) setTimeout(function () { window.initSort(body); }, 30);
+    if (window.initTour) setTimeout(function () { window.initTour(body); }, 30);
     body.querySelectorAll('.project-gallery img').forEach(function (img) {
       img.addEventListener('click', function () {
         var cap = img.closest('figure').querySelector('figcaption');
