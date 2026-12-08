@@ -100,12 +100,8 @@
       font-size: 14px; font-weight: 700; letter-spacing: .04em;
       color: var(--white);
     }
-    .topbar-logo {
-      font-size: 22px;
-      line-height: 1;
-      filter: drop-shadow(0 0 6px rgba(0,200,232,.5));
-    }
-    .topbar-sub { color: var(--muted); font-weight: 400; }
+    .topbar-logo { height: 17px; width: auto; display: block; fill: #fff; }
+    .topbar-sub { color: var(--muted); font-weight: 400; padding-left: 14px; margin-left: 4px; border-left: 1px solid rgba(255,255,255,.2); line-height: 18px; }
     .topbar-right {
       font-size: 11px; letter-spacing: .1em;
       text-transform: uppercase; color: var(--muted);
@@ -1605,8 +1601,345 @@
       .mini-files span { transition: none; }
     }
 
-    /* ── Footer ──────────────────────────────────────────── */
-    footer {
+    /* Stories behind the name */
+    .tales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .tale { position: relative; overflow: hidden; padding: 32px; min-height: 460px; display: flex; flex-direction: column; }
+    .tale--hilda { background: #F3EDE3; color: #1E1A14; }
+    .tale--lars { background: #0B1830; border: 1px solid rgba(255,255,255,.08); }
+    .tale--blue { background: #0A2370; }
+    .tale-art { display: block; margin-bottom: 28px; height: 120px; }
+    .tale-meta { font-size: .82rem; opacity: .7; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .tale-title { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; margin-bottom: 12px; }
+    .tale-body { font-size: .93rem; line-height: 1.7; margin-bottom: 10px; }
+    .tale--hilda .tale-body { color: #3B342A; }
+    .tale--lars .tale-body, .tale--blue .tale-body { color: rgba(255,255,255,.82); }
+
+    .coil { width: auto; max-width: 100%; height: 120px; }
+    .coil rect { fill: #C9822E; opacity: .25; }
+    .coil-wire { fill: none; stroke: #B5651D; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 700; stroke-dashoffset: 700; }
+    .tale--hilda.in .coil-wire { animation: wind 3s var(--ease-out) .3s forwards; }
+    @keyframes wind { to { stroke-dashoffset: 0; } }
+
+    .seeds { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; max-width: 260px; }
+    .seeds i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.12); }
+    .seeds i:first-child { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+    .tale--lars.in .seeds i { animation: seed .5s ease-out forwards; animation-delay: calc(.4s + var(--k) * 45ms); }
+    @keyframes seed { to { background: rgba(0,200,232,.75); } }
+
+    .rune { width: 120px; height: 120px; }
+    .rune path { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .rune-h { stroke: rgba(255,255,255,.35); stroke-dasharray: 360; stroke-dashoffset: 360; }
+    .rune-b { stroke: #fff; stroke-dasharray: 360; stroke-dashoffset: 360; }
+    .tale--blue.in .rune-h { animation: runeH 4.5s ease-in-out .3s infinite; }
+    .tale--blue.in .rune-b { animation: runeB 4.5s ease-in-out .3s infinite; }
+    @keyframes runeH { 0% { stroke-dashoffset: 360; opacity: 1; } 30% { stroke-dashoffset: 0; opacity: 1; } 55%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes runeB { 0%, 35% { stroke-dashoffset: 360; } 70%, 100% { stroke-dashoffset: 0; } }
+    @media (max-width: 1000px) { .tales { grid-template-columns: minmax(0, 1fr); } .tale { min-height: 0; } }
+
+    /* Skills by area */
+    .areas { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; margin-bottom: 8px; }
+    .areas-list { display: flex; flex-direction: column; gap: 4px; }
+    .area-btn {
+      display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+      padding: 14px 16px; background: transparent; color: var(--ink-2); border: 1px solid transparent;
+      font-size: .95rem; font-weight: 600; cursor: pointer;
+      transition: background-color var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
+    }
+    .area-btn .ic { color: var(--ink-3); font-size: 1.1rem; }
+    .area-btn:hover { background: rgba(255,255,255,.04); color: #fff; }
+    .area-btn.is-on { background: #0F2347; border-color: rgba(26,140,255,.5); color: #fff; }
+    .area-btn.is-on .ic { color: var(--cyan); }
+    .area-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .areas-panels { background: #0B1830; border: 1px solid rgba(255,255,255,.08); padding: 36px; display: flex; flex-direction: column; }
+    .area-panel.is-on { animation: areaIn .4s var(--ease-out); }
+    @keyframes areaIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .area-ic { width: 52px; height: 52px; display: grid; place-items: center; background: var(--blue); font-size: 1.5rem; margin-bottom: 18px; }
+    .area-name { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 6px; }
+    .area-desc { color: var(--ink-2); margin-bottom: 24px; }
+    .area-tools { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .area-tools li {
+      padding: 10px 16px; background: rgba(26,140,255,.12); border: 1px solid rgba(26,140,255,.35);
+      font-size: .92rem; font-weight: 600; color: #fff;
+    }
+    .area-panel.is-on .area-tools li { animation: areaIn .4s var(--ease-out) backwards; animation-delay: calc(.1s + var(--k) * 60ms); }
+    .areas-all { margin-top: auto; padding-top: 28px; display: flex; align-items: center; gap: 10px; font-size: .92rem; color: var(--ink-2); }
+    .areas-all .ic { color: var(--cyan); flex-shrink: 0; }
+    @media (max-width: 860px) {
+      .areas { grid-template-columns: minmax(0, 1fr); }
+      .areas-list { flex-direction: row; overflow-x: auto; }
+      .area-btn { width: auto; white-space: nowrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .coil-wire, .rune-b { stroke-dashoffset: 0; animation: none !important; }
+      .rune-h { display: none; }
+      .tale--lars.in .seeds i { animation: none; background: rgba(0,200,232,.75); }
+      .area-panel.is-on, .area-panel.is-on .area-tools li { animation: none; }
+    }
+
+    /* ════════ Round: map marks, purpose, compass, people, hero, manifesto ════════ */
+
+    /* Map: Ericsson mark filled with each country's flag */
+    .map-site { cursor: pointer; outline: none; }
+    .map-site .site-mark { transform-box: fill-box; transform-origin: center; transition: transform .35s var(--ease-out); }
+    .map-site:hover .site-mark, .map-site:focus-visible .site-mark { transform: scale(1.3); }
+    .map-site .site-label-box { transition: fill .25s, stroke .25s; }
+    .map-site:hover .site-label-box, .map-site:focus-visible .site-label-box { fill: #1A8CFF; stroke: #1A8CFF; }
+    .map-site:hover .site-label, .map-site:focus-visible .site-label { fill: #fff; }
+
+    /* Purpose */
+    .purpose {
+      position: relative; overflow: hidden; margin: 8px 0 48px;
+      min-height: 420px; display: grid; place-items: center; text-align: center;
+      background: radial-gradient(ellipse at 50% 40%, #0A2A66 0%, #061631 55%, #040B1A 100%);
+      border: 1px solid rgba(26,140,255,.18);
+    }
+    .purpose-net { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .purpose-net line { stroke: rgba(0,200,232,.32); stroke-width: 1; stroke-dasharray: 400; stroke-dashoffset: 400; }
+    .purpose-net circle { fill: rgba(0,200,232,.5); opacity: 0; }
+    .purpose.in .purpose-net line { animation: pDraw 2.2s var(--ease-out) forwards; animation-delay: calc(.2s + var(--k) * .12s); }
+    .purpose.in .purpose-net circle { animation: pTwinkle 3.6s ease-in-out infinite; animation-delay: calc(var(--k) * .4s); }
+    @keyframes pDraw { to { stroke-dashoffset: 0; } }
+    @keyframes pTwinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .purpose-inner { position: relative; padding: 64px 32px; max-width: 980px; }
+    .purpose-tag { font-size: .9rem; color: var(--cyan); margin-bottom: 20px; font-weight: 600; }
+    .purpose-quote {
+      font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em;
+      color: #fff; text-wrap: balance; margin: 0 0 24px;
+    }
+    .purpose-quote span { display: inline-block; opacity: 0; transform: translateY(18px); filter: blur(6px); }
+    .purpose.in .purpose-quote span { animation: wordIn .7s var(--ease-out) forwards; animation-delay: calc(.5s + var(--k) * .11s); }
+    @keyframes wordIn { to { opacity: 1; transform: none; filter: none; } }
+    .purpose-hl { color: var(--cyan); }
+    .purpose-hl--un {
+      background: linear-gradient(90deg, #00C8E8, #fff, #1A8CFF, #00C8E8); background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .purpose.in .purpose-hl--un { animation: wordIn .7s var(--ease-out) forwards, shimmer 6s linear 2s infinite; animation-delay: calc(.5s + var(--k) * .11s), 2s; }
+    @keyframes shimmer { to { background-position: 300% 0; } }
+    .purpose-sub { color: rgba(255,255,255,.75); font-size: 1.05rem; line-height: 1.7; max-width: 58ch; margin: 0 auto; opacity: 0; }
+    .purpose.in .purpose-sub { animation: wordIn .8s var(--ease-out) 1.6s forwards; }
+
+    /* Values hint + compass */
+    .values-hint { display: flex; align-items: center; gap: 10px; color: var(--ink-2); margin: 18px 0 0; font-size: .95rem; }
+    .values-hint .ic { color: var(--cyan); flex-shrink: 0; }
+    .compass { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .compass-item {
+      display: flex; flex-direction: column; gap: 10px; padding: 28px; text-decoration: none; color: inherit;
+      background: #0B1830; border: 1px solid rgba(255,255,255,.08);
+      transition: border-color var(--dur-med) var(--ease-out), background-color var(--dur-med) var(--ease-out);
+    }
+    .compass-item:hover, .compass-item:focus-visible { border-color: rgba(0,200,232,.5); background: #0F2347; }
+    .compass-ic { width: 44px; height: 44px; display: grid; place-items: center; background: rgba(26,140,255,.15); color: var(--cyan); font-size: 1.3rem; }
+    .compass-name { font-size: 1.2rem; font-weight: 800; color: #fff; }
+    .compass-body { font-size: .92rem; line-height: 1.65; color: var(--ink-2); }
+    .compass-go { margin-top: auto; padding-top: 6px; font-size: .88rem; font-weight: 700; color: var(--cyan); }
+    .compass-go::after { content: ' \2192'; display: inline-block; transition: transform var(--dur-med) var(--ease-out); }
+    .compass-item:hover .compass-go::after { transform: translateX(4px); }
+    @media (max-width: 900px) { .compass { grid-template-columns: minmax(0, 1fr); } }
+
+    /* Timeline: value chips + portrait badges */
+    .tl-value { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: .74rem; font-weight: 700; color: var(--cyan); }
+    .tl-value::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .tl-value[data-kind="behaviour"] { color: #FFD24D; }
+    .tl-card .tl-more-cta { margin-top: auto; }
+    .tl-card .tl-value + .tl-more-cta { margin-top: 10px; }
+    .tl-card .tl-value { margin-top: auto; padding-top: 12px; }
+    .tl-value-note { border-left: 3px solid var(--cyan); padding: 10px 14px; background: rgba(0,200,232,.07); }
+    .tl-value-note[data-kind="behaviour"] { border-left-color: #FFD24D; background: rgba(255,210,77,.07); }
+    .tl-people { position: absolute; right: 8px; bottom: 8px; z-index: 3; display: flex; cursor: pointer; }
+    .tl-people img {
+      width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top;
+      background: #E9E2D4; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.45);
+      transition: transform .3s var(--ease-out);
+    }
+    .tl-people img + img { margin-left: -12px; }
+    .tl-people:hover img { transform: translateY(-3px); }
+    #tl-modal .tl-people { display: none; }
+
+    /* People behind the moments */
+    .tale { min-height: 0; padding-top: 36px; }
+    .tale-portrait {
+      position: absolute; top: 0; right: 0; height: 270px; width: auto; max-width: 58%;
+      object-fit: contain; object-position: top right; pointer-events: none;
+      opacity: 0; transform: translateY(14px); transition: opacity 1s var(--ease-out) .25s, transform 1s var(--ease-out) .25s;
+    }
+    .tale.in .tale-portrait { opacity: 1; transform: none; }
+    .tale--hilda .tale-portrait { filter: sepia(.35) contrast(1.05); }
+    .tale--lars .tale-portrait { filter: grayscale(1) brightness(1.05); }
+    .tale-art { height: 86px; width: auto; max-width: 40%; margin-bottom: 0; }
+    .coil { height: 70px; }
+    .seeds { max-width: 150px; gap: 8px; grid-template-columns: repeat(10, 1fr); height: auto; }
+    .rune { width: 100px; height: 100px; }
+    .tale .tale-meta { margin-top: 164px; position: relative; z-index: 1; }
+    .tale-title, .tale-body, .tale-foot { position: relative; z-index: 1; }
+    .tale-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 14px; }
+    .tale-foot .tl-value { margin-top: 0; }
+    .tale--hilda .tl-value[data-kind="behaviour"] { color: #9A6A00; }
+    .tale-link {
+      background: none; border: none; padding: 0; cursor: pointer; font-size: .86rem; font-weight: 700; color: inherit;
+      text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+    }
+    .tale-link::after { content: ' \2192'; }
+    .tale-link:hover { text-decoration-thickness: 2px; }
+
+    /* Rune: H, then B, then both merge into the Bluetooth mark */
+    .rune-badge { fill: #0082FC; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .rune-bt { fill: none; stroke: #fff; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .tale--blue.in .rune-h { animation: runeH3 7s ease-in-out .3s infinite; }
+    .tale--blue.in .rune-b { animation: runeB3 7s ease-in-out .3s infinite; }
+    .tale--blue.in .rune-badge, .tale--blue.in .rune-bt { animation: runeBT 7s ease-in-out .3s infinite; }
+    @keyframes runeH3 { 0% { stroke-dashoffset: 360; opacity: 1; } 18%, 30% { stroke-dashoffset: 0; opacity: 1; } 40%, 56% { stroke-dashoffset: 0; opacity: .3; } 64%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes runeB3 { 0%, 30% { stroke-dashoffset: 360; opacity: 1; } 48%, 56% { stroke-dashoffset: 0; opacity: 1; } 64%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes runeBT { 0%, 56% { opacity: 0; transform: scale(.85); } 66%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+
+    /* Story hero: a network that lights up, a word struck out */
+    .story-hero.hero2 {
+      min-height: 440px; padding: 72px 56px; display: flex; flex-direction: column; justify-content: center;
+      background: radial-gradient(ellipse at 78% 50%, #0B3B8C 0%, #061631 50%, #030914 100%);
+      border: 1px solid rgba(26,140,255,.18);
+    }
+    .story-hero.hero2::after { display: none; }
+    .hero-net { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-net line { stroke: rgba(0,200,232,.35); stroke-width: 1.2; stroke-dasharray: 500; stroke-dashoffset: 500; animation: pDraw 2.4s var(--ease-out) forwards; animation-delay: calc(.6s + var(--k) * .1s); }
+    .hero-net circle { fill: #00C8E8; opacity: 0; animation: pTwinkle 3.2s ease-in-out infinite; animation-delay: calc(.8s + var(--k) * .35s); }
+    .hero-net .hero-pulse { fill: #fff; opacity: 1; animation: none; filter: drop-shadow(0 0 6px #00C8E8); }
+    .hero2 .story-hero-title { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 24px; position: relative; z-index: 1; max-width: 16ch; }
+    .hero2 .h-line { display: block; opacity: 0; transform: translateY(22px); animation: wordIn .9s var(--ease-out) forwards; animation-delay: calc(.15s + var(--k) * .22s); }
+    .hero2 .story-hero-sub { position: relative; z-index: 1; max-width: 54ch; font-size: 1.05rem; }
+    .h-strike { position: relative; color: rgba(255,255,255,.55); white-space: nowrap; }
+    .h-strike::after {
+      content: ''; position: absolute; left: -4px; right: -4px; top: 54%; height: .09em; background: var(--cyan);
+      transform: scaleX(0); transform-origin: left; animation: strike .6s var(--ease-out) 1.4s forwards;
+    }
+    @keyframes strike { to { transform: scaleX(1); } }
+    .h-glow { position: relative; color: var(--cyan); }
+    .h-glow::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -.08em; height: .08em;
+      background: linear-gradient(90deg, #1A8CFF, #00C8E8); transform: scaleX(0); transform-origin: left;
+      animation: strike .8s var(--ease-out) 2s forwards;
+    }
+    @media (max-width: 760px) { .story-hero.hero2 { padding: 48px 24px; min-height: 0; } .hero-net { opacity: .45; } }
+
+    /* Closing manifesto: a live feed and a heartbeat */
+    .manifesto.manifesto2 { padding: 88px 48px 72px; }
+    .mf-live { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 600; color: #fff; margin-bottom: 26px; }
+    .mf-dot { width: 10px; height: 10px; border-radius: 50%; background: #FF4D5E; box-shadow: 0 0 0 0 rgba(255,77,94,.6); animation: live 1.6s ease-out infinite; }
+    @keyframes live { to { box-shadow: 0 0 0 12px rgba(255,77,94,0); } }
+    .mf-feed { position: relative; height: 4.2em; max-width: 820px; margin: 0 auto; font-size: clamp(1.2rem, 2.4vw, 1.7rem); }
+    .mf-item {
+      position: absolute; inset: 0; margin: 0; display: grid; place-items: center;
+      font-weight: 300; line-height: 1.4; color: #fff; text-wrap: balance;
+      opacity: 0; animation: feed 16s ease-in-out infinite; animation-delay: calc(var(--k) * 4s);
+    }
+    @keyframes feed { 0% { opacity: 0; transform: translateY(14px); } 4%, 21% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; transform: translateY(-14px); } }
+    .mf-signal { display: block; width: 100%; max-width: 900px; height: 90px; margin: 18px auto 10px; overflow: visible; }
+    .mf-base { stroke: rgba(255,255,255,.15); stroke-width: 1.5; fill: none; vector-effect: non-scaling-stroke; }
+    .mf-beat {
+      fill: none; stroke: #00E5FF; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke;
+      stroke-dasharray: 180 1400; stroke-dashoffset: 180; filter: drop-shadow(0 0 6px #00C8E8);
+      animation: beat 4s linear infinite;
+    }
+    @keyframes beat { to { stroke-dashoffset: -1400; } }
+    .mf-pause { font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 300; color: rgba(255,255,255,.75); margin: 18px 0 10px; }
+    .mf-strong { font-size: clamp(1.7rem, 3.8vw, 2.8rem); font-weight: 800; color: #fff; line-height: 1.15; letter-spacing: -0.02em; margin: 0 auto 30px; }
+    .mf-sign { font-size: .95rem; color: rgba(255,255,255,.8); }
+    .manifesto2 .mf-pause, .manifesto2 .mf-strong, .manifesto2 .mf-sign { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+    .manifesto2.in .mf-pause { opacity: 1; transform: none; transition-delay: .6s; }
+    .manifesto2.in .mf-strong { opacity: 1; transform: none; transition-delay: 1.1s; }
+    .manifesto2.in .mf-sign { opacity: 1; transform: none; transition-delay: 1.6s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .purpose-net line, .hero-net line { stroke-dashoffset: 0; animation: none !important; }
+      .purpose-net circle, .hero-net circle { opacity: .6; animation: none !important; }
+      .hero-pulse { display: none; }
+      .purpose-quote span, .purpose-sub, .hero2 .h-line { opacity: 1; transform: none; filter: none; animation: none !important; }
+      .h-strike::after, .h-glow::after { transform: none; animation: none; }
+      .rune-h, .rune-b { opacity: 0; animation: none !important; }
+      .rune-badge, .rune-bt { opacity: 1; animation: none !important; transform: none; }
+      .mf-feed { height: auto; }
+      .mf-item { position: static; opacity: 1; animation: none; margin-bottom: 10px; }
+      .mf-beat, .mf-dot { animation: none; }
+      .tale-portrait { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* round fixes */
+    .hero2 .story-hero-title { max-width: 24ch; }
+    .tl-media .tl-people img { position: static; inset: auto; width: 38px; height: 38px; opacity: 1; transform: none; object-fit: cover; object-position: top; }
+    .tl-card:hover .tl-media .tl-people img { transform: none; }
+    .tl-media .tl-people:hover img { transform: translateY(-3px); }
+    .tale { padding-top: 262px; }
+    .tale > .tale-art { position: absolute; top: 36px; left: 32px; }
+    .tale .tale-meta { margin-top: 0; }
+    .manifesto .mf-feed .mf-item { margin: 0; max-width: none; font-size: inherit; color: #fff; }
+    .manifesto p.mf-pause { font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 300; color: rgba(255,255,255,.75); margin: 18px auto 10px; }
+    .manifesto p.mf-strong { font-size: clamp(1.7rem, 3.8vw, 2.8rem); font-weight: 800; color: #fff; line-height: 1.15; letter-spacing: -0.02em; margin: 0 auto 30px; }
+    .mf-feed { height: 3.4em; }
+
+    /* ════════ Round 2 ════════ */
+    .project-desc + .project-desc { margin-top: 10px; }
+    /* Portraits: same size and baseline on the three people cards */
+    .tale-portrait { height: 260px; max-width: 62%; right: 8px; object-position: bottom right; }
+
+    /* Finale: from one workbench to you */
+    .manifesto.finale {
+      padding: 80px 48px 72px; text-align: center;
+      background: radial-gradient(ellipse at 50% 30%, #0B3B8C 0%, #061631 55%, #030914 100%);
+      border: 1px solid rgba(26,140,255,.18);
+    }
+    .fn-year { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.55); }
+    .finale.in .fn-year { animation: fnFill 1s var(--ease-out) 2.6s forwards; }
+    @keyframes fnFill { to { color: #fff; -webkit-text-stroke-color: transparent; } }
+    .fn-line { display: block; width: 100%; max-width: 900px; height: 60px; margin: 18px auto 24px; overflow: visible; }
+    .fn-track { stroke: rgba(255,255,255,.12); stroke-width: 2; fill: none; }
+    .fn-run { stroke: url(#er-shine); stroke: #00C8E8; stroke-width: 2.5; fill: none; stroke-dasharray: 880; stroke-dashoffset: 880; filter: drop-shadow(0 0 6px #00C8E8); }
+    .finale.in .fn-run { animation: pDraw 2.6s cubic-bezier(.33,1,.68,1) forwards; }
+    .fn-dot { fill: #0F2347; stroke: rgba(0,200,232,.6); stroke-width: 1.5; }
+    .finale.in .fn-dot { animation: fnDot .4s ease-out forwards; animation-delay: calc(var(--k) * .22s); }
+    @keyframes fnDot { to { fill: #00C8E8; stroke: #00C8E8; } }
+    .fn-core { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .fn-ring { fill: none; stroke: #fff; stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .finale.in .fn-core { animation: fnCore .6s var(--ease-out) 2.7s forwards; }
+    .finale.in .fn-ring { animation: fnRing 2.4s ease-out 3.1s infinite; }
+    .finale.in .fn-ring2 { animation-delay: 4.3s; }
+    @keyframes fnCore { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+    @keyframes fnRing { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+    .fn-steps p { margin: 0 auto 8px; max-width: 46ch; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.85); opacity: 0; transform: translateY(12px); }
+    .finale.in .fn-a { animation: wordIn .8s var(--ease-out) .4s forwards; }
+    .finale.in .fn-b { animation: wordIn .8s var(--ease-out) 1.6s forwards; }
+    .finale.in .fn-c { animation: wordIn .8s var(--ease-out) 2.9s forwards; color: #fff; font-weight: 600; }
+    .fn-you-text { margin: 28px auto 22px; font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; color: #fff; opacity: 0; transform: translateY(16px); }
+    .fn-you-text span { color: var(--cyan); }
+    .finale.in .fn-you-text { animation: wordIn 1s var(--ease-out) 3.6s forwards; }
+    .fn-sign { font-size: .95rem; color: rgba(255,255,255,.75); opacity: 0; }
+    .finale.in .fn-sign { animation: wordIn .8s var(--ease-out) 4.3s forwards; }
+
+    /* i9! */
+    .i9 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 16px; background: #0B0F2E; border: 1px solid rgba(110,120,255,.25); overflow: hidden; }
+    .i9-art { position: relative; min-height: 300px; overflow: hidden; }
+    .i9-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; transform: scale(1.04); transition: transform 6s ease-out; }
+    .i9.in .i9-art img { transform: scale(1.12); }
+    .i9-body { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+    .i9-tag { color: #9BA5FF; font-size: .9rem; font-weight: 600; margin-bottom: 6px; }
+    .i9-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 12px; }
+    .i9-body p { color: var(--ink-2); line-height: 1.7; margin-bottom: 10px; }
+    @media (max-width: 860px) { .i9 { grid-template-columns: minmax(0, 1fr); } .i9-art { min-height: 200px; } }
+
+    /* Team: three people */
+    .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 1000px) { .team-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fn-year { color: #fff; -webkit-text-stroke: 0; animation: none !important; }
+      .fn-run { stroke-dashoffset: 0; animation: none !important; }
+      .fn-dot { fill: #00C8E8; animation: none !important; }
+      .fn-core { opacity: 1; animation: none !important; }
+      .fn-ring { animation: none !important; }
+      .fn-steps p, .fn-you-text, .fn-sign { opacity: 1; transform: none; animation: none !important; }
+      .i9-art img { transition: none; }
+    }
+
+    /* ── Footer ──────────────────────────────────────────── */    footer {
       text-align: center;
       padding: 28px;
       font-size: .8rem;
@@ -1667,8 +2000,7 @@
 <!-- Top bar -->
 <div class="topbar">
   <div class="topbar-brand">
-    <span class="topbar-logo">≡</span>
-    Ericsson
+    <svg class="topbar-logo" viewBox="0 0 1500 304" role="img" aria-label="Ericsson"><title>Ericsson</title> <g> <polygon points="3,94.7 124,94.7 124,127.6 45.8,127.6 45.8,156.2 120.8,156.2 120.8,190.4 45.8,190.4 45.8,219.9  125.3,219.9 125.3,253.1 3,253.1"></polygon> <polygon points="312.3,94.7 355.4,94.7 355.4,253.2 312.3,253.2"></polygon> <path d="M512.7,99.8l-2.9,33.9c-34.8-20.2-88.2-13.7-89.1,39.1c-1,52.8,55,60.5,90.4,42.6l2.2,34.6 c-62.6,19.5-137.4-0.3-137.1-77.2C376.5,97.5,451.9,76.7,512.7,99.8L512.7,99.8z"></path> <path d="M639.6,97.3l-2.9,33c-21.7-12-63-12.3-63,6.5c0,27.8,73.5,7.7,73.5,67.3c0,58.6-70,59.2-115.4,45.7l3.2-34.9 c28.4,13.3,68.7,16.2,68.7-6.8c0-25.2-73.8-11-73.8-67.7C529.9,93.9,587.5,81.5,639.6,97.3L639.6,97.3z"></path> <path d="M769.6,97.3l-2.9,33c-21.7-12-63-12.3-63,6.5c0,27.8,73.5,7.7,73.5,67.3c0,58.6-70,59.2-115.4,45.7l3.2-34.9 c28.4,13.3,68.7,16.2,68.7-6.8c0-25.2-73.8-11-73.8-67.7C660,93.9,717.5,81.5,769.6,97.3L769.6,97.3z"></path> <polygon points="968.1,94.7 1022.7,94.7 1074.7,196.9 1074.7,94.7 1114.4,94.7 1114.4,253.2 1062.9,253.2 1008.1,149  1008.1,253.2 968.1,253.2"></polygon> <path d="M868.7,90.9c44.8,0,78.9,26.2,78.9,83.4c0,54.7-34.3,82.8-78.9,82.8c-44.5,0-78.7-27.5-78.7-82.8 C790.1,117.1,824,90.9,868.7,90.9L868.7,90.9z M834.2,174.3c0,24.2,10.4,51.5,34.5,51.5c24.2,0,34.3-27.3,34.5-51.5 c0.2-21.8-10.3-51.4-34.5-51.5C844.6,122.8,834.2,150.1,834.2,174.3L834.2,174.3z"></path> <path d="M196.6,161.5h23.6c10.6,0.2,20.2-6.2,20.1-17.9c-0.1-10.4-8.6-17.7-19.5-17.6h-24.3L196.6,161.5L196.6,161.5z M155.3,94.7H233c21.1,0,50.5,9.3,50.5,42.2c0,21.1-9.6,32.9-27.7,38.3c0.8-0.1,10.4,4.1,14.3,16c0.2,0.4,22.2,61.9,22.5,62h-45.8 l-16.3-47.6c-2.5-7.3-7.9-12.2-15.7-12.2c-6.7,0-17.3-0.4-17.3,0v59.8h-42.2V94.7L155.3,94.7z"></path> </g> <g> <path d="M1495.5,21.9c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5 c-13.3,4.4-19.3,9.9-22.7,16.7s-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5 c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,37.7,1498.1,29.7,1495.5,21.9z"></path> <path d="M1495.5,115.5c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5 c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5 c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,131.3,1498.1,123.3,1495.5,115.5z"></path> <path d="M1495.5,209.1c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5 c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1s14.8,4.2,28.2-0.3l151.6-50.5 c13.3-4.5,19.3-9.9,22.7-16.7C1497.3,224.9,1498.1,216.9,1495.5,209.1z"></path> </g> </svg>
     <span class="topbar-sub">São José dos Campos</span>
   </div>
   <div class="topbar-right">Intern onboarding</div>
@@ -2029,69 +2361,96 @@
       <circle r="2" fill="#00C8E8" filter="url(#mg)"><animateMotion dur="2.8s" begin="0.8s" repeatCount="indefinite" path="M207,146 Q265,215 335,289"/></circle>
       <circle r="2.5" fill="#1A8CFF" filter="url(#mg)"><animateMotion dur="5s" begin="1.2s" repeatCount="indefinite" path="M335,289 Q530,370 747,148"/></circle>
       <circle r="2.5" fill="#1A8CFF" filter="url(#mg)"><animateMotion dur="5s" begin="3.5s" repeatCount="indefinite" path="M335,289 Q530,370 747,148"/></circle>
+      <defs>
+        <clipPath id="er-mark-clip"><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,21.9c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7s-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,37.7,1498.1,29.7,1495.5,21.9z"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,115.5c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,131.3,1498.1,123.3,1495.5,115.5z"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,209.1c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1s14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.5,19.3-9.9,22.7-16.7C1497.3,224.9,1498.1,216.9,1495.5,209.1z"/></clipPath>
+        <linearGradient id="er-shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
       <!-- Tallinn, Estonia -->
-      <g filter="url(#mg)"><circle cx="515" cy="78" r="10" fill="none" stroke="#1A8CFF" stroke-width="1"><animate attributeName="r" from="10" to="30" dur="3s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.6" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></circle><circle cx="515" cy="78" r="10" fill="none" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"><animate attributeName="r" from="10" to="22" dur="3s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="3s" begin="0.8s" repeatCount="indefinite"/></circle></g>
-      <circle cx="515" cy="78" r="10" fill="rgba(0,20,60,0.85)" stroke="rgba(26,160,255,0.7)" stroke-width="1.5"/>
-      <circle cx="515" cy="78" r="6" fill="#0050B0" stroke="#1A8CFF" stroke-width="1.2"/>
-      <line x1="511" y1="76" x2="519" y2="76" stroke="white" stroke-width="1.4" stroke-linecap="round"/><line x1="511" y1="78" x2="519" y2="78" stroke="white" stroke-width="1.4" stroke-linecap="round"/><line x1="511" y1="80" x2="519" y2="80" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
-      <line x1="515" y1="88" x2="515" y2="98" stroke="rgba(0,200,232,0.6)" stroke-width="0.8"/>
-      <rect x="470" y="99" width="90" height="14" fill="rgba(0,10,40,0.92)" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"/><text x="515" y="109" text-anchor="middle" fill="#00C8E8" font-size="8.5" font-family="sans-serif" font-weight="600">Tallinn, Estonia</text>
+      <a class="map-site" href="https://www.ericsson.com/en/careers/global-locations/estonia/estonia-careers-introduction" target="_blank" rel="noopener" aria-label="Tallinn, Estonia: open the Ericsson site page">
+        <g filter="url(#mg)"><circle cx="515" cy="78" r="10" fill="none" stroke="#1A8CFF" stroke-width="1"><animate attributeName="r" from="10" to="30" dur="3s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.6" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></circle><circle cx="515" cy="78" r="10" fill="none" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"><animate attributeName="r" from="10" to="22" dur="3s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="3s" begin="0.8s" repeatCount="indefinite"/></circle></g>
+        <circle cx="515" cy="78" r="17" fill="rgba(0,20,60,0.9)" stroke="rgba(26,160,255,0.55)" stroke-width="1"/>
+        <g class="site-mark" transform="translate(504.9 64.3)">
+          <g clip-path="url(#er-mark-clip)"><rect width="21" height="9.3" fill="#0072CE"/><rect y="9.3" width="21" height="9.3" fill="#000"/><rect y="18.6" width="21" height="9.4" fill="#fff"/><rect class="site-shine" x="-12" width="10" height="28" fill="url(#er-shine)"><animate attributeName="x" values="-12;-12;26" keyTimes="0;.6;1" dur="5s" begin="0s" repeatCount="indefinite"/></rect></g>
+          <path transform="scale(0.09) translate(-1272 0)" d="M1495.5,21.9c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7s-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,37.7,1498.1,29.7,1495.5,21.9z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,115.5c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,131.3,1498.1,123.3,1495.5,115.5z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,209.1c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1s14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.5,19.3-9.9,22.7-16.7C1497.3,224.9,1498.1,216.9,1495.5,209.1z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/>
+        </g>
+        <line x1="515" y1="94" x2="515" y2="98" stroke="rgba(0,200,232,0.6)" stroke-width="0.8"/>
+        <rect class="site-label-box" x="470" y="99" width="90" height="14" fill="rgba(0,10,40,0.92)" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"/><text class="site-label" x="515" y="109" text-anchor="middle" fill="#00C8E8" font-size="8.5" font-family="sans-serif" font-weight="600">Tallinn, Estonia</text>
+      </a>
       <!-- Nanjing, China -->
-      <g filter="url(#mg)"><circle cx="747" cy="148" r="10" fill="none" stroke="#1A8CFF" stroke-width="1"><animate attributeName="r" from="10" to="30" dur="3s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.6" to="0" dur="3s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="747" cy="148" r="10" fill="none" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"><animate attributeName="r" from="10" to="22" dur="3s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="3s" begin="1.4s" repeatCount="indefinite"/></circle></g>
-      <circle cx="747" cy="148" r="10" fill="rgba(0,20,60,0.85)" stroke="rgba(26,160,255,0.7)" stroke-width="1.5"/>
-      <circle cx="747" cy="148" r="6" fill="#0050B0" stroke="#1A8CFF" stroke-width="1.2"/>
-      <line x1="743" y1="146" x2="751" y2="146" stroke="white" stroke-width="1.4" stroke-linecap="round"/><line x1="743" y1="148" x2="751" y2="148" stroke="white" stroke-width="1.4" stroke-linecap="round"/><line x1="743" y1="150" x2="751" y2="150" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
-      <line x1="747" y1="138" x2="747" y2="128" stroke="rgba(0,200,232,0.6)" stroke-width="0.8"/>
-      <rect x="702" y="116" width="90" height="14" fill="rgba(0,10,40,0.92)" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"/><text x="747" y="126" text-anchor="middle" fill="#00C8E8" font-size="8.5" font-family="sans-serif" font-weight="600">Nanjing, China</text>
+      <a class="map-site" href="https://www.ericsson.com/en/cases/2017/smartfactory" target="_blank" rel="noopener" aria-label="Nanjing, China: open the Ericsson site page">
+        <g filter="url(#mg)"><circle cx="747" cy="148" r="10" fill="none" stroke="#1A8CFF" stroke-width="1"><animate attributeName="r" from="10" to="30" dur="3s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.6" to="0" dur="3s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="747" cy="148" r="10" fill="none" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"><animate attributeName="r" from="10" to="22" dur="3s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="3s" begin="1.4s" repeatCount="indefinite"/></circle></g>
+        <circle cx="747" cy="148" r="17" fill="rgba(0,20,60,0.9)" stroke="rgba(26,160,255,0.55)" stroke-width="1"/>
+        <g class="site-mark" transform="translate(736.9 134.3)">
+          <g clip-path="url(#er-mark-clip)"><rect width="21" height="28" fill="#EE1C25"/><polygon points="5.50,3.10 6.34,5.34 8.73,5.45 6.86,6.94 7.50,9.25 5.50,7.93 3.50,9.25 4.14,6.94 2.27,5.45 4.66,5.34" fill="#FFFF00"/><polygon points="11.10,3.00 10.37,3.27 10.34,4.05 9.86,3.44 9.11,3.65 9.54,3.00 9.11,2.35 9.86,2.56 10.34,1.95 10.37,2.73" fill="#FFFF00"/><polygon points="12.70,5.20 11.97,5.47 11.94,6.25 11.46,5.64 10.71,5.85 11.14,5.20 10.71,4.55 11.46,4.76 11.94,4.15 11.97,4.93" fill="#FFFF00"/><polygon points="12.70,8.00 11.97,8.27 11.94,9.05 11.46,8.44 10.71,8.65 11.14,8.00 10.71,7.35 11.46,7.56 11.94,6.95 11.97,7.73" fill="#FFFF00"/><polygon points="11.10,10.20 10.37,10.47 10.34,11.25 9.86,10.64 9.11,10.85 9.54,10.20 9.11,9.55 9.86,9.76 10.34,9.15 10.37,9.93" fill="#FFFF00"/><rect class="site-shine" x="-12" width="10" height="28" fill="url(#er-shine)"><animate attributeName="x" values="-12;-12;26" keyTimes="0;.6;1" dur="5s" begin="0.7s" repeatCount="indefinite"/></rect></g>
+          <path transform="scale(0.09) translate(-1272 0)" d="M1495.5,21.9c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7s-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,37.7,1498.1,29.7,1495.5,21.9z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,115.5c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,131.3,1498.1,123.3,1495.5,115.5z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,209.1c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1s14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.5,19.3-9.9,22.7-16.7C1497.3,224.9,1498.1,216.9,1495.5,209.1z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/>
+        </g>
+        
+        <rect class="site-label-box" x="702" y="116" width="90" height="14" fill="rgba(0,10,40,0.92)" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"/><text class="site-label" x="747" y="126" text-anchor="middle" fill="#00C8E8" font-size="8.5" font-family="sans-serif" font-weight="600">Nanjing, China</text>
+      </a>
       <!-- Lewisville, TX -->
-      <g filter="url(#mg)"><circle cx="207" cy="146" r="10" fill="none" stroke="#1A8CFF" stroke-width="1"><animate attributeName="r" from="10" to="30" dur="3s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.6" to="0" dur="3s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="207" cy="146" r="10" fill="none" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"><animate attributeName="r" from="10" to="22" dur="3s" begin="2s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="3s" begin="2s" repeatCount="indefinite"/></circle></g>
-      <circle cx="207" cy="146" r="10" fill="rgba(0,20,60,0.85)" stroke="rgba(26,160,255,0.7)" stroke-width="1.5"/>
-      <circle cx="207" cy="146" r="6" fill="#0050B0" stroke="#1A8CFF" stroke-width="1.2"/>
-      <line x1="203" y1="144" x2="211" y2="144" stroke="white" stroke-width="1.4" stroke-linecap="round"/><line x1="203" y1="146" x2="211" y2="146" stroke="white" stroke-width="1.4" stroke-linecap="round"/><line x1="203" y1="148" x2="211" y2="148" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
-      <line x1="207" y1="136" x2="207" y2="126" stroke="rgba(0,200,232,0.6)" stroke-width="0.8"/>
-      <rect x="162" y="114" width="90" height="14" fill="rgba(0,10,40,0.92)" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"/><text x="207" y="124" text-anchor="middle" fill="#00C8E8" font-size="8.5" font-family="sans-serif" font-weight="600">Lewisville, USA</text>
+      <a class="map-site" href="https://www.ericsson.com/en/about-us/company-facts/ericsson-worldwide/united-states/5g-smart-factory" target="_blank" rel="noopener" aria-label="Lewisville, USA: open the Ericsson site page">
+        <g filter="url(#mg)"><circle cx="207" cy="146" r="10" fill="none" stroke="#1A8CFF" stroke-width="1"><animate attributeName="r" from="10" to="30" dur="3s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.6" to="0" dur="3s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="207" cy="146" r="10" fill="none" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"><animate attributeName="r" from="10" to="22" dur="3s" begin="2s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="3s" begin="2s" repeatCount="indefinite"/></circle></g>
+        <circle cx="207" cy="146" r="17" fill="rgba(0,20,60,0.9)" stroke="rgba(26,160,255,0.55)" stroke-width="1"/>
+        <g class="site-mark" transform="translate(196.8 132.3)">
+          <g clip-path="url(#er-mark-clip)"><rect y="0.00" width="21" height="2.20" fill="#B22234"/><rect y="2.15" width="21" height="2.20" fill="#fff"/><rect y="4.31" width="21" height="2.20" fill="#B22234"/><rect y="6.46" width="21" height="2.20" fill="#fff"/><rect y="8.62" width="21" height="2.20" fill="#B22234"/><rect y="10.77" width="21" height="2.20" fill="#fff"/><rect y="12.92" width="21" height="2.20" fill="#B22234"/><rect y="15.08" width="21" height="2.20" fill="#fff"/><rect y="17.23" width="21" height="2.20" fill="#B22234"/><rect y="19.38" width="21" height="2.20" fill="#fff"/><rect y="21.54" width="21" height="2.20" fill="#B22234"/><rect y="23.69" width="21" height="2.20" fill="#fff"/><rect y="25.85" width="21" height="2.20" fill="#B22234"/><rect width="9.5" height="15.1" fill="#3C3B6E"/><circle cx="2" cy="2.2" r=".55" fill="#fff"/><circle cx="2" cy="5.2" r=".55" fill="#fff"/><circle cx="2" cy="8.2" r=".55" fill="#fff"/><circle cx="2" cy="11.2" r=".55" fill="#fff"/><circle cx="4.5" cy="2.2" r=".55" fill="#fff"/><circle cx="4.5" cy="5.2" r=".55" fill="#fff"/><circle cx="4.5" cy="8.2" r=".55" fill="#fff"/><circle cx="4.5" cy="11.2" r=".55" fill="#fff"/><circle cx="7" cy="2.2" r=".55" fill="#fff"/><circle cx="7" cy="5.2" r=".55" fill="#fff"/><circle cx="7" cy="8.2" r=".55" fill="#fff"/><circle cx="7" cy="11.2" r=".55" fill="#fff"/><rect class="site-shine" x="-12" width="10" height="28" fill="url(#er-shine)"><animate attributeName="x" values="-12;-12;26" keyTimes="0;.6;1" dur="5s" begin="1.4s" repeatCount="indefinite"/></rect></g>
+          <path transform="scale(0.09) translate(-1272 0)" d="M1495.5,21.9c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7s-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,37.7,1498.1,29.7,1495.5,21.9z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,115.5c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,131.3,1498.1,123.3,1495.5,115.5z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,209.1c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1s14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.5,19.3-9.9,22.7-16.7C1497.3,224.9,1498.1,216.9,1495.5,209.1z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/>
+        </g>
+        
+        <rect class="site-label-box" x="162" y="114" width="90" height="14" fill="rgba(0,10,40,0.92)" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"/><text class="site-label" x="207" y="124" text-anchor="middle" fill="#00C8E8" font-size="8.5" font-family="sans-serif" font-weight="600">Lewisville, USA</text>
+      </a>
       <!-- SJC, Brazil -->
-      <g filter="url(#mg)"><circle cx="335" cy="289" r="10" fill="none" stroke="#1A8CFF" stroke-width="1"><animate attributeName="r" from="10" to="30" dur="3s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.6" to="0" dur="3s" begin="1.8s" repeatCount="indefinite"/></circle><circle cx="335" cy="289" r="10" fill="none" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"><animate attributeName="r" from="10" to="22" dur="3s" begin="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="3s" begin="2.6s" repeatCount="indefinite"/></circle></g>
-      <circle cx="335" cy="289" r="10" fill="rgba(0,20,60,0.85)" stroke="rgba(26,160,255,0.7)" stroke-width="1.5"/>
-      <circle cx="335" cy="289" r="6" fill="#0050B0" stroke="#1A8CFF" stroke-width="1.2"/>
-      <line x1="331" y1="287" x2="339" y2="287" stroke="white" stroke-width="1.4" stroke-linecap="round"/><line x1="331" y1="289" x2="339" y2="289" stroke="white" stroke-width="1.4" stroke-linecap="round"/><line x1="331" y1="291" x2="339" y2="291" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
-      <line x1="335" y1="279" x2="335" y2="269" stroke="rgba(0,200,232,0.6)" stroke-width="0.8"/>
-      <rect x="285" y="257" width="100" height="14" fill="rgba(0,10,40,0.92)" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"/><text x="335" y="267" text-anchor="middle" fill="#00C8E8" font-size="8.5" font-family="sans-serif" font-weight="600">SJC, Brazil</text>
+      <a class="map-site" href="https://www.ericsson.com/en/about-us/company-facts/ericsson-worldwide/brazil" target="_blank" rel="noopener" aria-label="SJC, Brazil: open the Ericsson site page">
+        <g filter="url(#mg)"><circle cx="335" cy="289" r="10" fill="none" stroke="#1A8CFF" stroke-width="1"><animate attributeName="r" from="10" to="30" dur="3s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.6" to="0" dur="3s" begin="1.8s" repeatCount="indefinite"/></circle><circle cx="335" cy="289" r="10" fill="none" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"><animate attributeName="r" from="10" to="22" dur="3s" begin="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="3s" begin="2.6s" repeatCount="indefinite"/></circle></g>
+        <circle cx="335" cy="289" r="17" fill="rgba(0,20,60,0.9)" stroke="rgba(26,160,255,0.55)" stroke-width="1"/>
+        <g class="site-mark" transform="translate(324.9 275.3)">
+          <g clip-path="url(#er-mark-clip)"><rect width="21" height="28" fill="#009C3B"/><polygon points="10.5,3 20,14 10.5,25 1,14" fill="#FFDF00"/><circle cx="10.5" cy="14" r="4.6" fill="#002776"/><path d="M6.2 12.6 Q10.5 11.4 14.8 15" stroke="#fff" stroke-width=".7" fill="none"/><rect class="site-shine" x="-12" width="10" height="28" fill="url(#er-shine)"><animate attributeName="x" values="-12;-12;26" keyTimes="0;.6;1" dur="5s" begin="2.0999999999999996s" repeatCount="indefinite"/></rect></g>
+          <path transform="scale(0.09) translate(-1272 0)" d="M1495.5,21.9c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7s-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,37.7,1498.1,29.7,1495.5,21.9z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,115.5c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,131.3,1498.1,123.3,1495.5,115.5z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/><path transform="scale(0.09) translate(-1272 0)" d="M1495.5,209.1c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1s14.8,4.2,28.2-0.3l151.6-50.5c13.3-4.5,19.3-9.9,22.7-16.7C1497.3,224.9,1498.1,216.9,1495.5,209.1z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9"/>
+        </g>
+        
+        <rect class="site-label-box" x="285" y="257" width="100" height="14" fill="rgba(0,10,40,0.92)" stroke="rgba(0,200,232,0.5)" stroke-width="0.8"/><text class="site-label" x="335" y="267" text-anchor="middle" fill="#00C8E8" font-size="8.5" font-family="sans-serif" font-weight="600">SJC, Brazil</text>
+      </a>
     </svg>
     <div class="map-legend">
-      <div class="legend-item"><span class="legend-dot"></span>Ericsson Global Office</div>
+      <div class="legend-item"><span class="legend-dot"></span>Ericsson production sites. Select a flag to visit its page.</div>
       <div class="legend-locations">
         <span>Tallinn, Estonia</span><span>Nanjing, China</span><span>Lewisville, USA</span><span>São José dos Campos, Brazil</span>
       </div>
     </div>
   </div>
 
-  <div class="sec-title">Our Mission</div>
-  <div class="mission-box">
-    <p>"To create connections that make the unimaginable possible."</p>
-  </div>
+  <section class="purpose reveal" aria-labelledby="purpose-title">
+    <svg class="purpose-net" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line x1="0" y1="405" x2="147" y2="226" style="--k:0"/><line x1="0" y1="405" x2="70" y2="120" style="--k:1"/><line x1="347" y1="93" x2="439" y2="151" style="--k:2"/><line x1="347" y1="93" x2="447" y2="148" style="--k:3"/><line x1="875" y1="234" x2="906" y2="239" style="--k:4"/><line x1="875" y1="234" x2="821" y2="206" style="--k:5"/><line x1="395" y1="331" x2="449" y2="311" style="--k:6"/><line x1="395" y1="331" x2="399" y2="234" style="--k:7"/><line x1="906" y1="239" x2="821" y2="206" style="--k:8"/><line x1="821" y1="280" x2="773" y2="254" style="--k:9"/><line x1="821" y1="280" x2="875" y2="234" style="--k:10"/><line x1="980" y1="106" x2="1005" y2="146" style="--k:11"/><line x1="980" y1="106" x2="1091" y2="24" style="--k:0"/><line x1="449" y1="311" x2="399" y2="234" style="--k:1"/><line x1="838" y1="24" x2="737" y2="103" style="--k:2"/><line x1="838" y1="24" x2="980" y2="106" style="--k:3"/><line x1="821" y1="206" x2="773" y2="254" style="--k:4"/><line x1="1107" y1="355" x2="1094" y2="400" style="--k:5"/><line x1="1107" y1="355" x2="1108" y2="303" style="--k:6"/><line x1="147" y1="226" x2="183" y2="131" style="--k:7"/><line x1="147" y1="226" x2="70" y2="120" style="--k:8"/><line x1="1108" y1="303" x2="1125" y2="245" style="--k:9"/><line x1="1094" y1="400" x2="1108" y2="303" style="--k:10"/><line x1="447" y1="148" x2="439" y2="151" style="--k:11"/><line x1="447" y1="148" x2="437" y2="187" style="--k:0"/><line x1="1005" y1="146" x2="1088" y2="201" style="--k:1"/><line x1="183" y1="131" x2="70" y2="120" style="--k:2"/><line x1="514" y1="130" x2="487" y2="125" style="--k:3"/><line x1="514" y1="130" x2="506" y2="85" style="--k:4"/><line x1="1125" y1="245" x2="1088" y2="201" style="--k:5"/><line x1="875" y1="386" x2="797" y2="407" style="--k:6"/><line x1="875" y1="386" x2="821" y2="280" style="--k:7"/><line x1="673" y1="224" x2="773" y2="254" style="--k:8"/><line x1="673" y1="224" x2="737" y2="103" style="--k:9"/><line x1="506" y1="85" x2="487" y2="125" style="--k:10"/><line x1="1091" y1="24" x2="1005" y2="146" style="--k:11"/><line x1="439" y1="151" x2="437" y2="187" style="--k:0"/><line x1="797" y1="407" x2="821" y2="280" style="--k:1"/><line x1="618" y1="73" x2="506" y2="85" style="--k:2"/><line x1="618" y1="73" x2="514" y2="130" style="--k:3"/><line x1="399" y1="234" x2="437" y2="187" style="--k:4"/><line x1="737" y1="103" x2="618" y2="73" style="--k:5"/><line x1="1088" y1="201" x2="1036" y2="279" style="--k:6"/><line x1="1036" y1="279" x2="1108" y2="303" style="--k:7"/>
+      <circle cx="0" cy="405" r="3.5" style="--k:0"/><circle cx="347" cy="93" r="2" style="--k:1"/><circle cx="875" cy="234" r="2" style="--k:2"/><circle cx="395" cy="331" r="2" style="--k:3"/><circle cx="906" cy="239" r="2" style="--k:4"/><circle cx="821" cy="280" r="3.5" style="--k:5"/><circle cx="980" cy="106" r="2" style="--k:6"/><circle cx="449" cy="311" r="2" style="--k:7"/><circle cx="838" cy="24" r="2" style="--k:8"/><circle cx="821" cy="206" r="2" style="--k:0"/><circle cx="1107" cy="355" r="3.5" style="--k:1"/><circle cx="147" cy="226" r="2" style="--k:2"/><circle cx="1108" cy="303" r="2" style="--k:3"/><circle cx="773" cy="254" r="2" style="--k:4"/><circle cx="1094" cy="400" r="2" style="--k:5"/><circle cx="447" cy="148" r="3.5" style="--k:6"/><circle cx="1005" cy="146" r="2" style="--k:7"/><circle cx="183" cy="131" r="2" style="--k:8"/><circle cx="514" cy="130" r="2" style="--k:0"/><circle cx="1125" cy="245" r="2" style="--k:1"/><circle cx="875" cy="386" r="3.5" style="--k:2"/><circle cx="70" cy="120" r="2" style="--k:3"/><circle cx="673" cy="224" r="2" style="--k:4"/><circle cx="506" cy="85" r="2" style="--k:5"/><circle cx="1091" cy="24" r="2" style="--k:6"/><circle cx="439" cy="151" r="3.5" style="--k:7"/><circle cx="797" cy="407" r="2" style="--k:8"/><circle cx="618" cy="73" r="2" style="--k:0"/><circle cx="487" cy="125" r="2" style="--k:1"/><circle cx="437" cy="187" r="2" style="--k:2"/><circle cx="399" cy="234" r="3.5" style="--k:3"/><circle cx="737" cy="103" r="2" style="--k:4"/><circle cx="1088" cy="201" r="2" style="--k:5"/><circle cx="1036" cy="279" r="2" style="--k:6"/>
+    </svg>
+    <div class="purpose-inner">
+      <div class="purpose-tag">Our purpose</div>
+      <h2 id="purpose-title" class="purpose-quote"><span class="" style="--k:0">To</span> <span class="" style="--k:1">create</span> <span class="purpose-hl" style="--k:2">connections</span> <span class="" style="--k:3">that</span> <span class="" style="--k:4">make</span> <span class="" style="--k:5">the</span> <span class="purpose-hl purpose-hl--un" style="--k:6">unimaginable</span> <span class="" style="--k:7">possible.</span></h2>
+      <p class="purpose-sub">It is the reason behind every radio we build. In 1876 it was a telegraph on a workbench in Stockholm. Today it is the network in the pocket of billions of people.</p>
+    </div>
+  </section>
 
   <div class="sec-title">Our Values</div>
   <div class="value-grid">
     <div class="value-card">
       <div class="value-icon"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></div>
       <div class="value-title">Professionalism</div>
-      <div class="value-body">We act with competence, accountability, and high standards in everything we do.</div>
+      <div class="value-body">We deliver with high standards of excellence and hold each other accountable for the result.</div>
     </div>
     <div class="value-card">
       <div class="value-icon"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></div>
       <div class="value-title">Respect</div>
-      <div class="value-body">We value every person and every perspective, in our team and with our customers.</div>
+      <div class="value-body">We believe unique and different perspectives and skills create better outcomes. We stand for inclusion and diversity, and promote collaboration.</div>
     </div>
     <div class="value-card">
       <div class="value-icon"><svg class="ic" aria-hidden="true"><use href="#i-mountain"/></svg></div>
       <div class="value-title">Perseverance</div>
-      <div class="value-body">We stay committed to our goals, even in the face of challenges and change.</div>
+      <div class="value-body">We continually challenge ourselves to be at the forefront of innovation.</div>
     </div>
     <div class="value-card">
       <div class="value-icon"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></div>
       <div class="value-title">Integrity</div>
-      <div class="value-body">We are honest and transparent, and we do what is right.</div>
+      <div class="value-body">We make transparent, honest and uncompromising decisions. We win on our own merits and have zero tolerance for unethical behaviour.</div>
     </div>
   </div>
 
@@ -2152,6 +2511,22 @@
       <div class="culture-title">We own it.</div>
       <div class="culture-body">We take accountability for our work, deliver on our promises, and lead by example.</div>
     </div>
+  </div>
+
+  <div class="sec-title">How we work, every day</div>
+  <div class="compass">
+    <a class="compass-item reveal" href="https://www.ericsson.com/en/about-us/code-of-ethics" target="_blank" rel="noopener">
+      <span class="compass-ic"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="compass-name">Our Compass</span>
+      <span class="compass-body">Our Code of Business Ethics. The guide for making ethical decisions and keeping the trust of customers and partners.</span><span class="compass-go">Read it</span>
+    </a>
+    <a class="compass-item reveal" style="transition-delay:.1s" href="https://www.ericsson.com/en/about-us/code-of-ethics/reporting-compliance-concerns" target="_blank" rel="noopener">
+      <span class="compass-ic"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg></span><span class="compass-name">Speak up</span>
+      <span class="compass-body">If something feels wrong, say so. Talk to your manager or use the Ericsson Compliance Line, 24/7 and anonymous if you prefer. Ericsson protects people who raise concerns in good faith.</span><span class="compass-go">How to report</span>
+    </a>
+    <a class="compass-item reveal" style="transition-delay:.2s" href="https://www.ericsson.com/en/about-us/sustainability-and-corporate-responsibility" target="_blank" rel="noopener">
+      <span class="compass-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span><span class="compass-name">Target Zero</span>
+      <span class="compass-body">Our health and safety commitment: everyone who works for us returns home safely. On the factory floor, safety always comes first.</span><span class="compass-go">Learn more</span>
+    </a>
   </div>
 
   <div class="sec-title">One site, many areas</div>
@@ -2245,6 +2620,65 @@
     </article>
   </div>
 
+  <div class="sec-title">Skills by area</div>
+  <p class="hub-intro">Every area has its own toolbox. These are tools and skills commonly used in each field across the industry, a good guide for what to learn next. Your team will tell you which ones it uses.</p>
+  <div class="areas">
+    <div class="areas-list" role="tablist" aria-label="Areas">
+      <button type="button" class="area-btn is-on" role="tab" aria-selected="true" aria-controls="area-0" id="area-tab-0"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg><span>Production &amp; Engineering</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-1" id="area-tab-1"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>Supply Chain &amp; Logistics</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-2" id="area-tab-2"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Quality</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-3" id="area-tab-3"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg><span>Finance</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-4" id="area-tab-4"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>People &amp; HR</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-5" id="area-tab-5"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg><span>IT &amp; Data</span></button>
+      <button type="button" class="area-btn" role="tab" aria-selected="false" aria-controls="area-6" id="area-tab-6"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg><span>Projects &amp; Operations</span></button>
+    </div>
+    <div class="areas-panels">
+      <div class="area-panel is-on" role="tabpanel" id="area-0" aria-labelledby="area-tab-0">
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div>
+        <h3 class="area-name">Production &amp; Engineering</h3>
+        <p class="area-desc">Turning designs into radios that work, every time.</p>
+        <ul class="area-tools"><li style="--k:0">Excel</li><li style="--k:1">Lean manufacturing</li><li style="--k:2">Six Sigma</li><li style="--k:3">Minitab</li><li style="--k:4">CAD basics</li><li style="--k:5">Process mapping</li></ul>
+      </div>
+      <div class="area-panel" role="tabpanel" id="area-1" aria-labelledby="area-tab-1" hidden>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div>
+        <h3 class="area-name">Supply Chain &amp; Logistics</h3>
+        <p class="area-desc">The right part, in the right place, at the right moment.</p>
+        <ul class="area-tools"><li style="--k:0">Advanced Excel</li><li style="--k:1">SAP</li><li style="--k:2">Power BI</li><li style="--k:3">Demand planning</li><li style="--k:4">Inventory analysis</li></ul>
+      </div>
+      <div class="area-panel" role="tabpanel" id="area-2" aria-labelledby="area-tab-2" hidden>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></div>
+        <h3 class="area-name">Quality</h3>
+        <p class="area-desc">Making sure nothing leaves the site that we would not be proud of.</p>
+        <ul class="area-tools"><li style="--k:0">Minitab</li><li style="--k:1">Root cause analysis (8D)</li><li style="--k:2">Ishikawa diagrams</li><li style="--k:3">ISO 9001</li><li style="--k:4">Statistical process control</li></ul>
+      </div>
+      <div class="area-panel" role="tabpanel" id="area-3" aria-labelledby="area-tab-3" hidden>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></div>
+        <h3 class="area-name">Finance</h3>
+        <p class="area-desc">Keeping the numbers honest and the decisions sound.</p>
+        <ul class="area-tools"><li style="--k:0">Advanced Excel</li><li style="--k:1">SAP</li><li style="--k:2">Power BI</li><li style="--k:3">Financial modelling</li><li style="--k:4">Budgeting</li></ul>
+      </div>
+      <div class="area-panel" role="tabpanel" id="area-4" aria-labelledby="area-tab-4" hidden>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
+        <h3 class="area-name">People &amp; HR</h3>
+        <p class="area-desc">Taking care of the people who make everything else possible.</p>
+        <ul class="area-tools"><li style="--k:0">Excel</li><li style="--k:1">HR information systems</li><li style="--k:2">Power BI</li><li style="--k:3">Recruitment platforms</li><li style="--k:4">Labour legislation basics</li></ul>
+      </div>
+      <div class="area-panel" role="tabpanel" id="area-5" aria-labelledby="area-tab-5" hidden>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></div>
+        <h3 class="area-name">IT &amp; Data</h3>
+        <p class="area-desc">The systems and data that every other area runs on.</p>
+        <ul class="area-tools"><li style="--k:0">SQL</li><li style="--k:1">Python</li><li style="--k:2">Power BI</li><li style="--k:3">Cloud data platforms</li><li style="--k:4">Git</li></ul>
+      </div>
+      <div class="area-panel" role="tabpanel" id="area-6" aria-labelledby="area-tab-6" hidden>
+        <div class="area-ic"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></div>
+        <h3 class="area-name">Projects &amp; Operations</h3>
+        <p class="area-desc">Bringing people together to deliver on time.</p>
+        <ul class="area-tools"><li style="--k:0">Microsoft Planner / Project</li><li style="--k:1">Jira</li><li style="--k:2">Agile &amp; Scrum</li><li style="--k:3">Risk management</li><li style="--k:4">Stakeholder communication</li></ul>
+      </div>
+      <p class="areas-all"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> In every area: <strong>Excel</strong>, <strong>PowerPoint</strong> and <strong>English</strong>. They are worth getting good at, whatever you do.</p>
+    </div>
+  </div>
+
   <div class="sec-title">Getting set up</div>
   <div class="setup">
     <div class="setup-step reveal"><span class="setup-n">1</span><span class="setup-ic"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span><h3>Your laptop</h3><p>Use your Ericsson-managed computer and only approved software.</p></div>
@@ -2260,14 +2694,18 @@
 <div id="story" class="tab-panel">
 
   <!-- HERO -->
-  <div class="story-hero">
-    <svg class="hero-waves" viewBox="0 0 400 400" aria-hidden="true">
-      <g class="hero-tower"><path d="M200 380 L170 200 L230 200 Z"/><path d="M178 250 H222 M184 300 H216 M190 340 H210"/><circle cx="200" cy="190" r="9"/></g>
-      <path class="wave" d="M150 150 A70 70 0 0 1 250 150"/><path class="wave" style="animation-delay:.8s" d="M120 120 A115 115 0 0 1 280 120"/>
-      <path class="wave" style="animation-delay:1.6s" d="M90 90 A160 160 0 0 1 310 90"/><path class="wave" style="animation-delay:2.4s" d="M60 60 A205 205 0 0 1 340 60"/>
+  <div class="story-hero hero2">
+    <svg class="hero-net" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line x1="520" y1="197" x2="529" y2="169" style="--k:0"/><line x1="520" y1="197" x2="521" y2="293" style="--k:1"/><line x1="732" y1="20" x2="780" y2="37" style="--k:2"/><line x1="732" y1="20" x2="813" y2="112" style="--k:3"/><line x1="1105" y1="180" x2="1123" y2="230" style="--k:4"/><line x1="1105" y1="180" x2="1172" y2="141" style="--k:5"/><line x1="872" y1="206" x2="923" y2="244" style="--k:6"/><line x1="872" y1="206" x2="841" y2="124" style="--k:7"/><line x1="841" y1="124" x2="846" y2="103" style="--k:8"/><line x1="841" y1="124" x2="813" y2="112" style="--k:9"/><line x1="669" y1="314" x2="668" y2="324" style="--k:10"/><line x1="669" y1="314" x2="633" y2="352" style="--k:11"/><line x1="616" y1="167" x2="529" y2="169" style="--k:12"/><line x1="616" y1="167" x2="520" y2="197" style="--k:13"/><line x1="920" y1="364" x2="912" y2="314" style="--k:0"/><line x1="920" y1="364" x2="1008" y2="356" style="--k:1"/><line x1="780" y1="37" x2="813" y2="112" style="--k:2"/><line x1="668" y1="324" x2="633" y2="352" style="--k:3"/><line x1="923" y1="244" x2="912" y2="314" style="--k:4"/><line x1="846" y1="103" x2="813" y2="112" style="--k:5"/><line x1="729" y1="350" x2="759" y2="385" style="--k:6"/><line x1="729" y1="350" x2="668" y2="324" style="--k:7"/><line x1="528" y1="85" x2="529" y2="169" style="--k:8"/><line x1="528" y1="85" x2="520" y2="197" style="--k:9"/><line x1="1123" y1="230" x2="1165" y2="322" style="--k:10"/><line x1="586" y1="269" x2="521" y2="293" style="--k:11"/><line x1="586" y1="269" x2="669" y2="314" style="--k:12"/><line x1="1172" y1="141" x2="1165" y2="126" style="--k:13"/><line x1="1133" y1="8" x2="1165" y2="126" style="--k:0"/><line x1="1133" y1="8" x2="1172" y2="141" style="--k:1"/><line x1="1008" y1="356" x2="912" y2="314" style="--k:2"/><line x1="1165" y1="126" x2="1105" y2="180" style="--k:3"/><line x1="1165" y1="322" x2="1167" y2="366" style="--k:4"/><line x1="1165" y1="322" x2="1200" y2="352" style="--k:5"/><line x1="1200" y1="352" x2="1167" y2="366" style="--k:6"/><line x1="939" y1="11" x2="846" y2="103" style="--k:7"/><line x1="939" y1="11" x2="841" y2="124" style="--k:8"/><line x1="759" y1="385" x2="668" y2="324" style="--k:9"/>
+      <circle cx="520" cy="197" r="4" style="--k:0"/><circle cx="732" cy="20" r="2.2" style="--k:1"/><circle cx="1105" cy="180" r="2.2" style="--k:2"/><circle cx="872" cy="206" r="2.2" style="--k:3"/><circle cx="841" cy="124" r="2.2" style="--k:4"/><circle cx="669" cy="314" r="2.2" style="--k:5"/><circle cx="616" cy="167" r="4" style="--k:6"/><circle cx="920" cy="364" r="2.2" style="--k:7"/><circle cx="780" cy="37" r="2.2" style="--k:8"/><circle cx="668" cy="324" r="2.2" style="--k:9"/><circle cx="923" cy="244" r="2.2" style="--k:0"/><circle cx="846" cy="103" r="2.2" style="--k:1"/><circle cx="729" cy="350" r="4" style="--k:2"/><circle cx="528" cy="85" r="2.2" style="--k:3"/><circle cx="912" cy="314" r="2.2" style="--k:4"/><circle cx="529" cy="169" r="2.2" style="--k:5"/><circle cx="1123" cy="230" r="2.2" style="--k:6"/><circle cx="586" cy="269" r="2.2" style="--k:7"/><circle cx="1172" cy="141" r="4" style="--k:8"/><circle cx="1133" cy="8" r="2.2" style="--k:9"/><circle cx="1008" cy="356" r="2.2" style="--k:0"/><circle cx="1165" cy="126" r="2.2" style="--k:1"/><circle cx="633" cy="352" r="2.2" style="--k:2"/><circle cx="1165" cy="322" r="2.2" style="--k:3"/><circle cx="1200" cy="352" r="4" style="--k:4"/><circle cx="813" cy="112" r="2.2" style="--k:5"/><circle cx="939" cy="11" r="2.2" style="--k:6"/><circle cx="1167" cy="366" r="2.2" style="--k:7"/><circle cx="759" cy="385" r="2.2" style="--k:8"/><circle cx="521" cy="293" r="2.2" style="--k:9"/>
+      <circle class="hero-pulse" r="3"><animateMotion dur="2.6s" begin="1.5s" repeatCount="indefinite" path="M520,197 L529,169"/></circle><circle class="hero-pulse" r="3"><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M520,197 L521,293"/></circle><circle class="hero-pulse" r="3"><animateMotion dur="3.4000000000000004s" begin="2.5s" repeatCount="indefinite" path="M732,20 L780,37"/></circle><circle class="hero-pulse" r="3"><animateMotion dur="3.8000000000000003s" begin="3s" repeatCount="indefinite" path="M732,20 L813,112"/></circle><circle class="hero-pulse" r="3"><animateMotion dur="4.2s" begin="3.5s" repeatCount="indefinite" path="M1105,180 L1123,230"/></circle>
     </svg>
-    <h2 class="story-hero-title">We don't make radios.<br>We build the infrastructure<br>that connects the world.</h2>
-    <p class="story-hero-sub">For 150 years, and for more than a century in Brazil, Ericsson has been the invisible force behind every call, every message and every breakthrough in human communication. You are now part of that story.</p>
+    <h2 class="story-hero-title">
+      <span class="h-line" style="--k:0">We don't make <span class="h-strike">radios.</span></span>
+      <span class="h-line" style="--k:1">We build the infrastructure</span>
+      <span class="h-line" style="--k:2">that <span class="h-glow">connects</span> the world.</span>
+    </h2>
+    <p class="story-hero-sub h-line" style="--k:3">For 150 years, and for more than a century in Brazil, Ericsson has been the invisible force behind every call, every message and every breakthrough in human communication. You are now part of that story.</p>
   </div>
 
   <!-- TIMELINE — click any card to open the full story -->
@@ -2288,7 +2726,8 @@
             <div class="tl-body">A small telegraph repair shop opens in Stockholm. One man, one workbench, one belief.</div>
             <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
-              <p>Lars Magnus Ericsson was 30 years old when he opened a tiny workshop in central Stockholm to repair telegraph instruments. He didn't have investors or a master plan. He had skilled hands and a conviction that communication would change people's lives.</p>
+              <p>Lars Magnus Ericsson lost his father at 12 and went to work in a mine to help his family. Years later he walked to Stockholm with what he had saved, learned to build telegraph instruments, and earned a scholarship to study abroad.</p>
+              <p>In 1876, at 30, he opened a repair workshop with his friend Carl Johan Andersson. It was a former kitchen of about 13 m², at Drottninggatan 15. No investors, no master plan. Skilled hands and a conviction that communication would change people's lives.</p>
               <p>Everything you will see in this building (every radio, every network, every connection) started there, on a single workbench.</p>
               <div class="tl-fact"><strong>Did you know?</strong>Ericsson is one of the oldest technology companies still operating in the world. It was founded the same year the telephone was patented.</div>
               <div class="tl-gallery">
@@ -2323,34 +2762,58 @@
           <div class="tl-year">1924</div>
           <div class="tl-dot tl-dot-br"></div>
           <div class="tl-card tl-card-highlight" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1924" style="--m1:#0B4A2C;--m2:#1F8A4A"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div><img src="images/timeline/1924.jpg" alt="Facade of the first telephone exchange in Sao Paulo (illustrative, early 20th century)" data-credit="Unknown author, Public domain, via Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-media" data-year="1924" style="--m1:#0B4A2C;--m2:#1F8A4A"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div><img src="images/timeline/1924.jpg" alt="Ericsson office in São Paulo, Brazil, 1944" data-credit="Ericsson History archive, via ericsson.com" loading="lazy"></div>
             <div class="tl-title">Ericsson Arrives in Brazil</div>
-            <div class="tl-body">The beginning of more than a century of connecting Brazilians.</div>
+            <div class="tl-body">A small sales office in Rio de Janeiro starts selling Swedish telephone equipment to Brazilian towns.</div>
             <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
-              <p>Ericsson starts operating in Brazil, at a time when a phone call between two Brazilian cities was a luxury, and calling another country was almost unthinkable.</p>
-              <p>A hundred years later, Brazil is one of Ericsson's most important hubs in the Americas. The connection your family takes for granted today was built, in part, by people who sat where you are sitting now.</p>
-              <div class="tl-fact"><strong>Think about it</strong>Your grandparents probably made their first phone call on a network that Ericsson helped build.</div>
+              <p>In the 1920s, the big cities of Brazil were served by one large operator that bought its equipment from a competitor. So Ericsson looked elsewhere. In Rio de Janeiro it set up a small sales company, the Sociedade Ericsson do Brasil, and began selling to the smaller telephone companies that served the rest of the country.</p>
+              <p>By the end of the decade it had sold its first 500-line telephone exchange, to the town of Juiz de Fora, in Minas Gerais. In the 1930s an Englishman living in Brazil, Wolf Kantif, travelled from town to town convincing people to form telephone associations, which then ordered their equipment from Ericsson in Sweden.</p>
+              <p>Town by town, the connection spread. By 1940 Ericsson had a solid base in Brazil, and fifteen years later it would start building here.</p>
+              <div class="tl-fact"><strong>Think about it</strong>Before there was a factory, there were people knocking on doors in small towns. That is how Ericsson Brazil began: with one conversation at a time.</div>
               <div class="tl-gallery">
-                <figure><img src="images/timeline/1924-2.jpg" alt="Telephone exchange building in Flamengo, Rio de Janeiro, 1948" data-credit="Unknown author, Public domain, via Wikimedia Commons" loading="lazy"><figcaption>Telephone exchange building in Flamengo, Rio de Janeiro, 1948<span>Unknown author, Public domain, via Wikimedia Commons</span></figcaption></figure>
-                <figure><img src="images/timeline/1924-3.jpg" alt="Tocantins telephone exchange in Santos, 1948" data-credit="Unknown author, Public domain, via Wikimedia Commons" loading="lazy"><figcaption>Tocantins telephone exchange in Santos, 1948<span>Unknown author, Public domain, via Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1924-2.jpg" alt="Ericsson bakelite telephone, 1931" data-credit="Holger Ellgaard, CC BY-SA 3.0, via Wikimedia Commons" loading="lazy"><figcaption>An Ericsson telephone from 1931, the era of the first Brazilian orders<span>Holger Ellgaard, CC BY-SA 3.0, via Wikimedia Commons</span></figcaption></figure>
               </div>
             </div>
           </div>
         </div>
 
         <div class="tl-item">
-          <div class="tl-year">1956</div>
-          <div class="tl-dot tl-dot-br"></div>
-          <div class="tl-card tl-card-highlight" tabindex="0" role="button" aria-haspopup="dialog">
-            <div class="tl-media" data-year="1956" style="--m1:#0B4A2C;--m2:#B08A12"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div><img src="images/timeline/1956.jpg" alt="Ericsson factory in Sao Jose dos Campos" loading="lazy"></div>
-            <div class="tl-title">São José dos Campos</div>
-            <div class="tl-body">The factory opens in the same city where you are today. 70 years of history, right here.</div>
+          <div class="tl-year">1954</div>
+          <div class="tl-dot"></div>
+          <div class="tl-card" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="tl-media" data-year="1954" style="--m1:#5A0F1E;--m2:#B0263A"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></div><img src="images/timeline/1954.jpg" alt="A red Ericofon, 1956" data-credit="Holger Ellgaard, CC BY-SA 3.0, via Wikimedia Commons" loading="lazy"></div>
+            <div class="tl-title">A Phone in a Museum</div>
+            <div class="tl-body">The Ericofon puts the dial and handset in one piece. It ends up at MoMA.</div>
             <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
-              <p>Ericsson opens its factory in <strong>São José dos Campos</strong>. Generations of engineers, operators, planners and analysts have walked through these doors since then. Many of them started exactly like you: young, curious, and a little nervous on their first day.</p>
-              <p>Today the radios that leave this site go out across the Americas. When a network goes live in another country, a piece of São José dos Campos is up on that tower.</p>
-              <div class="tl-fact"><strong>Look around</strong>Ask the people near you how long they've been here. Some of the stories will surprise you.</div>
+              <p>In the late 1940s, a small Ericsson design team (Gösta Thames, Ralph Lysell and Hugo Blomberg) asked a strange question: what if the telephone were just one object? In 1954 the Ericofon went into production, with the dial hidden underneath the handset.</p>
+              <p>In Sweden people called it the "cobra". It came in 18 colours, appeared in films such as La Dolce Vita, and it is now in the collection of the Museum of Modern Art in New York. Decades before the mobile phone, Ericsson had already imagined it in a single hand.</p>
+              <div class="tl-fact"><strong>Did you know?</strong>The Ericofon was produced in red, white, pink, blue and green. It was never made in black.</div>
+              <div class="tl-gallery">
+                <figure><img src="images/timeline/1954-2.jpg" alt="The Ericofon seen from below: the dial is in the base" data-credit="Holger Ellgaard, CC BY-SA 3.0, via Wikimedia Commons" loading="lazy"><figcaption>The dial is hidden in the base<span>Holger Ellgaard, CC BY-SA 3.0, via Wikimedia Commons</span></figcaption></figure>
+                <figure><img src="images/timeline/1954-3.jpg" alt="Early Ericofon design model" data-credit="Holger Ellgaard, CC BY-SA 3.0, via Wikimedia Commons" loading="lazy"><figcaption>Early Ericofon design model<span>Holger Ellgaard, CC BY-SA 3.0, via Wikimedia Commons</span></figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">1955</div>
+          <div class="tl-dot tl-dot-br"></div>
+          <div class="tl-card tl-card-highlight" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="tl-media" data-year="1955" style="--m1:#0B4A2C;--m2:#B08A12"><div class="tl-media-icon"><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></div><img src="images/timeline/1955.jpg" alt="The Ericsson telephone factory in São José dos Campos, 1955" data-credit="Ericsson History archive, via ericsson.com" loading="lazy"></div>
+            <div class="tl-title">São José dos Campos</div>
+            <div class="tl-body">On 5 November 1955, the factory opens in the same city where you are today. 70 years of history, right here.</div>
+            <div class="tl-more-cta">Read the story</div>
+            <div class="tl-more">
+              <p>On 5 November 1955, Ericsson opens its first factory in Brazil, in <strong>São José dos Campos</strong>. The building, designed by Oscar Niemeyer, was known in town as the "Fábrica dos Telefones" and could build 70,000 telephones a year. Generations of engineers, operators, planners and analysts have walked through these doors since then. Many of them started exactly like you: young, curious, and a little nervous on their first day.</p>
+              <p>It has never stopped running. Today it is the oldest Ericsson plant still in operation anywhere in the world, and it makes Brazil the only country in the Southern Hemisphere that produces 5G radios and antennas. When a network goes live, a piece of São José dos Campos may be up on that tower.</p>
+              <div class="tl-fact"><strong>Did you know?</strong>This is the oldest Ericsson factory still operating in the world. Ask the people near you how long they've been here. Some of the stories will surprise you.</div>
+              <div class="tl-gallery">
+                <figure><img src="images/timeline/1955-2.jpg" alt="Ericsson do Brasil logotype, 1955: Indústria Brasileira" data-credit="Ericsson History archive, via ericsson.com" loading="lazy"><figcaption>"Indústria Brasileira": the Ericsson do Brasil logo, 1955<span>Ericsson History archive, via ericsson.com</span></figcaption></figure>
+                <figure><img src="images/timeline/1955-3.jpg" alt="Aerial view of the Ericsson telephone plant in Brazil, 1969" data-credit="Ericsson History archive, via ericsson.com" loading="lazy"><figcaption>The Ericsson telephone plant from the air, 1969<span>Ericsson History archive, via ericsson.com</span></figcaption></figure>
+              </div>
             </div>
           </div>
         </div>
@@ -2403,9 +2866,9 @@
             <div class="tl-body">An Ericsson engineer invents the technology now inside billions of devices.</div>
             <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
-              <p>At Ericsson in Lund, Sweden, engineer Jaap Haartsen develops a short-range wireless technology to replace cables. Today it's in your earphones, your car, your watch and your keyboard.</p>
-              <p>It was named after Harald "Bluetooth", the Viking king who united rival tribes. A unifier. That is still exactly what we do.</p>
-              <div class="tl-fact"><strong>Did you know?</strong>The Bluetooth logo combines the Nordic runes for H and B, Harald Bluetooth's initials.</div>
+              <p>It started in 1989 with a simple wish at Ericsson Mobile in Lund, Sweden: a headset without a cable. In 1994 a young Dutch engineer, Jaap Haartsen, and his colleague Sven Mattisson began designing the radio that would make it possible.</p>
+              <p>Ericsson could have kept it. Instead, together with IBM, Intel, Toshiba and Nokia, it opened the technology to everyone. In 1998 the Bluetooth SIG was born, and today billions of Bluetooth chips ship every year.</p>
+              <div class="tl-fact"><strong>Look closely</strong>The Bluetooth logo is a bind rune: ᚼ (Hagall) and ᛒ (Bjarkan), the initials of King Harald Bluetooth.</div>
             </div>
           </div>
         </div>
@@ -2467,7 +2930,7 @@
             <div class="tl-body">150 years of history led to this exact moment, and to you.</div>
             <div class="tl-more-cta">Read the story</div>
             <div class="tl-more">
-              <p>Every chapter you just read was written by people who, at some point, were also new here. Someone was the first intern on the 1956 factory floor. Someone was the junior engineer in the room for the first GSM call.</p>
+              <p>Every chapter you just read was written by people who, at some point, were also new here. Someone was the first intern on the 1955 factory floor. Someone was the junior engineer in the room for the first GSM call.</p>
               <p><strong>Today, that someone is you.</strong> The story didn't end in 2019. It continues with the ideas, the work and the questions you bring from today on.</p>
               <div class="tl-fact"><strong>The next chapter</strong>We don't know yet what the next milestone on this timeline will be. We do know who will help build it.</div>
             </div>
@@ -2476,6 +2939,44 @@
 
       </div>
     </div>
+  </div>
+
+  <!-- STORIES BEHIND THE NAME -->
+  <div class="sec-title reveal" style="margin-top:56px">The people behind the moments</div>
+  <p class="hub-intro">The timeline shows what happened. These three show who we are.</p>
+  <div class="tales">
+    <article id="tale-hilda" class="tale tale--hilda reveal">
+      <img class="tale-portrait" src="images/portraits/hilda.png" alt="Hilda Ericsson" data-credit="Max Sievert, public domain">
+      <svg class="tale-art coil" viewBox="0 0 220 120" aria-hidden="true">
+        <rect x="20" y="40" width="180" height="40" rx="4"/>
+        <path class="coil-wire" d="M30 40 C 30 80, 46 80, 46 40 C 46 80, 62 80, 62 40 C 62 80, 78 80, 78 40 C 78 80, 94 80, 94 40 C 94 80, 110 80, 110 40 C 110 80, 126 80, 126 40 C 126 80, 142 80, 142 40 C 142 80, 158 80, 158 40 C 158 80, 174 80, 174 40 C 174 80, 190 80, 190 40"/>
+      </svg>
+      <div class="tale-meta">1878 · The co-founder</div>
+      <h3 class="tale-title">Hilda</h3>
+      <p class="tale-body">She tested the first telephones, ran the finances, the clients and the deliveries, and managed the company whenever Lars Magnus travelled. In 1881 a third of the workers were women winding coils, and she led them.</p>
+      <p class="tale-body">When the company celebrated its 20,000th telephone with a portrait of every employee, Hilda was not in it. In 2018 Ericsson named its typeface after her. Every word you are reading on this page is written in Hilda.</p>
+    </article>
+    <article id="tale-lars" class="tale tale--lars reveal" style="transition-delay:.12s">
+      <img class="tale-portrait" src="images/portraits/lars.png" alt="Lars Magnus Ericsson" data-credit="Unknown author, public domain">
+      <div class="tale-art seeds" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i><i style="--k:28"></i><i style="--k:29"></i><i style="--k:30"></i><i style="--k:31"></i><i style="--k:32"></i><i style="--k:33"></i><i style="--k:34"></i><i style="--k:35"></i><i style="--k:36"></i><i style="--k:37"></i><i style="--k:38"></i><i style="--k:39"></i><i style="--k:40"></i><i style="--k:41"></i><i style="--k:42"></i><i style="--k:43"></i><i style="--k:44"></i><i style="--k:45"></i><i style="--k:46"></i><i style="--k:47"></i><i style="--k:48"></i><i style="--k:49"></i><i style="--k:50"></i><i style="--k:51"></i><i style="--k:52"></i><i style="--k:53"></i><i style="--k:54"></i><i style="--k:55"></i><i style="--k:56"></i><i style="--k:57"></i><i style="--k:58"></i><i style="--k:59"></i></div>
+      <div class="tale-meta">1926 · The founder</div>
+      <h3 class="tale-title">No headstone</h3>
+      <p class="tale-body">Lars Magnus Ericsson disliked publicity and did not want to be idolised. When he died in 1926, he was buried at Hågelby, south of Stockholm, and at his explicit request there is no headstone on his grave.</p>
+      <p class="tale-body">The man who gave the company his name asked for nothing to carry it. His monument is everything that grew from one workbench.</p>
+    </article>
+    <article id="tale-harald" class="tale tale--blue reveal" style="transition-delay:.24s">
+      <img class="tale-portrait" src="images/portraits/harald.png" alt="King Harald Bluetooth, fresco in Roskilde Cathedral" data-credit="Orf3us, public domain">
+      <svg class="tale-art rune" viewBox="0 0 120 120" aria-hidden="true">
+        <path class="rune-h" d="M60 14 V106 M38 36 L82 84 M82 36 L38 84"/>
+        <path class="rune-b" d="M60 14 V106 M60 14 L84 36 L60 60 L84 84 L60 106"/>
+        <rect class="rune-badge" x="27" y="4" width="66" height="112" rx="33"/>
+        <path class="rune-bt" d="M38 37 L84 82 L60 104 V16 L84 38 L38 83"/>
+      </svg>
+      <div class="tale-meta">1997 · The name</div>
+      <h3 class="tale-title">A king who united people</h3>
+      <p class="tale-body">The engineers needed a codename for a radio that would let any device talk to any other. They chose Harald "Bluetooth", the Viking king who united the Danish tribes.</p>
+      <p class="tale-body">It was supposed to be temporary. It never left. Its logo is his initials, ᚼ and ᛒ, written in runes.</p>
+    </article>
   </div>
 
   <!-- WHAT WE REALLY DO -->
@@ -2592,16 +3093,34 @@
     </article>
   </div>
 
+  <section class="i9 reveal" aria-labelledby="i9-title">
+    <div class="i9-art" aria-hidden="true"><img src="images/i9.jpg" alt=""></div>
+    <div class="i9-body">
+      <div class="i9-tag">Show what you built</div>
+      <h3 id="i9-title" class="i9-title">Present at i9!</h3>
+      <p>i9! is Supply Brazil's stage for innovation and continuous improvement. Every month, people from every area of the site present the projects and ideas that made their work better to the local leadership.</p>
+      <p>As an intern you will be encouraged to present there too. Start keeping notes from week one: the problem, what you tried, and what changed. That is your i9! presentation.</p>
+    </div>
+  </section>
+
+
   <!-- CLOSING MANIFESTO -->
-  <div class="manifesto">
-    <div class="manifesto-eyebrow reveal">Right now, somewhere in the world</div>
-    <p class="reveal">a grandmother is seeing her grandson's face on a screen for the first time.</p>
-    <p class="reveal" style="transition-delay:.15s">a doctor is reading an exam sent from a hospital 500 km away.</p>
-    <p class="reveal" style="transition-delay:.3s">someone is saying "I'm okay, I made it home" to a person who was worried.</p>
-    <p class="pause reveal" style="transition-delay:.45s">None of them know our name.</p>
-    <p class="strong reveal" style="transition-delay:.6s">But every one of those moments<br>travelled through something we built.</p>
-    <div class="manifesto-sign reveal" style="transition-delay:.8s">Welcome to Ericsson. Welcome to the people who connect the world.</div>
-  </div>
+  <section class="manifesto finale" aria-label="Welcome">
+    <div class="fn-year" aria-hidden="true"><span class="fn-count" data-from="1876" data-to="2026">1876</span></div>
+    <svg class="fn-line" viewBox="0 0 1000 60" aria-hidden="true">
+      <path class="fn-track" d="M20 30 H900"/>
+      <path class="fn-run" d="M20 30 H900"/>
+      <circle class="fn-dot" cx="20" cy="30" r="4" style="--k:0"/><circle class="fn-dot" cx="98" cy="30" r="4" style="--k:1"/><circle class="fn-dot" cx="300" cy="30" r="4" style="--k:2"/><circle class="fn-dot" cx="365" cy="30" r="4" style="--k:3"/><circle class="fn-dot" cx="368" cy="30" r="4" style="--k:4"/><circle class="fn-dot" cx="428" cy="30" r="4" style="--k:5"/><circle class="fn-dot" cx="505" cy="30" r="4" style="--k:6"/><circle class="fn-dot" cx="553" cy="30" r="4" style="--k:7"/><circle class="fn-dot" cx="595" cy="30" r="4" style="--k:8"/><circle class="fn-dot" cx="668" cy="30" r="4" style="--k:9"/><circle class="fn-dot" cx="813" cy="30" r="4" style="--k:10"/>
+      <g class="fn-you"><circle class="fn-ring" cx="950" cy="30" r="12"/><circle class="fn-ring fn-ring2" cx="950" cy="30" r="12"/><circle class="fn-core" cx="950" cy="30" r="10"/></g>
+    </svg>
+    <div class="fn-steps">
+      <p class="fn-a">It started with two people and a workbench.</p>
+      <p class="fn-b">Today we are more than 85,000 people, serving customers in 180 countries.</p>
+      <p class="fn-c">And today, there is one more.</p>
+    </div>
+    <h2 class="fn-you-text">Welcome. <span>You</span> are the next chapter.</h2>
+    <div class="fn-sign">Welcome to Ericsson. Welcome to the people who connect the world.</div>
+  </section>
 
 </div>
 
@@ -2620,141 +3139,105 @@
   <div class="contrib-hero reveal">
     <div class="story-hero-eyebrow">Our Contributions</div>
     <h2 class="contrib-title">The people behind the numbers,<br>and what they built here.</h2>
-    <p class="contrib-sub">These are the people you will work with, and what we have built here at Ericsson. Click on a person to see their projects.</p>
+    <p class="contrib-sub">Three interns, three different areas, and what each of them built here. Click on a person to see their projects.</p>
   </div>
 
   <div class="team-grid">
 
-    <!-- ── Person 1 ───────────────────────────────── -->
     <div class="team-card reveal" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="team-head">
-        <div class="team-avatar">NS<img src="images/team/person-1.jpg" alt="Name Surname"></div>
+        <div class="team-avatar">HP</div>
         <div>
-          <div class="team-name">Name Surname</div>
-          <div class="team-role">Team Lead</div>
-          <div class="team-since">X years at Ericsson</div>
+          <div class="team-name">Heloísa Pereira</div>
+          <div class="team-role">Intern, Facilities &amp; Maintenance</div>
+          <div class="team-since">Building Maintenance · São José dos Campos</div>
         </div>
       </div>
-      <div class="team-quote">"One sentence about why this work matters to you. This is what they will remember."</div>
+      <div class="team-quote">Keeps the site running, and built the tools that help her team do it.</div>
       <div class="team-ask-label">Ask me about</div>
-      <div class="badge-row"><span class="badge">Strategy</span><span class="badge">Career</span><span class="badge">Stakeholders</span></div>
+      <div class="badge-row"><span class="badge">Facilities</span><span class="badge">Supplier management</span><span class="badge">Streamlit</span></div>
       <div class="team-cta"></div>
 
       <div class="member-detail">
-        <p class="member-bio">Short bio: your background, how you got to Ericsson, and what you work on today.</p>
-
+        <p class="member-bio">Heloísa is part of the Building Maintenance team, which takes care of the site’s infrastructure with preventive and corrective routines. She turned two everyday problems of her team into tools that everyone now uses.</p>
         <div class="project">
-          <div class="project-meta">Area / Stakeholder, 2025</div>
-          <h4 class="project-name">Project Name</h4>
-          <p class="project-desc">What problem did it solve? Who uses it today? What changed for the business because of it? Two or three sentences are enough.</p>
-          <div class="badge-row"><span class="badge">Tool</span><span class="badge">Tool</span></div>
+          <div class="project-meta">Facilities &amp; Maintenance</div>
+          <h4 class="project-name">Vendors Portal</h4>
+          <p class="project-desc">Information about Facilities and Maintenance suppliers used to live in a single spreadsheet, which made finding a partner for a specific sub-area slow.</p>
+          <p class="project-desc">Heloísa built an intuitive Streamlit application on top of Snowflake’s security, centralising the whole supplier base and organising it by area.</p>
+          <p class="project-desc">Today the team finds the right supplier for each request in a few clicks, with a clean place to search, more operational agility and full governance of the site’s data.</p>
+          <div class="badge-row"><span class="badge">Streamlit</span><span class="badge">Snowflake</span></div>
           <div class="project-gallery">
-            <figure><img src="images/projects/person-1-project-1-a.jpg" alt="Project screenshot"><figcaption>Caption for this photo</figcaption></figure>
-            <figure><img src="images/projects/person-1-project-1-b.jpg" alt="Project screenshot"><figcaption>Caption for this photo</figcaption></figure>
+            <figure><img src="images/projects/heloisa-vendors-portal.png" alt="Vendors Portal dashboard"><figcaption>Vendors Portal: suppliers by area, owner, category and status</figcaption></figure>
           </div>
         </div>
 
         <div class="project">
-          <div class="project-meta">Area / Stakeholder, 2024</div>
-          <h4 class="project-name">Another Project</h4>
-          <p class="project-desc">Describe the project, your role in it and the impact it had.</p>
-          <div class="badge-row"><span class="badge">Tool</span></div>
+          <div class="project-meta">Building Maintenance</div>
+          <h4 class="project-name">Supplier Visit Management</h4>
+          <p class="project-desc">A dashboard to improve how the team follows up on the work of third-party suppliers, turning complex data into clear views for decision making.</p>
+          <p class="project-desc">It covers the whole field routine, from registering each supplier visit to the delivery of its report, and brings the follow-up metrics into a single panel: completed tasks and the exact number of pending visits.</p>
+          <p class="project-desc">The result is less noise in communication with partners, more predictable deliveries and rigorous follow-up of the agreements in place.</p>
+          <div class="badge-row"><span class="badge">Dashboard</span><span class="badge">Supplier follow-up</span></div>
           <div class="project-gallery">
-            <figure><img src="images/projects/person-1-project-2-a.jpg" alt="Project photo"><figcaption>Caption for this photo</figcaption></figure>
+            <figure><img src="images/projects/heloisa-supplier-visits.png" alt="Supplier Visit Management dashboard"><figcaption>Scheduled visits, completed visits and delivered reports, with the monthly calendar</figcaption></figure>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ── Person 2 ───────────────────────────────── -->
-    <div class="team-card reveal" style="transition-delay:.1s" tabindex="0" role="button" aria-haspopup="dialog">
+    <div class="team-card reveal" style="transition-delay:0.1s" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="team-head">
-        <div class="team-avatar">NS<img src="images/team/person-2.jpg" alt="Name Surname"></div>
+        <div class="team-avatar">DP</div>
         <div>
-          <div class="team-name">Name Surname</div>
-          <div class="team-role">Role, Area</div>
-          <div class="team-since">X years at Ericsson</div>
+          <div class="team-name">Daniel Pontes</div>
+          <div class="team-role">Intern, Business Control</div>
+          <div class="team-since">BNEW GSU</div>
         </div>
       </div>
-      <div class="team-quote">"What surprised you most when you joined? What still makes you proud?"</div>
+      <div class="team-quote">Turned a manual daily report into a dashboard that updates itself.</div>
       <div class="team-ask-label">Ask me about</div>
-      <div class="badge-row"><span class="badge">Topic</span><span class="badge">Topic</span><span class="badge">Topic</span></div>
+      <div class="badge-row"><span class="badge">Business Control</span><span class="badge">Power BI</span><span class="badge">Automation</span></div>
       <div class="team-cta"></div>
 
       <div class="member-detail">
-        <p class="member-bio">Short bio: your background, how you got to Ericsson, and what you work on today.</p>
+        <p class="member-bio">Daniel works with financial and accounting controls, including tax provisions for surplus and obsolete materials. His Delivery Value dashboard was presented at i9! Supply Brazil 2026.</p>
         <div class="project">
-          <div class="project-meta">Area / Stakeholder, 2025</div>
-          <h4 class="project-name">Project Name</h4>
-          <p class="project-desc">What problem did it solve? Who uses it today? What changed for the business because of it?</p>
-          <div class="badge-row"><span class="badge">Tool</span><span class="badge">Tool</span></div>
+          <div class="project-meta">Business Control · Presented at i9! 2026</div>
+          <h4 class="project-name">Delivery Value</h4>
+          <p class="project-desc">Delivery values are the inventory write-offs for sales orders at the moment hardware is invoiced. Getting them meant asking colleagues for data, joining several spreadsheets and waiting for a report, every single day, with plenty of room for human error.</p>
+          <p class="project-desc">Daniel built a Power BI dashboard connected to the EDW and to the rate spreadsheet. It shows delivery values by market, local or export, and lets anyone move between years, months and days.</p>
+          <p class="project-desc">It refreshes automatically three times a day. No more waiting for information, no manual updates, and the same view for Business Control, leaders, Inbound and Outbound.</p>
+          <div class="badge-row"><span class="badge">Power BI</span><span class="badge">EDW (SAP HANA)</span><span class="badge">Excel</span><span class="badge">Snowflake</span></div>
           <div class="project-gallery">
-            <figure><img src="images/projects/person-2-project-1-a.jpg" alt="Project screenshot"><figcaption>Caption for this photo</figcaption></figure>
-            <figure><img src="images/projects/person-2-project-1-b.jpg" alt="Project screenshot"><figcaption>Caption for this photo</figcaption></figure>
-            <figure><img src="images/projects/person-2-project-1-c.jpg" alt="Project screenshot"><figcaption>Caption for this photo</figcaption></figure>
+            <figure><img src="images/projects/daniel-before.jpg" alt="Before: the manual spreadsheet"><figcaption>Before: a manual spreadsheet, rebuilt every day</figcaption></figure>
+            <figure><img src="images/projects/daniel-after.jpg" alt="After: the Delivery Value dashboard"><figcaption>After: the Delivery Value dashboard, refreshed three times a day</figcaption></figure>
+            <figure><img src="images/projects/daniel-i9.jpg" alt="i9! Supply Brazil 2026"><figcaption>Presented at i9! Supply Brazil 2026, with Marcelo Mendonça, Vinicius Picone and Wilson Souza</figcaption></figure>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ── Person 3 ───────────────────────────────── -->
-    <div class="team-card reveal" style="transition-delay:.2s" tabindex="0" role="button" aria-haspopup="dialog">
+    <div class="team-card reveal" style="transition-delay:0.2s" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="team-head">
-        <div class="team-avatar">NS<img src="images/team/person-3.jpg" alt="Name Surname"></div>
+        <div class="team-avatar">GA<img src="images/team/gianluca.png" alt="Gianluca Lourenço Alves"></div>
         <div>
-          <div class="team-name">Name Surname</div>
-          <div class="team-role">Role, Area</div>
-          <div class="team-since">X years at Ericsson</div>
+          <div class="team-name">Gianluca Lourenço Alves</div>
+          <div class="team-role">Intern, Data &amp; SW Engineering</div>
+          <div class="team-since">São José dos Campos</div>
         </div>
       </div>
-      <div class="team-quote">"A moment when your work made a real difference to the factory or the business."</div>
+      <div class="team-quote">Builds and supports the software and reports that the factory runs on.</div>
       <div class="team-ask-label">Ask me about</div>
-      <div class="badge-row"><span class="badge">Topic</span><span class="badge">Topic</span><span class="badge">Topic</span></div>
+      <div class="badge-row"><span class="badge">Data</span><span class="badge">Software</span><span class="badge">Production reports</span></div>
       <div class="team-cta"></div>
 
       <div class="member-detail">
-        <p class="member-bio">Short bio: your background, how you got to Ericsson, and what you work on today.</p>
-        <div class="project">
-          <div class="project-meta">Area / Stakeholder, 2025</div>
-          <h4 class="project-name">Project Name</h4>
-          <p class="project-desc">What problem did it solve? Who uses it today? What changed for the business because of it?</p>
-          <div class="badge-row"><span class="badge">Tool</span></div>
-          <div class="project-gallery">
-            <figure><img src="images/projects/person-3-project-1-a.jpg" alt="Project screenshot"><figcaption>Caption for this photo</figcaption></figure>
-          </div>
-        </div>
+        <p class="member-bio">Gianluca is part of the site’s Data &amp; Software Engineering team. He works on the adjustments and tests of PCSys 2.0 and supports the users of the site’s production reports and dashboards.</p>
+        <p class="member-bio"><em>Projects coming soon.</em></p>
       </div>
     </div>
 
-    <!-- ── Person 4 ───────────────────────────────── -->
-    <div class="team-card reveal" style="transition-delay:.3s" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="team-head">
-        <div class="team-avatar">NS<img src="images/team/person-4.jpg" alt="Name Surname"></div>
-        <div>
-          <div class="team-name">Name Surname</div>
-          <div class="team-role">Role, former intern</div>
-          <div class="team-since">Started as an intern in 20XX</div>
-        </div>
-      </div>
-      <div class="team-quote">"I was sitting where you are. Here is what I wish someone had told me on day one…"</div>
-      <div class="team-ask-label">Ask me about</div>
-      <div class="badge-row"><span class="badge">Topic</span><span class="badge">Intern Life</span><span class="badge">First Steps</span></div>
-      <div class="team-cta"></div>
-
-      <div class="member-detail">
-        <p class="member-bio">Short bio: how your internship started, and where it took you.</p>
-        <div class="project">
-          <div class="project-meta">Internship project, 20XX</div>
-          <h4 class="project-name">My First Project Here</h4>
-          <p class="project-desc">What you built as an intern, and what it taught you. This one is gold for the new interns.</p>
-          <div class="badge-row"><span class="badge">Tool</span></div>
-          <div class="project-gallery">
-            <figure><img src="images/projects/person-4-project-1-a.jpg" alt="Project screenshot"><figcaption>Caption for this photo</figcaption></figure>
-            <figure><img src="images/projects/person-4-project-1-b.jpg" alt="Project screenshot"><figcaption>Caption for this photo</figcaption></figure>
-          </div>
-        </div>
-      </div>
-    </div>
 
   </div>
 </div>
@@ -2991,7 +3474,7 @@ document.querySelectorAll('.check-item').forEach(function(item) {
 updateProgress();
 
 // ── Timeline media: use the photo if it exists, otherwise keep the illustration
-document.querySelectorAll('.tl-media img').forEach(function (img) {
+document.querySelectorAll('.tl-media > img').forEach(function (img) {
   var media = img.parentNode;
   function ok()   {
     media.classList.add('has-img');
@@ -3061,6 +3544,55 @@ var tlDragged = false;
   });
 })();
 
+// ── Everyday tools: area switcher ─────────────────────────
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.area-btn'));
+  function show(i) {
+    btns.forEach(function (b, k) {
+      var on = k === i, p = document.getElementById('area-' + k);
+      b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      p.hidden = !on; p.classList.toggle('is-on', on);
+    });
+  }
+  btns.forEach(function (b, k) {
+    b.addEventListener('click', function () { show(k); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return; e.preventDefault(); var n = (k + d + btns.length) % btns.length; show(n); btns[n].focus();
+    });
+  });
+  if (btns.length) show(0);
+})();
+
+// ── Finale: count the years from 1876 to today ──────────────
+(function () {
+  var fin = document.querySelector('.finale'); if (!fin) return;
+  var el = fin.querySelector('.fn-count'), from = +el.dataset.from, to = +el.dataset.to;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run() {
+    fin.classList.add('in');
+    if (reduce) { el.textContent = to; return; }
+    var t0 = null, dur = 2600;
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); var e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if (!('IntersectionObserver' in window)) return run();
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); run(); } }); }, { threshold: 0.45 });
+  io.observe(fin);
+})();
+
+// ── People ⇄ timeline links ───────────────────────────────
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-tl-year]');
+  if (b && window.openTimelineYear) { window.openTimelineYear(b.getAttribute('data-tl-year')); return; }
+  var p = e.target.closest('.tl-people');
+  if (p) {
+    e.stopPropagation();
+    var t = document.getElementById(p.closest('.tl-media').getAttribute('data-year') === '1994' ? 'tale-harald' : 'tale-hilda');
+    if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  }
+}, true);
+
 // ── Timeline: story modal ──────────────────────────────────
 (function () {
   var items = Array.prototype.slice.call(document.querySelectorAll('.tl-item'));
@@ -3082,6 +3614,13 @@ var tlDragged = false;
     var mediaSlot = document.getElementById('tl-modal-media');
     mediaSlot.innerHTML = '';
     if (media) mediaSlot.appendChild(media.cloneNode(true));
+    // The card photo may not have loaded yet (lazy): set up the whole-photo view on the clone itself
+    var cm = mediaSlot.querySelector('.tl-media'), ci = cm && cm.querySelector(':scope > img');
+    if (ci && !cm.classList.contains('has-img')) {
+      var done = function () { cm.classList.add('has-img'); if (!cm.querySelector('.tl-media-bg')) { var bg = document.createElement('div'); bg.className = 'tl-media-bg'; bg.style.backgroundImage = 'url("' + ci.getAttribute('src') + '")'; cm.insertBefore(bg, ci); } };
+      ci.removeAttribute('loading');
+      if (ci.complete && ci.naturalWidth) done(); else ci.addEventListener('load', done);
+    }
     var photo = card.querySelector('.tl-media img[data-credit]');
     document.getElementById('tl-modal-credit').textContent = photo ? 'Photo: ' + photo.alt + ' — ' + photo.getAttribute('data-credit') : '';
     // Click any photo (banner or gallery) to see it full size
@@ -3089,7 +3628,7 @@ var tlDragged = false;
     bodyEl.querySelectorAll('.tl-gallery img').forEach(function (img) {
       img.addEventListener('click', function () { openLightbox(img.src, img.alt + ' — ' + img.getAttribute('data-credit')); });
     });
-    var bannerImg = mediaSlot.querySelector('img');
+    var bannerImg = mediaSlot.querySelector('.tl-media > img');
     if (bannerImg) bannerImg.addEventListener('click', function () {
       openLightbox(bannerImg.src, bannerImg.alt + ' — ' + bannerImg.getAttribute('data-credit'));
     });
@@ -3125,6 +3664,9 @@ var tlDragged = false;
     if (lastFocus) lastFocus.focus();
   }
 
+  window.openTimelineYear = function (y) {
+    for (var k = 0; k < items.length; k++) if (items[k].querySelector('.tl-year').textContent.trim() === String(y)) { open(k); return; }
+  };
   items.forEach(function (item, i) {
     var card = item.querySelector('.tl-card');
     card.addEventListener('click', function () { if (!tlDragged) open(i); });
